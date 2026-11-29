@@ -24,7 +24,7 @@ export default function ProcessingReviewStep({step,currentStep,data,application,
   const crecom=committeeProgress(data,"CRECOM");
   const approvalRows=cycles.flatMap(cycle=>cycle.assignments.filter(item=>!["cancelled","reassigned"].includes(item.state)).map(assignment=>({assignment,cycle})));
   const approvalTable=(rows:{assignment:ReviewAssignment;cycle:ReviewCycle}[])=><div className="overflow-x-auto"><table className={styles.table} aria-label="Committee reviewer decisions"><thead><tr><th>Reviewer</th><th>Position</th><th>Decision</th><th>Recorded · Philippine time</th><th><span className="sr-only">Confirmation</span></th></tr></thead><tbody>{rows.map(({assignment,cycle})=><tr key={assignment.id}>
-    <td>{assignment.name}{assignment.reason&&<p className="mt-2 max-w-xs whitespace-pre-wrap text-caption font-normal text-portal-secondary">{assignment.reason}</p>}</td>
+    <td>{assignment.name}{assignment.reason&&<p className="mt-2 max-w-xs whitespace-pre-wrap text-caption font-normal text-portal-secondary"><span className="font-semibold">{assignment.decision==="approve"?"Review comment":"Reason"}:</span> {assignment.reason}</p>}</td>
     <td>{assignment.signatoryRole?signatoryPositionLabel(assignment.signatoryRole,assignment.committeeMemberNumber):"Assigned reviewer"}</td>
     <td><Badge tone={assignment.decision==="approve"?"success":assignment.decision==="reject"?"danger":"warning"}>{assignment.decision==="approve"?"Approved":assignment.decision==="reject"?"Rejected":assignment.state==="assigned"?"Waiting":assignment.state.replaceAll("_"," ")}</Badge></td>
     <td className="text-caption text-portal-secondary">{assignment.decidedAt?committeeDate(assignment.decidedAt):"—"}</td>
@@ -54,7 +54,7 @@ export default function ProcessingReviewStep({step,currentStep,data,application,
         <span className="text-caption text-portal-secondary">{cycle.assignments.filter(item=>item.state==="decision_recorded"&&item.decision==="approve").length} of {cycle.reviewerTarget} approved</span>
       </div>
       <div className="overflow-x-auto"><table className={styles.table} aria-label={cycle.stage+" reviewer decisions"}><thead><tr><th>Reviewer</th><th>Position</th><th>Decision</th><th>Recorded · Philippine time</th><th><span className="sr-only">Confirmation</span></th></tr></thead><tbody>{cycle.assignments.filter(item=>!["cancelled","reassigned"].includes(item.state)).map(assignment=><tr key={assignment.id}>
-        <td>{assignment.name}{assignment.reason&&<p className="mt-2 max-w-xs whitespace-pre-wrap text-caption font-normal text-portal-secondary">{assignment.reason}</p>}</td>
+        <td>{assignment.name}{assignment.reason&&<p className="mt-2 max-w-xs whitespace-pre-wrap text-caption font-normal text-portal-secondary"><span className="font-semibold">{assignment.decision==="approve"?"Review comment":"Reason"}:</span> {assignment.reason}</p>}</td>
         <td>{assignment.signatoryRole?signatoryPositionLabel(assignment.signatoryRole,assignment.committeeMemberNumber):"Assigned reviewer"}</td>
         <td><Badge tone={assignment.decision==="approve"?"success":assignment.decision==="reject"?"danger":"warning"}>{assignment.decision==="approve"?"Approved":assignment.decision==="reject"?"Rejected":assignment.state==="assigned"?"Waiting":assignment.state.replaceAll("_"," ")}</Badge></td>
         <td className="text-caption text-portal-secondary">{assignment.decidedAt?committeeDate(assignment.decidedAt):"—"}</td>

@@ -5,9 +5,11 @@ import styles from "./CoopLoginLoadingScreen.module.css";
 export function CoopLoginLoadingScreen({
   exiting,
   error,
+  message = "Signing you in",
 }: {
   exiting: boolean;
   error: string | null;
+  message?: string;
 }) {
   return (
     <div className={`${styles.screen} ${exiting ? styles.exiting : ""}`} inert={exiting}>
@@ -21,7 +23,7 @@ export function CoopLoginLoadingScreen({
             className={styles.seal}
           />
         </div>
-        <h1 className={styles.title}><span>CSUCC</span> ERMPC Admin System</h1>
+        <h1 className={styles.title}><span>CSUCC</span> ERMPC Management System</h1>
         <div className={styles.light} aria-hidden="true" />
         {error ? (
           <>
@@ -32,8 +34,8 @@ export function CoopLoginLoadingScreen({
           </>
         ) : (
           <>
-            <p className={styles.message} aria-hidden="true">
-              Signing you in<span className={styles.dots}><span>.</span><span>.</span><span>.</span></span>
+            <p className={styles.message} role="status" aria-live="polite">
+              {message}<span className={styles.dots}><span>.</span><span>.</span><span>.</span></span>
             </p>
             <span className={styles.spinner} aria-hidden="true" />
           </>

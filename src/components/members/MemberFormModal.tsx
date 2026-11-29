@@ -129,6 +129,8 @@ export default function MemberFormModal({
   const [accountIdPreview, setAccountIdPreview] = useState("");
   const [accountIdPreviewError, setAccountIdPreviewError] = useState("");
   const [accountIdPreviewLoading, setAccountIdPreviewLoading] = useState(mode === "add");
+  const [emailCheck, setEmailCheck] = useState<{email:string;status:"checking"|"available"|"used"|"error"}|null>(null);
+  const [emailCheckAttempt,setEmailCheckAttempt]=useState(0);
 
   const loadAccountIdPreview = useCallback(async () => {
     if (mode !== "add") return;
@@ -161,6 +163,25 @@ export default function MemberFormModal({
     const refresh = window.setInterval(() => void loadAccountIdPreview(), 5000);
     return () => window.clearInterval(refresh);
   }, [loadAccountIdPreview, mode]);
+
+  useEffect(() => {
+    if(mode!=="add")return;
+    const email=formData.email.trim().toLowerCase();
+    if(!emailPattern.test(email)){setEmailCheck(null);return;}
+    let active=true;
+    setEmailCheck({email,status:"checking"});
+    const timer=window.setTimeout(async()=>{
+      try{
+        const {data:sessionData}=await getSupabaseClient().auth.getSession();
+        if(!sessionData.session)throw new Error("Sign in again to check this email.");
+        const response=await fetch("/api/admin/member-email-check",{method:"POST",headers:{Authorization:`Bearer ${sessionData.session.access_token}`,"Content-Type":"application/json"},body:JSON.stringify({email}),cache:"no-store"});
+        const result=await response.json().catch(()=>null) as {available?:unknown;error?:unknown}|null;
+        if(!response.ok)throw new Error(typeof result?.error==="string"?result.error:"Email availability could not be checked.");
+        if(active)setEmailCheck({email,status:result?.available===true?"available":"used"});
+      }catch{if(active)setEmailCheck({email,status:"error"});}
+    },450);
+    return()=>{active=false;window.clearTimeout(timer);};
+  },[emailCheckAttempt,formData.email,mode]);
 
   const retryAccountIdPreview = () => {
     setAccountIdPreviewLoading(true);
@@ -236,7 +257,10 @@ export default function MemberFormModal({
     temporaryPassword,
   ]);
 
-  const canSubmit = Object.keys(validationErrors).length === 0;
+  const currentEmailUsed=mode==="add"&&emailCheck?.email===formData.email.trim().toLowerCase()&&emailCheck.status==="used";
+  const currentEmailCheckFailed=mode==="add"&&emailCheck?.email===formData.email.trim().toLowerCase()&&emailCheck.status==="error";
+  const currentEmailAvailable=mode!=="add"||!emailPattern.test(formData.email.trim())||emailCheck?.email===formData.email.trim().toLowerCase()&&emailCheck.status==="available";
+  const canSubmit = Object.keys(validationErrors).length === 0&&!currentEmailUsed&&!currentEmailCheckFailed&&currentEmailAvailable;
   const formErrors: MemberFormErrors = {};
   for (const field of Object.keys(validationErrors) as (keyof MemberFormErrors)[]) {
     if (submitAttempted || touchedFields[field]) formErrors[field] = validationErrors[field];
@@ -296,7 +320,7 @@ export default function MemberFormModal({
       return;
     }
     if (!canSubmit) {
-      document.getElementById(Object.keys(validationErrors)[0])?.focus();
+      document.getElementById(Object.keys(validationErrors)[0]??(mode==="add"&&emailPattern.test(normalizedEmail)?"email":""))?.focus();
       return;
     }
 
@@ -389,7 +413,8 @@ export default function MemberFormModal({
           <AccountField
             id="email"
             label="Email Address"
-            error={formErrors.email}
+            error={currentEmailUsed?"This email has already been used for an account, including a deleted member. Use a different email address.":currentEmailCheckFailed?"Email availability could not be checked. Retry after the email check completes.":formErrors.email}
+            labelFeedback={mode==="add"&&emailCheck?.email===formData.email.trim().toLowerCase()?<span className="flex items-center gap-2"><span role="status" className={`text-caption ${emailCheck.status==="available"?"text-status-success":emailCheck.status==="used"?"text-status-danger":"text-portal-secondary"}`}>{emailCheck.status==="checking"?"Checking email…":emailCheck.status==="available"?"Email available":emailCheck.status==="used"?"Email already used":emailCheck.status==="error"?"Could not check email":""}</span>{emailCheck.status==="error"&&<button type="button" className="text-caption font-semibold text-portal-primary underline" onClick={()=>setEmailCheckAttempt(value=>value+1)}>Retry</button>}</span>:undefined}
           >
             <Input
               id="email"
@@ -397,7 +422,7 @@ export default function MemberFormModal({
               name="email"
               type="email"
               value={formData.email}
-              aria-invalid={Boolean(formErrors.email)}
+              aria-invalid={Boolean(formErrors.email)||!!currentEmailUsed}
               aria-describedby="email-message"
               maxLength={100}
               autoComplete="off"

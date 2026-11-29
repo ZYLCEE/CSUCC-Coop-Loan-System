@@ -1,0 +1,26 @@
+[
+  {
+    "view": "documents",
+    "width": 1364,
+    "role": "super_admin",
+    "height": 61,
+    "overflow": false,
+    "pageOverflow": false
+  },
+  {
+    "view": "documents",
+    "width": 1364,
+    "role": "admin",
+    "height": 61,
+    "overflow": false,
+    "pageOverflow": false
+  },
+  {
+    "view": "documents",
+    "width": 388,
+    "role": "super_admin",
+    "height": 136.5,
+    "overflow": false,
+    "pageOverflow": false
+  }
+]

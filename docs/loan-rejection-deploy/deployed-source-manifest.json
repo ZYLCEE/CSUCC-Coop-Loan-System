@@ -1,0 +1,12 @@
+[
+  {
+    "path": "supabase/functions/secure-admin-action/index.ts",
+    "bytes": 61,
+    "sha256": "9a81d6337d4a978bba96cada02c39be17c91c9de90a32ca6498a50514c68a9f2"
+  },
+  {
+    "path": "supabase/edge-functions/secure-admin-action/index.ts",
+    "bytes": 39224,
+    "sha256": "1b5709500f87649f93c618729428b030abe91f302f5950387ee17542a992c1d2"
+  }
+]

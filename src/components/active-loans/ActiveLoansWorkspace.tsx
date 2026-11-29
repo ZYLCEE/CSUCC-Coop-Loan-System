@@ -13,7 +13,7 @@ import { EmptyState, LoadingState } from "@/components/ui/Feedback";
 import { Pagination, PaginationControls } from "@/components/ui/Pagination";
 import { sortRowsByDate, type DateSortOrder } from "@/lib/tablePagination";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { adminRequest } from "@/lib/adminRequest";
+import { adminRequest, invalidateAdminRequestCache } from "@/lib/adminRequest";
 import { activeLoanStatuses, filterActiveLoans, repaymentProgressLabel, type ActiveLoan, type ActiveLoanStatusFilter } from "@/lib/activeLoans";
 import { pesos } from "@/lib/counterPayments";
 import { exportCsv } from "@/lib/download";
@@ -22,6 +22,7 @@ import { getLoanTypeLabel } from "@/lib/loanTypeLabel";
 import { getSupabaseClient } from "@/lib/supabase";
 import CounterPaymentDialog from "./CounterPaymentDialog";
 import RepaymentDetailsDialog from "./RepaymentDetailsDialog";
+import PrintLoanPapers from "./PrintLoanPapers";
 
 interface Filters {
   search: string;
@@ -48,6 +49,7 @@ export default function ActiveLoansWorkspace() {
   const [selected, setSelected] = useState<string | null>(null);
   const [paymentLoan, setPaymentLoan] = useState<string | null>(null);
   const [repaymentLoan, setRepaymentLoan] = useState<string | null>(null);
+  const [printApplication, setPrintApplication] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -61,7 +63,7 @@ export default function ActiveLoansWorkspace() {
 
   useEffect(() => {
     const client = getSupabaseClient();
-    const refresh = () => setVersion(current => current + 1);
+    const refresh = () => { invalidateAdminRequestCache("active"); setVersion(current => current + 1); };
     const channel = client.channel("admin-active-loans")
       .on("postgres_changes", { event: "*", schema: "public", table: "loan_applications" }, refresh)
       .on("postgres_changes", { event: "*", schema: "public", table: "loan_payments" }, refresh)
@@ -77,7 +79,7 @@ export default function ActiveLoansWorkspace() {
   const start = (currentPage - 1) * pageSize;
   const hasFilters = filters.search.trim() !== "" || filters.status !== "All Status"
     || filters.loanType !== "All Loan Types" || filters.membershipType !== "All Members";
-  const retry = () => { setLoading(true); setError(""); setVersion(current => current + 1); };
+  const retry = () => { invalidateAdminRequestCache("active"); setLoading(true); setError(""); setVersion(current => current + 1); };
   const exportLoans = () => exportCsv("active-loans.csv", filtered.map(loan => ({
     "Application ID": loan.applicationId, "Member ID": loan.memberId, "Member Name": loan.member,
     "Membership Type": loan.membershipType ?? "Not Set", "Loan Type": getLoanTypeLabel(loan.type),
@@ -120,6 +122,7 @@ export default function ActiveLoansWorkspace() {
           <td><StatusBadge status={loan.status} /></td>
           <td className="whitespace-normal">{displayDate(loan.date)}</td>
           <td className="text-center"><RecordActionsMenu label={loan.applicationId} onView={() => setSelected(loan.applicationId)}
+            additionalActions={[{ label: "Print Loan Papers", onSelect: () => setPrintApplication(loan.applicationId) }]}
             onRepayments={() => setRepaymentLoan(loan.id)}
             onPayment={role === "super_admin" && ["released", "overdue"].includes(loan.recordedStatus) ? () => setPaymentLoan(loan.id) : undefined}
             canRecordPayment={role === "super_admin" && ["released", "overdue"].includes(loan.recordedStatus)} /></td>
@@ -137,5 +140,6 @@ export default function ActiveLoansWorkspace() {
     {selected && <LoanDetailsModal applicationId={selected} onClose={() => setSelected(null)} />}
     {paymentLoan && <CounterPaymentDialog key={paymentLoan} loanId={paymentLoan} onClose={() => setPaymentLoan(null)} onSaved={() => setVersion(current => current + 1)} />}
     {repaymentLoan && <RepaymentDetailsDialog loanId={repaymentLoan} onClose={() => setRepaymentLoan(null)} onUpdated={() => setVersion(current => current + 1)} />}
+    {printApplication && <PrintLoanPapers applicationId={printApplication} onClose={() => setPrintApplication(null)} />}
   </Card>;
 }

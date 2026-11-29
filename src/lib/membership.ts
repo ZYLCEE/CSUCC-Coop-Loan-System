@@ -37,10 +37,10 @@ export function normalizeMembershipType(value: unknown): MembershipType {
     return null;
   }
 
-  const normalizedValue = value.trim().toLowerCase();
-  return normalizedValue === "regular" || normalizedValue === "associate"
-    ? normalizedValue
-    : null;
+  const normalizedValue = value.trim().toLowerCase().replace(/\s+/g, " ");
+  if (normalizedValue === "regular" || normalizedValue === "regular member") return "regular";
+  if (normalizedValue === "associate" || normalizedValue === "associate member") return "associate";
+  return null;
 }
 
 export const normalizeMembershipMemberId = (memberId: string) =>

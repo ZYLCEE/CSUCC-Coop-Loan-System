@@ -1,0 +1,108 @@
+"use client";
+
+import { Files, History } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import CounterPaymentDialog from "@/components/active-loans/CounterPaymentDialog";
+import { actionButtonStyles } from "@/components/shared/actionButtonStyles";
+import { LoadingState } from "@/components/ui/Feedback";
+import { DetailDialog } from "@/components/ui/DetailDialog";
+import { pesos } from "@/lib/counterPayments";
+import { getSupabaseClient } from "@/lib/supabase";
+import LoanDocumentsModal from "./LoanDocumentsModal";
+
+export default function LoanDetailsModal({ applicationId, onClose }: { applicationId: string; onClose: () => void }) {
+  const [record, setRecord] = useState<Record<string, unknown> | null>(null);
+  const [payments, setPayments] = useState<Record<string, unknown>[]>([]);
+  const [error, setError] = useState("");
+  const [documents, setDocuments] = useState(false);
+  const [paymentOpen, setPaymentOpen] = useState(false);
+  const detailAction = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!documents && !paymentOpen && detailAction.current) {
+      detailAction.current.focus({ preventScroll: true });
+      detailAction.current = null;
+    }
+  }, [documents, paymentOpen]);
+
+  useEffect(() => {
+    if (paymentOpen) return;
+
+    let active = true;
+    void (async () => {
+      const client = getSupabaseClient();
+      const { data, error } = await client.from("loan_applications").select("*").eq("application_id", applicationId).single();
+      if (error) throw error;
+      const result = await client.from("loan_payments").select("*").eq("loan_application_id", data.id).order("payment_date", { ascending: false });
+      if (result.error) throw result.error;
+      if (active) {
+        setRecord(data);
+        setPayments(result.data);
+        setError("");
+      }
+    })().catch(error => { if (active) setError(error.message); });
+    return () => { active = false; };
+  }, [applicationId, paymentOpen]);
+
+  return (
+    <>
+      <DetailDialog title="Loan details" subtitle={applicationId} onClose={onClose} className="max-w-[1080px]" dismissOnBackdrop
+        footer={<><button type="button" data-dialog-close className={actionButtonStyles()}>Close</button>
+          {record && !error && <>
+
+                <button type="button" className={actionButtonStyles()} onClick={(event) => {
+                  detailAction.current = event.currentTarget;
+                  setDocuments(true);
+                }}>
+                  <Files className="h-4 w-4" aria-hidden="true" />
+                  View documents
+                </button>
+                <button type="button" className={`${actionButtonStyles("primary")} max-w-full whitespace-normal!`} onClick={(event) => {
+                  detailAction.current = event.currentTarget;
+                  setPaymentOpen(true);
+                }}>
+                  <History className="h-4 w-4" aria-hidden="true" />
+                  Open payment history
+                </button></>}
+        </>}>
+          {error ? (
+            <p role="alert" className="text-body text-status-danger">{error}</p>
+          ) : !record ? (
+            <LoadingState label="Loading loan…" />
+          ) : (
+            <>
+              <dl className="grid grid-cols-1 gap-x-6 gap-y-3 min-[480px]:grid-cols-2 md:grid-cols-3 md:gap-y-2 lg:grid-cols-4 lg:gap-y-3">
+                {Object.entries(record).filter(([key]) => !["id", "member_id"].includes(key)).map(([key, value]) => (
+                  <div key={key} className={value != null && (key === "purpose" || key === "release_notes") ? "min-w-0 min-[480px]:col-span-2" : "min-w-0"}>
+                    <dt className="text-xs font-medium capitalize text-portal-secondary">{key.replaceAll("_", " ")}</dt>
+                    <dd className="mt-0.5 whitespace-pre-wrap text-sm leading-5 [overflow-wrap:anywhere]">
+                      {value == null ? "Not recorded" : String(value)}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <section className="mt-3 border-t border-portal-border-subtle pt-3" aria-label="Payment history">
+                <h3 className="text-sm font-semibold">Payment history</h3>
+                {payments.length > 0 ? (
+                  <ul className="mt-2 grid gap-x-5 gap-y-1.5 text-xs leading-5 text-slate-700 sm:grid-cols-2">
+                    {payments.slice(0, 10).map(payment => (
+                      <li key={String(payment.id)} className="[overflow-wrap:anywhere]">
+                        {String(payment.payment_date ?? "Date not recorded")} · {payment.payment_amount != null && Number.isFinite(Number(payment.payment_amount)) ? pesos(Number(payment.payment_amount)) : "Amount not recorded"} · {String(payment.payment_method ?? "Method not recorded").replaceAll("_", " ")} · {String(payment.receipt_number ?? "Receipt not recorded")} · {String(payment.payment_status ?? "Status not recorded")}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-1 text-sm text-portal-secondary">No payments recorded.</p>
+                )}
+              </section>
+
+
+            </>
+          )}
+      </DetailDialog>
+      {documents && <LoanDocumentsModal applicationId={applicationId} onClose={() => setDocuments(false)} />}
+      {paymentOpen && record && <CounterPaymentDialog loanId={String(record.id)} onClose={() => setPaymentOpen(false)} />}
+    </>
+  );
+}

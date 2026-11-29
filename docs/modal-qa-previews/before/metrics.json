@@ -1,0 +1,1124 @@
+[
+  {
+    "scenario": "account-view",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "member-details-title",
+    "width": 480,
+    "height": 495.140625,
+    "x": 443,
+    "y": 136.421875,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Close",
+        "height": 36
+      }
+    ]
+  },
+  {
+    "scenario": "account-create",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_0_",
+    "width": 760,
+    "height": 736,
+    "x": 303,
+    "y": 16,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": true,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Create Account",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "account-edit",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_0_",
+    "width": 760,
+    "height": 634.140625,
+    "x": 303,
+    "y": 66.921875,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Save Changes",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "password-form",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_0_",
+    "width": 480,
+    "height": 443.140625,
+    "x": 443,
+    "y": 162.421875,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Continue to Verify",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "loan-details",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_0_",
+    "width": 1080,
+    "height": 390.140625,
+    "x": 143,
+    "y": 188.921875,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": null,
+    "scrollable": false,
+    "footerVisible": null,
+    "horizontalOverflow": false,
+    "buttons": []
+  },
+  {
+    "scenario": "documents",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "loan-documents-title",
+    "width": 576,
+    "height": 288.640625,
+    "x": 395,
+    "y": 239.671875,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": null,
+    "scrollable": false,
+    "footerVisible": null,
+    "horizontalOverflow": false,
+    "buttons": []
+  },
+  {
+    "scenario": "announcement-form",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_0_",
+    "width": 1080,
+    "height": 736,
+    "x": 143,
+    "y": 16,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": true,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Save Draft",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "warning",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_0_",
+    "width": 480,
+    "height": 313.75,
+    "x": 443,
+    "y": 227.125,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Save settings",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "destructive",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_0_",
+    "width": 480,
+    "height": 305,
+    "x": 443,
+    "y": 231.5,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Delete document",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "error-result",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_0_",
+    "width": 480,
+    "height": 275.171875,
+    "x": 443,
+    "y": 246.40625,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "OK",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "approval-security",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_0_",
+    "width": 480,
+    "height": 281.5,
+    "x": 443,
+    "y": 243.25,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Verify password",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "approval-review",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_1_",
+    "width": 480,
+    "height": 399.5,
+    "x": 443,
+    "y": 184.25,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Approve Loan",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "success-result",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_2_",
+    "width": 480,
+    "height": 252.78125,
+    "x": 443,
+    "y": 257.609375,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "OK",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "release-form",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "release-loan-title",
+    "width": 760,
+    "height": 736,
+    "x": 303,
+    "y": 16,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": true,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Review release",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "release-review",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_1_",
+    "width": 480,
+    "height": 599.25,
+    "x": 443,
+    "y": 84.375,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Edit details",
+        "height": 40
+      },
+      {
+        "text": "Confirm release",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "release-error",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_1_",
+    "width": 480,
+    "height": 663.640625,
+    "x": 443,
+    "y": 52.171875,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Edit details",
+        "height": 40
+      },
+      {
+        "text": "Confirm release",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "payment-form",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "counter-payment-title",
+    "width": 896,
+    "height": 736,
+    "x": 235,
+    "y": 16,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": null,
+    "scrollable": true,
+    "footerVisible": null,
+    "horizontalOverflow": false,
+    "buttons": []
+  },
+  {
+    "scenario": "payment-review",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_1_",
+    "width": 480,
+    "height": 608,
+    "x": 443,
+    "y": 80,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Edit details",
+        "height": 40
+      },
+      {
+        "text": "Confirm and record",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "payment-reversal",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_1_",
+    "width": 480,
+    "height": 554.75,
+    "x": 443,
+    "y": 106.625,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Confirm reversal",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "loading",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "release-loan-title",
+    "width": 760,
+    "height": 160.5,
+    "x": 303,
+    "y": 303.75,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": null,
+    "scrollable": false,
+    "footerVisible": null,
+    "horizontalOverflow": false,
+    "buttons": []
+  },
+  {
+    "scenario": "unsaved",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "name": "_r_1_",
+    "width": 480,
+    "height": 227.5,
+    "x": 443,
+    "y": 270.25,
+    "radius": "16px",
+    "headerPadding": "16px 20px",
+    "bodyPadding": "20px",
+    "footerPadding": "16px 20px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Keep editing",
+        "height": 40
+      },
+      {
+        "text": "Discard changes",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "account-view",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "member-details-title",
+    "width": 366,
+    "height": 508.140625,
+    "x": 12,
+    "y": 167.921875,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Close",
+        "height": 36
+      }
+    ]
+  },
+  {
+    "scenario": "account-create",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_0_",
+    "width": 366,
+    "height": 812,
+    "x": 12,
+    "y": 16,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": true,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Create Account",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "account-edit",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_0_",
+    "width": 366,
+    "height": 812,
+    "x": 12,
+    "y": 16,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": true,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Save Changes",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "password-form",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_0_",
+    "width": 366,
+    "height": 435.140625,
+    "x": 12,
+    "y": 204.421875,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Continue to Verify",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "loan-details",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_0_",
+    "width": 366,
+    "height": 780.140625,
+    "x": 12,
+    "y": 31.921875,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": null,
+    "scrollable": false,
+    "footerVisible": null,
+    "horizontalOverflow": false,
+    "buttons": []
+  },
+  {
+    "scenario": "documents",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "loan-documents-title",
+    "width": 366,
+    "height": 304.140625,
+    "x": 12,
+    "y": 269.921875,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": null,
+    "scrollable": false,
+    "footerVisible": null,
+    "horizontalOverflow": false,
+    "buttons": []
+  },
+  {
+    "scenario": "announcement-form",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_0_",
+    "width": 366,
+    "height": 812,
+    "x": 12,
+    "y": 16,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": true,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Save Draft",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "warning",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_0_",
+    "width": 366,
+    "height": 350.75,
+    "x": 12,
+    "y": 246.625,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Save settings",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "destructive",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_0_",
+    "width": 366,
+    "height": 334.78125,
+    "x": 12,
+    "y": 254.609375,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Delete document",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "error-result",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_0_",
+    "width": 366,
+    "height": 289.5625,
+    "x": 12,
+    "y": 277.21875,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "OK",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "approval-security",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_0_",
+    "width": 366,
+    "height": 273.5,
+    "x": 12,
+    "y": 285.25,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Verify password",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "approval-review",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_1_",
+    "width": 366,
+    "height": 504.25,
+    "x": 12,
+    "y": 169.875,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Approve Loan",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "success-result",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_2_",
+    "width": 366,
+    "height": 244.78125,
+    "x": 12,
+    "y": 299.609375,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "OK",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "release-form",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "release-loan-title",
+    "width": 366,
+    "height": 812,
+    "x": 12,
+    "y": 16,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": true,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Review release",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "release-review",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_1_",
+    "width": 366,
+    "height": 797,
+    "x": 12,
+    "y": 23.5,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Edit details",
+        "height": 40
+      },
+      {
+        "text": "Confirm release",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "release-error",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_1_",
+    "width": 366,
+    "height": 812,
+    "x": 12,
+    "y": 16,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": true,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Edit details",
+        "height": 40
+      },
+      {
+        "text": "Confirm release",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "payment-form",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "counter-payment-title",
+    "width": 366,
+    "height": 812,
+    "x": 12,
+    "y": 16,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": null,
+    "scrollable": true,
+    "footerVisible": null,
+    "horizontalOverflow": false,
+    "buttons": []
+  },
+  {
+    "scenario": "payment-review",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_1_",
+    "width": 366,
+    "height": 812,
+    "x": 12,
+    "y": 16,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": true,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Edit details",
+        "height": 40
+      },
+      {
+        "text": "Confirm and record",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "payment-reversal",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_1_",
+    "width": 366,
+    "height": 697.28125,
+    "x": 12,
+    "y": 73.359375,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "height": 40
+      },
+      {
+        "text": "Confirm reversal",
+        "height": 40
+      }
+    ]
+  },
+  {
+    "scenario": "loading",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "release-loan-title",
+    "width": 366,
+    "height": 156.5,
+    "x": 12,
+    "y": 343.75,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": null,
+    "scrollable": false,
+    "footerVisible": null,
+    "horizontalOverflow": false,
+    "buttons": []
+  },
+  {
+    "scenario": "unsaved",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "name": "_r_1_",
+    "width": 366,
+    "height": 219.5,
+    "x": 12,
+    "y": 312.25,
+    "radius": "16px",
+    "headerPadding": "14px 16px",
+    "bodyPadding": "20px",
+    "footerPadding": "14px 16px",
+    "scrollable": false,
+    "footerVisible": true,
+    "horizontalOverflow": false,
+    "buttons": [
+      {
+        "text": "Keep editing",
+        "height": 40
+      },
+      {
+        "text": "Discard changes",
+        "height": 40
+      }
+    ]
+  }
+]

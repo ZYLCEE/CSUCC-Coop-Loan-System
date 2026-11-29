@@ -1,0 +1,28 @@
+{
+  "project": "jhgsqvxlvwhrwpcekvpq",
+  "checkedAt": "2026-11-10T02:57:46.921Z",
+  "passed": true,
+  "authenticatedSuperAdminCapability": "separately confirmed by user in existing Chrome through the frontend capability gate",
+  "realOperationsPerformed": false,
+  "results": [
+    {
+      "name": "missing-user-denied",
+      "status": 401,
+      "allowOrigin": null
+    },
+    {
+      "name": "invalid-user-denied",
+      "status": 401,
+      "allowOrigin": "*"
+    },
+    {
+      "name": "localhost-cors",
+      "status": 200,
+      "allowOrigin": "http://localhost:3000"
+    },
+    {
+      "name": "local-route-http-only",
+      "status": 200
+    }
+  ]
+}

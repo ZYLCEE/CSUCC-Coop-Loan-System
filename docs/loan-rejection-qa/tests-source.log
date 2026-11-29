@@ -1,0 +1,208 @@
+✔ canonical backend capability and authenticated role checks fail closed (137.5085ms)
+✔ reason, request ID, eligible expected state and real password verification required (55.6199ms)
+✔ verified grant binds actor, action, application and reason; execute is single use (48.9587ms)
+✔ conflict never succeeds or leaks internal errors; generic status action cannot bypass reason (29.7136ms)
+✔ seed identity remains valid after database rewrites display IDs (33.0493ms)
+✔ preview cannot create Auth users, credentials or database changes (1.8205ms)
+✔ repair creates a least-privilege member, changes only user_id, and reruns without password resets (1.7702ms)
+✔ an existing unrelated Auth identity is never adopted or overwritten (1.5037ms)
+✔ signup trigger linking the original profile counts as success without another update (0.9688ms)
+✔ automatic duplicate profile stops repair without deleting or moving data (0.8347ms)
+✔ interrupted repair reuses its owned Auth user without creating another (0.6091ms)
+(node:446420) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/src/lib/adminPrivileges.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\zylcee\Desktop\COOP\coop_frontend_admin\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ password verification is separate from delivery and creates no messages (105.7918ms)
+✔ assigned admins can send after verification, and revocation is checked before execution (11.202ms)
+✔ only active Super Admin users can verify or execute; wrong passwords fail closed (20.9431ms)
+✔ confirmed delivery maps database types and reports actual counts; grant replay does not insert again (8.2858ms)
+✔ a grant is bound to the complete notification, action, recipient and user (5.1505ms)
+✔ persistence errors and missing recipient delivery never claim success (4.5254ms)
+✔ scheduled and specific-member requests preserve their validated destinations (4.94ms)
+✔ unverified requests, unsupported recipients and oversized content are rejected (5.1077ms)
+(node:445868) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/src/lib/adminPrivileges.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\zylcee\Desktop\COOP\coop_frontend_admin\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ only Super Admin can read or change privileges, including direct API requests (97.9992ms)
+✔ listing returns only admin accounts and does not expose credentials or metadata (15.0733ms)
+✔ password-verified grants persist per admin and preserve unrelated metadata (9.0951ms)
+✔ member/Super Admin targets, inactive accounts, unknown keys and wrong passwords cannot change privileges (8.1706ms)
+✔ an audit failure is reported without pretending the saved permissions failed (2.2887ms)
+(node:446444) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/src/lib/adminPrivileges.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\zylcee\Desktop\COOP\coop_frontend_admin\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ both admin roles can load their profile without a linked member record (86.6188ms)
+✔ missing, member and inactive sessions cannot read or change admin profiles (44.8558ms)
+✔ profile save persists Auth metadata without creating a member or changing account privileges (3.3734ms)
+✔ linked profiles are scoped to the signed-in user and synchronized with Auth (2.5857ms)
+✔ invalid fields, failed writes and partial synchronization return actionable errors (8.5431ms)
+✔ password update verifies identity and current password through an isolated session (2.4857ms)
+✔ wrong passwords, another verified identity, mismatches and Auth failures never claim a password changed (4.338ms)
+✔ activity failures do not prevent loading profiles or hide successful updates (3.2308ms)
+✔ Super Admin email changes verify the current password and preserve pending confirmation (2.1504ms)
+✔ email requests deny non-super admins, wrong passwords, invalid addresses and identity overrides (9.1586ms)
+✔ Auth-confirmed immediate changes are reported accurately without bypassing confirmation (1.6125ms)
+✔ email delivery failures return the actual Auth error code and a useful explanation (2.148ms)
+(node:440380) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/src/lib/adminPrivileges.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\zylcee\Desktop\COOP\coop_frontend_admin\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ missing, expired and member credentials cannot read admin data (139.3131ms)
+✔ regular admins can read but cannot write configuration or delete documents (4.7861ms)
+✔ pagination reads beyond a service page and active list excludes unreleased and completed loans (8.0239ms)
+✔ an approved loan enters Active Loans only after being marked as released (19.763ms)
+✔ arbitrary tables and write operations to financial tables are rejected (18.9882ms)
+✔ portal settings are persisted only after validation and use private storage (17.175ms)
+✔ document path traversal is rejected before storage deletion (1.6196ms)
+✔ document privileges grant only the assigned operation and revocation denies it again (3.7551ms)
+✔ general settings can be saved by an individually authorized admin (2.2374ms)
+✔ documents combine existing loan attachments and cooperative uploads using the correct private buckets (30.9059ms)
+✔ loan documents remain visible without a cooperative uploads bucket and beyond the first query page (13.6885ms)
+✔ a missing stored file does not hide other document records (4.5768ms)
+✔ loan attachment IDs cannot be deleted through the cooperative document endpoint (1.893ms)
+(node:439700) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/src/components/dashboard/dashboard-model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\zylcee\Desktop\COOP\coop_frontend_admin\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the complete portfolio is loaded beyond API row limits, including smaller server page caps (33.0448ms)
+✔ incomplete, changing or duplicate portfolio snapshots fail rather than undercount (4.7947ms)
+✔ invalid dates and amounts cannot turn into valid reporting values (2.2786ms)
+✔ failed loan requests stay distinguishable from a successfully empty portfolio (6.5814ms)
+(node:441632) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/src/components/dashboard/dashboard-model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\zylcee\Desktop\COOP\coop_frontend_admin\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ reporting follows Manila month/year boundaries, including last January's December (268.2648ms)
+✔ submission and approval are separate events, including subsequently released loans (8.8187ms)
+✔ only dated releases count, once per application, using centavo arithmetic (2.2581ms)
+✔ pending and recent records do not change with the reporting period (20.2114ms)
+✔ active members exclude administrators, inactive, suspended, unlinked and duplicate accounts (0.7292ms)
+✔ missing event dates produce unavailable values rather than false zeros (1.542ms)
+✔ a valid empty report contains zeros and an empty-state chart (19.5377ms)
+✔ recent applications use raw submission date, creation-time tie break, and a five-row limit (1.6477ms)
+(node:439368) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/src/components/dashboard/loan-type-distribution.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\zylcee\Desktop\COOP\coop_frontend_admin\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ distribution follows existing active statuses, counts loans instead of amounts, and deduplicates IDs (129.1751ms)
+✔ categories come from the records and keep their colors when order or other categories change (2.6645ms)
+✔ empty and missing-type data are distinguished without inventing categories or percentages (0.5321ms)
+✔ pending: curated fields and lifecycle-specific information (71.6772ms)
+✔ under review: curated fields and lifecycle-specific information (1.578ms)
+✔ rejected: curated fields and lifecycle-specific information (1.1183ms)
+✔ approved: curated fields and lifecycle-specific information (1.688ms)
+✔ released: curated fields and lifecycle-specific information (1.4258ms)
+✔ completed: curated fields and lifecycle-specific information (1.616ms)
+✔ overdue: curated fields and lifecycle-specific information (1.0765ms)
+✔ missing, invalid and empty values never become fabricated money or dates (0.9319ms)
+✔ date-only values preserve calendar day and timestamp instants use Manila (1.5401ms)
+✔ existing status normalization handles spaces and underscores; unknown status grants no ledger entry (0.62ms)
+✔ member relationship supports array or null without exposing internal member UUID (1.1681ms)
+✔ actual private rejection metadata is shown only for rejected applications (6.1399ms)
+✔ overlapping account loads share one refresh and retry with the new token (93.8009ms)
+✔ expired refresh credentials produce a recoverable session error (3.0695ms)
+✔ network failure during refresh does not claim the user session has expired (2.3996ms)
+✔ a service rejection of a valid refreshed user is distinguished from an expired session (15.6985ms)
+✔ a repeatedly rejected invalid user is prompted to sign in and retries remain bounded (5.3179ms)
+✔ access denials never refresh tokens and missing sessions never call the account service (6.4535ms)
+✔ unread counts are exact, recipient-scoped, and distinguish zero from unavailable (56.4339ms)
+✔ list queries request only safe fields, newest first, with real pagination and unread filtering (2.4904ms)
+✔ foreign-recipient or broadcast records fail closed even if an overly broad policy returns them (3.49ms)
+✔ wrong, non-admin, inactive and expired sessions never issue notification queries (2.6475ms)
+✔ mark-as-read updates only read on the intended recipient's matching unread record (5.516ms)
+✔ a no-op update must verify the record is already read rather than pretending it persisted (2.2552ms)
+✔ mark all covers all own unread records, not just the visible page (1.7609ms)
+✔ read failures and denied bulk writes produce errors (1.1626ms)
+✔ notification destinations use only existing role-prefixed routes (0.7542ms)
+✔ read/category/search filters run on the server and keep the recipient predicate (5.5225ms)
+✔ relative timestamps handle recent and invalid dates (97.049ms)
+(node:447328) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/src/lib/adminPrivileges.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\zylcee\Desktop\COOP\coop_frontend_admin\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ privileges default to denied, are scoped per admin, and ignore user-editable metadata (2.0985ms)
+✔ blocked, banned, member and missing accounts cannot inherit admin capabilities (1.6322ms)
+✔ unknown privileges, duplicate entries and invalid data are rejected (1.746ms)
+✔ announcement lists use exact counts, server statuses, escaped title/content search and bounded pagination (29.3352ms)
+✔ unavailable service and malformed dates/status/category are not presented as empty data (2.8354ms)
+✔ categories come from stored definitions and unsupported setup does not invent capabilities (2.3511ms)
+✔ write requests use the persisted RPC and version; no optimistic record or notification insert is created (1.9061ms)
+✔ Admin reads are allowed but existing Super Admin write permission remains mandatory (2.2945ms)
+✔ stale writes and missing scheduler return actionable failures (2.961ms)
+✔ invalid content and past schedules never reach the write RPC (1.475ms)
+✔ Philippine schedules do not depend on the workstation timezone and reject invalid calendar dates (111.4311ms)
+✔ Loan Applicants retains applications awaiting release and excludes post-release statuses (99.9766ms)
+✔ a released loan leaves Loan Applicants while its details remain available (2.78ms)
+✔ rejection input validation trims and rejects empty or oversized reasons (367.9554ms)
+✔ capability is unavailable with legacy, missing or inconsistent server contracts (151.1696ms)
+✔ private details reads distinguish missing historical metadata from denied/failed reads (138.4698ms)
+✔ existing application listing retains rejected records and filters in the established status contract (593.674ms)
+✔ release preview loads policy rates and looks up the application number (6.4808ms)
+✔ release submits the recorded approval amount, reference and retry identifier without changing the amount (55.3519ms)
+✔ release fee preview rounds one-time fees to cents and subtracts them from proceeds (0.5627ms)
+✔ invalid dates, blank references, missing approval and already released loans do not reach the database (6.4054ms)
+✔ missing setup and duplicate references have actionable messages (3.0925ms)
+(node:443284) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/src/lib/adminPrivileges.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\zylcee\Desktop\COOP\coop_frontend_admin\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ outgoing history uses the existing outgoing metadata contract, not recipient inbox rows (15.3926ms)
+✔ history status/search/pagination are server queries (1.3469ms)
+✔ missing metadata is unavailable, whereas a valid empty ledger remains empty (1.5969ms)
+✔ incoming or unsupported-status records cannot masquerade as outgoing delivery history (1.0165ms)
+✔ current outgoing permissions are preserved and unauthorized requests never query records (1.1601ms)
+(node:440104) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/src/lib/profileModel.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\zylcee\Desktop\COOP\coop_frontend_admin\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ profile edits normalize whitespace and accept international names and contact numbers (4.0229ms)
+✔ invalid personal data and attempts to edit access or identity are rejected (1.6862ms)
+✔ password changes require matching, strong, different passwords and never trim them (1.0949ms)
+✔ email changes validate the address and password and reject identity overrides (1.2414ms)
+✔ email-change errors distinguish delivery configuration, rate limits and account conflicts (3.205ms)
+✔ both stages of notification actions use the dedicated authenticated endpoint (102.6404ms)
+✔ other protected operations keep their existing edge service and payload (1.0963ms)
+✔ missing sessions fail before sending and API errors remain visible in the verification dialog (9.2387ms)
+✔ daily, weekly and monthly reporting use exclusive end dates across year and leap boundaries (5.3549ms)
+✔ invalid dates and unknown report periods cannot silently generate another report (1.0078ms)
+{
+  "result": "PASS",
+  "checks": [
+    "real migration executes successfully",
+    "scheduling stays disabled without a configured job",
+    "members cannot read drafts, write records or invoke publication workers; direct writes are denied",
+    "Admin read-only and blocked-account restrictions are enforced in PostgreSQL",
+    "publication is persisted, stale edits fail, active members receive exactly one alert and edits do not resend",
+    "archive removes member visibility; restore stays private; published records cannot be deleted; republish deduplicates notifications",
+    "due jobs publish once and notify only after publication; repeated worker runs do not duplicate alerts",
+    "failed notification inserts roll back publication and delivery receipts atomically",
+    "cancel schedule preserves a draft; never-published drafts can be deleted",
+    "revoked authors cannot publish scheduled posts; audit records persist"
+  ]
+}
+✔ supabase\tests\announcements.test.mjs (24805.8755ms)
+✔ automatic counter receipts use installment arrears and preserve the reviewed allocation (26747.4231ms)
+✔ counter payment SQL: permissions, exact allocations, duplicate protection, balances and audited reversals (26097.7867ms)
+▶ secure rejection SQL: lifecycle, authorization, private audit, replay, stale decisions and atomic notification
+  ✔ browser roles cannot invoke mutation or capability; member cannot read private reasons (94.7106ms)
+  ✔ service rejects unauthenticated, ordinary Admin and blocked Super Admin actors (42.5678ms)
+  ✔ required reason, length and expected state enforced by SQL (23.3159ms)
+  ✔ Pending and Under Review succeed; audit and notification are idempotent and reason remains private (92.8156ms)
+  ✔ Approved, Rejected, Released, Completed and Overdue cannot be rejected (21.4766ms)
+  ✔ stale open review cannot overwrite another decision or changed review state (28.9288ms)
+  ✔ inconsistent release metadata blocks rejection even with an eligible status (6.7913ms)
+  ✔ notification failure rolls back both decision and success audit; no principal change (28.7491ms)
+✔ secure rejection SQL: lifecycle, authorization, private audit, replay, stale decisions and atomic notification (26394.3714ms)
+✔ loan release SQL: approval/date checks, authorization, retry safety, audit and counter-payment eligibility (25498.6664ms)
+✔ new loan submissions leave private inbox records with independent read state (24805.8068ms)
+ℹ tests 144
+ℹ suites 0
+ℹ pass 144
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31188.1324

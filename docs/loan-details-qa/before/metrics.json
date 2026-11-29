@@ -1,0 +1,254 @@
+[
+  {
+    "status": "pending",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "width": 1080,
+    "height": 598.140625,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "under review",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "width": 1080,
+    "height": 598.140625,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "rejected",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "width": 1080,
+    "height": 598.140625,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "approved",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "width": 1080,
+    "height": 598.140625,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "released",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "width": 1080,
+    "height": 598.140625,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "completed",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "width": 1080,
+    "height": 598.140625,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "overdue",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "width": 1080,
+    "height": 598.140625,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "pending",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "width": 744,
+    "height": 644.140625,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "under review",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "width": 744,
+    "height": 644.140625,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "rejected",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "width": 744,
+    "height": 644.140625,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "approved",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "width": 744,
+    "height": 644.140625,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "released",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "width": 744,
+    "height": 644.140625,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "completed",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "width": 744,
+    "height": 644.140625,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "overdue",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "width": 744,
+    "height": 644.140625,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "pending",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "width": 366,
+    "height": 812,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "under review",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "width": 366,
+    "height": 812,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "rejected",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "width": 366,
+    "height": 812,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "approved",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "width": 366,
+    "height": 812,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "released",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "width": 366,
+    "height": 812,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "completed",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "width": 366,
+    "height": 812,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "overdue",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "width": 366,
+    "height": 812,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "name": "secure-admin-action",
+  "version": 10,
+  "status": "ACTIVE",
+  "verify_jwt": true
+}

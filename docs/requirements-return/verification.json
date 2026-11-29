@@ -1,0 +1,18 @@
+{
+  "applied": true,
+  "migration": "20261112100000_allow_requirements_return_transition.sql",
+  "sha256": "9da011f962d43b25b806c8138b92cb75844720d6a57c1abed0fc91f15e436b7a",
+  "hostedGuardMatchesTestedMigration": true,
+  "existingMutationAndDispatcherPreserved": true,
+  "hostedMutationMatchesOfflineTestSource": true,
+  "application": {
+    "applicationId": "LA-2026-447641",
+    "status": "pending"
+  },
+  "applicationReturnedByVerification": false,
+  "tests": {
+    "offlinePostgresReturnRegression": "passed",
+    "sourceApiAndModelTests": 22,
+    "eslint": "passed"
+  }
+}

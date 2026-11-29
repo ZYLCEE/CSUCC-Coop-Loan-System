@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-11-10T01:13:07.004Z",
+  "results": [
+    {
+      "name": "no-user-capability",
+      "status": 401,
+      "allowOrigin": null
+    },
+    {
+      "name": "invalid-user-capability",
+      "status": 401,
+      "allowOrigin": "*"
+    },
+    {
+      "name": "localhost-cors",
+      "status": 200,
+      "allowOrigin": "http://localhost:3000"
+    },
+    {
+      "name": "rejection-rpc-schema",
+      "status": 200,
+      "visible": [
+        "loan_rejection_capability",
+        "reject_loan_application",
+        "loan_rejection_details"
+      ]
+    },
+    {
+      "name": "local-frontend-route",
+      "status": 200
+    }
+  ]
+}

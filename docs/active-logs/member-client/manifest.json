@@ -1,0 +1,41 @@
+{
+  "root": "C:\\Users\\zylcee\\Desktop\\COOP\\coop_frontend_client",
+  "files": [
+    {
+      "path": "lib/main.dart",
+      "originalSha256": "4b1aa6b4971c952673ff44a4078adea3ba36ee611e7a110677888e3130291b5c"
+    },
+    {
+      "path": "lib/dashboard.dart",
+      "originalSha256": "27f044557c8e080b06253fbd88a1bf3cbaebbe4bea292161978b4d59b9925cdb"
+    },
+    {
+      "path": "lib/services/supabase_service.dart",
+      "originalSha256": "f19799670c8a36f96497a9897268eb4f51b3d715daada0a93798e82bb63a3d89"
+    },
+    {
+      "path": "lib/drawer_menu.dart",
+      "originalSha256": "5adc2c564a696c6ec8e431d33e3c4c9b44d4f6491c2a0307a4be9f088a08444c"
+    },
+    {
+      "path": "lib/services/member_activity_service.dart",
+      "originalSha256": null
+    },
+    {
+      "path": "lib/member_activity_boundary.dart",
+      "originalSha256": null
+    },
+    {
+      "path": "lib/active_logs_screen.dart",
+      "originalSha256": null
+    },
+    {
+      "path": "test/member_activity_service_test.dart",
+      "originalSha256": null
+    },
+    {
+      "path": "test/active_logs_screen_test.dart",
+      "originalSha256": null
+    }
+  ]
+}

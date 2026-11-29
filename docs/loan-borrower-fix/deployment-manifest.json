@@ -1,0 +1,13 @@
+{
+  "project": "jhgsqvxlvwhrwpcekvpq",
+  "function": "secure-admin-action",
+  "baselineVersion": 10,
+  "deployedVersion": 11,
+  "status": "ACTIVE",
+  "verifyJwt": true,
+  "baselineSourceSha256": "983fd1825e0194595a0691c352c1703857fb47e0371b6ef1db0d8a98e0712a4e",
+  "deployedSourceSha256": "a07767899aa79467c19bf84c201de2a3404499bdadb5ecfe9da814689f2df089",
+  "onlyBackendChange": "Explicit borrower FK for approval lookup",
+  "dataMigrations": 0,
+  "realApprovalOperations": 0
+}

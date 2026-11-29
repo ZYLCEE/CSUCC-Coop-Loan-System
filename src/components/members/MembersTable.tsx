@@ -158,7 +158,7 @@ export default function MembersTable({
               <th scope="col">
                 Membership Type
               </th>
-              <th scope="col">
+              <th scope="col" className="text-center">
               Department
               </th>
               <th scope="col">
@@ -208,7 +208,7 @@ export default function MembersTable({
                       <span className="text-caption text-portal-secondary">N/A</span>
                     )}
                   </td>
-                  <td className="truncate text-body font-normal text-portal-primary" title={member.department}>
+                  <td className="truncate text-center text-body font-normal text-portal-primary" title={member.department}>
                     {member.role === "Member" ? member.department || "N/A" : "N/A"}
                   </td>
                   <td>

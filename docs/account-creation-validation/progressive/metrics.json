@@ -1,0 +1,470 @@
+[
+  {
+    "name": "create-initial",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 736
+  },
+  {
+    "name": "full-name-guidance",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 736
+  },
+  {
+    "name": "email-guidance",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 736
+  },
+  {
+    "name": "invalid-fields",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 736
+  },
+  {
+    "name": "weak-password",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 736
+  },
+  {
+    "name": "strong-password",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 736
+  },
+  {
+    "name": "valid-fields",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 736
+  },
+  {
+    "name": "super-admin-password",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 409.640625
+  },
+  {
+    "name": "verification-error",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 474.03125
+  },
+  {
+    "name": "final-confirmation",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 484
+  },
+  {
+    "name": "server-error",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 232.390625
+  },
+  {
+    "name": "waiting-for-response",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 484
+  },
+  {
+    "name": "success",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 232.390625
+  },
+  {
+    "name": "create-initial",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 744,
+    "height": 750
+  },
+  {
+    "name": "full-name-guidance",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 744,
+    "height": 774
+  },
+  {
+    "name": "email-guidance",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 744,
+    "height": 794
+  },
+  {
+    "name": "invalid-fields",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 744,
+    "height": 838
+  },
+  {
+    "name": "weak-password",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 744,
+    "height": 862
+  },
+  {
+    "name": "strong-password",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 744,
+    "height": 851
+  },
+  {
+    "name": "valid-fields",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 744,
+    "height": 851
+  },
+  {
+    "name": "super-admin-password",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 409.640625
+  },
+  {
+    "name": "verification-error",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 474.03125
+  },
+  {
+    "name": "final-confirmation",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 484
+  },
+  {
+    "name": "server-error",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 232.390625
+  },
+  {
+    "name": "waiting-for-response",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 484
+  },
+  {
+    "name": "success",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 232.390625
+  },
+  {
+    "name": "create-initial",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 812
+  },
+  {
+    "name": "full-name-guidance",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 812
+  },
+  {
+    "name": "email-guidance",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 812
+  },
+  {
+    "name": "invalid-fields",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 812
+  },
+  {
+    "name": "weak-password",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 812
+  },
+  {
+    "name": "strong-password",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 812
+  },
+  {
+    "name": "valid-fields",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 812
+  },
+  {
+    "name": "super-admin-password",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 466.140625
+  },
+  {
+    "name": "verification-error",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 530.53125
+  },
+  {
+    "name": "final-confirmation",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 591.5
+  },
+  {
+    "name": "server-error",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 224.390625
+  },
+  {
+    "name": "waiting-for-response",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 591.5
+  },
+  {
+    "name": "success",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 224.390625
+  }
+]

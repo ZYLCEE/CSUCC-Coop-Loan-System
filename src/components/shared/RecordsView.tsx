@@ -3,7 +3,7 @@ import PortalPageHeading from "@/components/shared/PortalPageHeading";
 import RecordActionsMenu from "@/components/shared/RecordActionsMenu";
 import ActiveLoansWorkspace from "@/components/active-loans/ActiveLoansWorkspace";
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { adminRequest } from '@/lib/adminRequest';
+import { adminRequest, invalidateAdminRequestCache } from '@/lib/adminRequest';
 import LoanDetailsModal from '@/components/loan-applications/LoanDetailsModal';
 import CounterPaymentDialog from '@/components/active-loans/CounterPaymentDialog';
 import { useAdminAuth } from '@/components/auth/AdminAuthProvider';
@@ -41,7 +41,7 @@ function RecordsTable({ resource, title }: { resource: string; title: string }) 
   const [selected, setSelected] = useState<Record<string, unknown> | null>(null);
   const load = useCallback(async () => {
     setLoading(true); setError('');
-    try { setRows(await adminRequest(resource)); } catch (error) { setError(error instanceof Error ? error.message : 'Loading failed.'); }
+    try { invalidateAdminRequestCache(resource); setRows(await adminRequest(resource)); } catch (error) { setError(error instanceof Error ? error.message : 'Loading failed.'); }
     finally { setLoading(false); }
   }, [resource]);
   useEffect(() => { let active = true; void adminRequest(resource).then(data => { if (active) setRows(data); }).catch(error => { if (active) setError(error.message); }).finally(() => { if (active) setLoading(false); }); return () => { active = false; }; }, [resource]);

@@ -4,11 +4,11 @@ import type {ApplicationVerification} from "@/lib/applicationWorkflow";
 import type {AdminReviewState} from "@/lib/committeeReview";
 import styles from "./processing.module.css";
 
-export default function ProcessingStepper({application,review,currentStep,selectedStep,onSelect,disabled=false,released=false}:{
+export default function ProcessingStepper({application,review,currentStep,selectedStep,onSelect,disabled=false,released=false,compact=false}:{
   application?:ApplicationVerification;review?:AdminReviewState|null;currentStep:ProcessingStep;selectedStep?:ProcessingStep;
-  onSelect?:(step:ProcessingStep)=>void;disabled?:boolean;released?:boolean;
+  onSelect?:(step:ProcessingStep)=>void;disabled?:boolean;released?:boolean;compact?:boolean;
 }) {
-  return <nav aria-label="Application processing steps" className={styles.stepper}><ol>
+  return <nav aria-label="Application processing steps" className={`${styles.stepper} ${compact?styles.compact:""}`}><ol>
     {processingSteps.map(item=>{
       const state=application?processingStepState(item.number,application,review??null):item.number<currentStep||released?"complete":"pending";
       const active=item.number===currentStep&&state!=="complete",selected=item.number===(selectedStep??currentStep);

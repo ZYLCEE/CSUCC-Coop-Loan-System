@@ -19,7 +19,7 @@ import styles from "./ActiveLogs.module.css";
 function Time({value,active=false}:{value:string|null;active?:boolean}){const date=logDateTime(value);return active?<span className="font-semibold text-status-success">Active</span>:date?<time dateTime={value!} className={styles.time}><span>{date.date}</span><span>{date.time}</span></time>:<span className="text-portal-secondary">—</span>;}
 function actionTone(action:string){return /reject|delete|block|reverse/i.test(action)&&!/unblock/i.test(action)?"danger":/login|approv|verif|create|release|record payment/i.test(action)?"success":/logout/i.test(action)?"neutral":"info";}
 function Row({row}:{row:ActiveLogRow}){return <tr>
- <td><span className={styles.account}>{formatAccountNumber(row.accountNumber)}</span></td><td className="font-semibold">{row.name}</td>
+ <td><span className="whitespace-nowrap font-semibold text-coop-dashboard-green">{formatAccountNumber(row.accountNumber)}</span></td><td className="font-semibold">{row.name}</td>
  <td><AccountRoleBadge role={row.role}/></td><td><Badge tone={actionTone(row.action)}>{row.action}</Badge></td>
  <td>{row.browser||row.os?(row.browser??"—")+"/"+(row.os??"—"):"—"}</td><td><Time value={row.timeIn}/></td><td><Time value={row.timeOut} active={row.sessionState==="active"}/></td>
  <td><span className={styles.ip}>{row.ipAddress??"—"}</span></td><td className={styles.details}>{row.details}</td>
@@ -64,8 +64,8 @@ export function ActiveLogsView({viewerRole,hideHeading=false}:{viewerRole:Accoun
   {invalid&&<p role="alert" className="px-4 py-3 text-support text-status-danger">From Date must be on or before To Date.</p>}
   {error&&<div role="alert" className="flex flex-wrap items-center gap-3 px-4 py-3 text-support text-status-danger">{error}<Button size="compact" onClick={()=>setReload(value=>value+1)}>Retry</Button></div>}
   {loading&&!data?<LoadingState label="Loading Active Logs…"/>:<>
-   <DataTable label="Active Logs table" aria-busy={loading} className={styles.table} density="compact"><colgroup>{[12,13,10,13,10,10,10,9,13].map((width,index)=><col key={index} style={{width:width+"%"}}/>)}</colgroup>
-    <thead><tr>{["ID Number","Name","Role","Action","Browser / OS","Time In","Time Out","IP Address","Details"].map(label=><th key={label} scope="col">{label}</th>)}</tr></thead>
+   <DataTable label="Active Logs table" aria-busy={loading} className={styles.table} scrollClassName={styles.noHorizontalScroll} density="compact"><colgroup>{[12,13,10,13,10,10,10,9,13].map((width,index)=><col key={index} style={{width:width+"%"}}/>)}</colgroup>
+    <thead><tr>{["ID Number","Name","Role","Action","Browser / OS","Time In","Time Out","IP Address","Details"].map(label=><th key={label} scope="col" className={label==="ID Number"?"uppercase tracking-wide":undefined}>{label}</th>)}</tr></thead>
     <tbody>{!invalid&&data?.rows.map(row=><Row key={row.id} row={row}/>)}{(invalid||!data?.rows.length)&&<tr><td colSpan={9} className="py-12! text-center! text-portal-secondary">{invalid?"Choose a valid date range.":"No activity logs found."}</td></tr>}</tbody>
    </DataTable>
    <Pagination label="Active Logs pagination" currentPage={current} totalPages={totalPages} totalItems={invalid?0:data?.total??0} showingFrom={(current-1)*pageSize+1} showingTo={Math.min(current*pageSize,data?.total??0)} onPageChange={setPage} itemLabel="entries"

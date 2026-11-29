@@ -20,7 +20,9 @@ export type AdminReviewState={
  finalDecision:{decision:"approve"|"reject";mode:string;reason:string;createdAt:string;actor:string}|null;canManage:boolean;canFinalize:boolean;
 };
 export type ReviewerPacket=CommitteePacket&{
+ documentComments?:{id:string;documentId:string;versionId:string|null;comment:string;reviewer:string;createdAt:string}[];
  crecomConfirmations?:{reviewer:string;signatoryRole:SignatoryRole;committeeMemberNumber?:1|2|null;decision:string;createdAt:string}[];
+ staffChecks?:{verified:boolean;checks:{identity:boolean;eligibility:boolean;terms:boolean}|null;verifiedByName?:string|null;verifiedByRole?:string|null;verifiedAt?:string|null;updateRequired?:boolean};
  appRevision:number;stateHash:string;stale:boolean;canRespond:boolean;requiredApprovals:number;reviewerTarget:number;
  myDecision:{id:string;decision:string;reason:string|null;createdAt:string;reviewer:string;confirmation:string;method:string;signatoryRole?:SignatoryRole|null;committeeMemberNumber?:1|2|null}|null;thread:ReviewEvent[];cycleStatus:string;outcome:string|null;
 };

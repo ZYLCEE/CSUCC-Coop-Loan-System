@@ -1,0 +1,1 @@
+PASS: local PostgreSQL tests completed using synthetic records. No remote migration, assignment, vote or loan change was made.

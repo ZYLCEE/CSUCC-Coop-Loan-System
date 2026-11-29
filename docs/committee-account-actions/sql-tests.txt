@@ -1,0 +1,1 @@
+PASS: migration and PostgreSQL behavior verified locally with synthetic Auth fixtures. No remote schema or account changed.

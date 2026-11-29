@@ -1,0 +1,874 @@
+{
+  "checkedAt": "2026-11-10T00:07:40.120Z",
+  "project": "jhgsqvxlvwhrwpcekvpq",
+  "host": "jhgsqvxlvwhrwpcekvpq.supabase.co",
+  "submittedSql": false,
+  "invokedRpc": false,
+  "results": [
+    {
+      "label": "auth-health",
+      "method": "GET",
+      "path": "/auth/v1/health",
+      "status": 200,
+      "ok": true,
+      "version": "v2.197.0"
+    },
+    {
+      "label": "public-schema-metadata",
+      "method": "GET",
+      "path": "/rest/v1/",
+      "status": 401,
+      "ok": false
+    },
+    {
+      "label": "service-schema-metadata",
+      "method": "GET",
+      "path": "/rest/v1/",
+      "status": 200,
+      "ok": true,
+      "metadataOnly": true,
+      "definitionCount": 15,
+      "tables": {
+        "loan_applications": {
+          "columns": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "application_id": {
+              "type": "string",
+              "format": "character varying",
+              "enum": null
+            },
+            "member_id": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "member_name": {
+              "type": "string",
+              "format": "character varying",
+              "enum": null
+            },
+            "loan_type": {
+              "type": "string",
+              "format": "character varying",
+              "enum": null
+            },
+            "amount": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "purpose": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "status": {
+              "type": "string",
+              "format": "character varying",
+              "enum": null
+            },
+            "income": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "credit_score": {
+              "type": "integer",
+              "format": "int32",
+              "enum": null
+            },
+            "date_submitted": {
+              "type": "string",
+              "format": "date",
+              "enum": null
+            },
+            "date_approved": {
+              "type": "string",
+              "format": "date",
+              "enum": null
+            },
+            "date_released": {
+              "type": "string",
+              "format": "date",
+              "enum": null
+            },
+            "date_completed": {
+              "type": "string",
+              "format": "date",
+              "enum": null
+            },
+            "created_at": {
+              "type": "string",
+              "format": "timestamp with time zone",
+              "enum": null
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "timestamp with time zone",
+              "enum": null
+            },
+            "tenure_months": {
+              "type": "integer",
+              "format": "int32",
+              "enum": null
+            },
+            "monthly_payment": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "release_reference": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "release_notes": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "released_by": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "released_by_name": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "release_request_id": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "interest_rate_at_release": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "processing_fee_rate_at_release": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "service_fee_rate_at_release": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "processing_fee_amount_at_release": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "service_fee_amount_at_release": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            }
+          },
+          "required": [
+            "id",
+            "application_id",
+            "member_id",
+            "member_name",
+            "loan_type",
+            "amount",
+            "date_submitted"
+          ]
+        },
+        "members": {
+          "columns": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "user_id": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "member_id": {
+              "type": "string",
+              "format": "character varying",
+              "enum": null
+            },
+            "first_name": {
+              "type": "string",
+              "format": "character varying",
+              "enum": null
+            },
+            "last_name": {
+              "type": "string",
+              "format": "character varying",
+              "enum": null
+            },
+            "email": {
+              "type": "string",
+              "format": "character varying",
+              "enum": null
+            },
+            "phone": {
+              "type": "string",
+              "format": "character varying",
+              "enum": null
+            },
+            "address": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "income": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "credit_score": {
+              "type": "integer",
+              "format": "int32",
+              "enum": null
+            },
+            "date_joined": {
+              "type": "string",
+              "format": "date",
+              "enum": null
+            },
+            "status": {
+              "type": "string",
+              "format": "character varying",
+              "enum": null
+            },
+            "created_at": {
+              "type": "string",
+              "format": "timestamp with time zone",
+              "enum": null
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "timestamp with time zone",
+              "enum": null
+            },
+            "membership_type": {
+              "type": "string",
+              "format": "character varying",
+              "enum": null
+            },
+            "department": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "role": {
+              "type": "string",
+              "format": "character varying",
+              "enum": null
+            },
+            "must_change_password": {
+              "type": "boolean",
+              "format": "boolean",
+              "enum": null
+            },
+            "in_person_identity_verified": {
+              "type": "boolean",
+              "format": "boolean",
+              "enum": null
+            },
+            "created_by": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            }
+          },
+          "required": [
+            "id",
+            "member_id",
+            "first_name",
+            "last_name",
+            "must_change_password",
+            "in_person_identity_verified"
+          ]
+        },
+        "admin_activity_logs": {
+          "columns": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "actor_id": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "action_name": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "target_id": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "result": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "details": {
+              "type": null,
+              "format": "jsonb",
+              "enum": null
+            },
+            "created_at": {
+              "type": "string",
+              "format": "timestamp with time zone",
+              "enum": null
+            }
+          },
+          "required": [
+            "id",
+            "actor_id",
+            "action_name",
+            "target_id",
+            "result",
+            "details",
+            "created_at"
+          ]
+        },
+        "admin_action_grants": {
+          "columns": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "user_id": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "action_name": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "target_id": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "request_fingerprint": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "grant_token_hash": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "expires_at": {
+              "type": "string",
+              "format": "timestamp with time zone",
+              "enum": null
+            },
+            "consumed_at": {
+              "type": "string",
+              "format": "timestamp with time zone",
+              "enum": null
+            },
+            "created_at": {
+              "type": "string",
+              "format": "timestamp with time zone",
+              "enum": null
+            }
+          },
+          "required": [
+            "id",
+            "user_id",
+            "action_name",
+            "target_id",
+            "request_fingerprint",
+            "grant_token_hash",
+            "expires_at",
+            "created_at"
+          ]
+        },
+        "admin_security_attempts": {
+          "columns": {
+            "id": {
+              "type": "integer",
+              "format": "int64",
+              "enum": null
+            },
+            "user_id": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "attempted_at": {
+              "type": "string",
+              "format": "timestamp with time zone",
+              "enum": null
+            }
+          },
+          "required": [
+            "id",
+            "user_id",
+            "attempted_at"
+          ]
+        },
+        "notifications": {
+          "columns": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "user_id": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "title": {
+              "type": "string",
+              "format": "character varying",
+              "enum": null
+            },
+            "message": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "type": {
+              "type": "string",
+              "format": "character varying",
+              "enum": null
+            },
+            "read": {
+              "type": "boolean",
+              "format": "boolean",
+              "enum": null
+            },
+            "created_at": {
+              "type": "string",
+              "format": "timestamp with time zone",
+              "enum": null
+            },
+            "send_to": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "recipient_summary": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "recipient_count": {
+              "type": "integer",
+              "format": "int32",
+              "enum": null
+            },
+            "member_id": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "member_name": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "scheduled_at": {
+              "type": "string",
+              "format": "timestamp with time zone",
+              "enum": null
+            },
+            "status": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "message"
+          ]
+        },
+        "loan_policy_settings": {
+          "columns": {
+            "singleton": {
+              "type": "boolean",
+              "format": "boolean",
+              "enum": null
+            },
+            "base_interest_rate": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "processing_fee_percent": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "max_loan_multiplier": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "min_member_tenure_months": {
+              "type": "integer",
+              "format": "int32",
+              "enum": null
+            },
+            "penalty_rate_percent": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "service_fee_percent": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "co_maker_required_above": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "loan_processing_time": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "min_loan_amount": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "max_loan_amount": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "timestamp with time zone",
+              "enum": null
+            },
+            "updated_by": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "collateral_required_above": {
+              "type": "number",
+              "format": "numeric",
+              "enum": null
+            }
+          },
+          "required": [
+            "singleton",
+            "base_interest_rate",
+            "processing_fee_percent",
+            "max_loan_multiplier",
+            "min_member_tenure_months",
+            "penalty_rate_percent",
+            "service_fee_percent",
+            "co_maker_required_above",
+            "loan_processing_time",
+            "min_loan_amount",
+            "max_loan_amount",
+            "updated_at",
+            "collateral_required_above"
+          ]
+        },
+        "loan_documents": {
+          "columns": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "loan_application_id": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "user_id": {
+              "type": "string",
+              "format": "uuid",
+              "enum": null
+            },
+            "kind": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "storage_path": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "original_name": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "content_type": {
+              "type": "string",
+              "format": "text",
+              "enum": null
+            },
+            "size_bytes": {
+              "type": "integer",
+              "format": "int64",
+              "enum": null
+            },
+            "created_at": {
+              "type": "string",
+              "format": "timestamp with time zone",
+              "enum": null
+            }
+          },
+          "required": [
+            "id",
+            "loan_application_id",
+            "user_id",
+            "kind",
+            "storage_path",
+            "original_name",
+            "content_type",
+            "size_bytes",
+            "created_at"
+          ]
+        }
+      },
+      "functions": {
+        "loan_rejection_capability": null,
+        "reject_loan_application": null,
+        "loan_rejection_details": null,
+        "is_active_secure_admin": {
+          "methods": [
+            "get",
+            "post"
+          ],
+          "arguments": [
+            {
+              "properties": {
+                "p_user_id": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "p_user_id"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "issue_admin_action_grant": {
+          "methods": [
+            "post"
+          ],
+          "arguments": [
+            {
+              "properties": {
+                "p_action_name": {
+                  "format": "text",
+                  "type": "string"
+                },
+                "p_grant_token_hash": {
+                  "format": "text",
+                  "type": "string"
+                },
+                "p_request_fingerprint": {
+                  "format": "text",
+                  "type": "string"
+                },
+                "p_target_id": {
+                  "format": "text",
+                  "type": "string"
+                },
+                "p_user_id": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "p_user_id",
+                "p_action_name",
+                "p_target_id",
+                "p_request_fingerprint",
+                "p_grant_token_hash"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "consume_admin_action_grant": {
+          "methods": [
+            "post"
+          ],
+          "arguments": [
+            {
+              "properties": {
+                "p_action_name": {
+                  "format": "text",
+                  "type": "string"
+                },
+                "p_grant_token_hash": {
+                  "format": "text",
+                  "type": "string"
+                },
+                "p_request_fingerprint": {
+                  "format": "text",
+                  "type": "string"
+                },
+                "p_target_id": {
+                  "format": "text",
+                  "type": "string"
+                },
+                "p_user_id": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "p_user_id",
+                "p_action_name",
+                "p_target_id",
+                "p_request_fingerprint",
+                "p_grant_token_hash"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "is_admin_security_rate_limited": {
+          "methods": [
+            "post"
+          ],
+          "arguments": [
+            {
+              "properties": {
+                "p_user_id": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "p_user_id"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "record_admin_security_failure": {
+          "methods": [
+            "post"
+          ],
+          "arguments": [
+            {
+              "properties": {
+                "p_user_id": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "p_user_id"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "clear_admin_security_failures": {
+          "methods": [
+            "post"
+          ],
+          "arguments": [
+            {
+              "properties": {
+                "p_user_id": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "p_user_id"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "release_loan": null,
+        "release_approved_loan": {
+          "methods": [
+            "post"
+          ],
+          "arguments": [
+            {
+              "properties": {
+                "p_application_id": {
+                  "format": "text",
+                  "type": "string"
+                },
+                "p_date": {
+                  "format": "date",
+                  "type": "string"
+                },
+                "p_expected_amount": {
+                  "format": "numeric",
+                  "type": "number"
+                },
+                "p_notes": {
+                  "format": "text",
+                  "type": "string"
+                },
+                "p_reference": {
+                  "format": "text",
+                  "type": "string"
+                },
+                "p_request_id": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "p_application_id",
+                "p_request_id",
+                "p_date",
+                "p_reference",
+                "p_expected_amount"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "process_loan_approval": null
+      }
+    },
+    {
+      "label": "secure-action-cors",
+      "method": "OPTIONS",
+      "path": "/functions/v1/secure-admin-action",
+      "status": 200,
+      "ok": true,
+      "allowOrigin": "http://localhost:3000",
+      "allowMethods": "POST, OPTIONS",
+      "allowHeaders": "authorization, apikey, content-type, x-client-info, x-retry-count, traceparent, tracestate, baggage"
+    }
+  ]
+}

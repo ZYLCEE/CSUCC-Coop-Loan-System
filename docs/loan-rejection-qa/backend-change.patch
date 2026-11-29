@@ -1,0 +1,66 @@
+diff --git a/docs/loan-rejection-qa/backend.before.txt b/docs/loan-rejection-qa/backend.staged.txt
+index 5438b63..ff86100 100644
+--- a/docs/loan-rejection-qa/backend.before.txt
++++ b/docs/loan-rejection-qa/backend.staged.txt
+@@ -709,15 +709,22 @@ async function executeLoanAction(
+     if (error || !data) throw new Error("Unable to approve this application. It may have changed; refresh and retry.");
+     result = { ...data, message: "Loan application approved successfully." };
+   } else if (action === "reject-loan") {
+-    const { data, error } = await admin
+-      .from("loan_applications")
+-      .update({ status: "rejected" })
+-      .eq("application_id", target)
+-      .in("status", ["pending", "under review"])
+-      .select("application_id, status")
+-      .single();
+-    if (error) throw new Error("Unable to reject the loan application.");
+-    result = data;
++    const { data, error } = await admin.rpc("reject_loan_application", {
++      p_actor_id: actorId, p_application_id: target, p_reason: payload.reason,
++      p_request_id: payload.request_id, p_expected_status: payload.expected_status,
++    });
++    if (error || !data || data.status !== "rejected") {
++      const messages: Record<string, string> = {
++        "42501": "You do not have permission to reject this loan application.",
++        "40001": "This application has already been updated. Refresh the application details and try again.",
++        "22023": "Enter a rejection reason of 1 to 2000 characters.",
++        "23505": "This rejection request was already used. Refresh the application details.",
++        "P0002": "Loan application not found.",
++      };
++      throw new Error(messages[error?.code ?? ""] ?? "The application could not be rejected. Please try again.");
++    }
++    // Decision, private reason, audit and member inbox notification committed together.
++    return data;
+   } else if (action === "release-loan") {
+     const { data, error } = await admin.rpc("release_loan", {
+       p_application_id: target,
+@@ -892,6 +899,13 @@ serve(async (request) => {
+     return send({ error: "Invalid request." }, 400);
+   }
+ 
++  if (body.mode === "loan-rejection-capability") {
++    const { data, error } = await admin.rpc("loan_rejection_capability", { p_actor_id: user.id });
++    return error || data?.version !== 1
++      ? send({ error: "Secure rejection is unavailable." }, 503)
++      : send(data);
++  }
++
+   if (body.mode === "preview-account-id") {
+     if (Object.keys(body).length !== 1) {
+       return send({ error: "Invalid account ID preview request." }, 400);
+@@ -912,6 +926,15 @@ serve(async (request) => {
+     return send({ error: "Invalid protected action request." }, 400);
+   }
+ 
++  if (action === "update-loan-status" && payload.status === "rejected") {
++    return send({ error: "Use Reject Loan Application to record a rejection decision." }, 400);
++  }
++  if (action === "reject-loan" && (
++    typeof payload.reason !== "string" || !payload.reason.trim() || Array.from(payload.reason.trim()).length > 2000 ||
++    typeof payload.request_id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(payload.request_id) ||
++    !["pending", "under review"].includes(String(payload.expected_status))
++  )) return send({ error: "Enter a valid rejection reason and eligible application details." }, 400);
++
+   let actionSecret: JsonObject | null;
+   try {
+     actionSecret = validateActionSecret(action, body.secret);

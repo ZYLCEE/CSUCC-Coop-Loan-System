@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-11-12",
+  "readOnly": true,
+  "dispatcherPresent": false,
+  "releaseProcedurePresent": true,
+  "existingReleaseGrants": {
+    "authenticated": true,
+    "service_role": false
+  },
+  "hostedFunctionComparison": {
+    "committee_final_terms_locked": {
+      "logicMatchesOfflineTestSource": true,
+      "messageDifference": null
+    },
+    "committee_transition_allowed": {
+      "logicMatchesOfflineTestSource": true,
+      "messageDifference": null
+    },
+    "release_approved_loan": {
+      "logicMatchesOfflineTestSource": true,
+      "messageDifference": "Hosted approval-date error says a loan; the migration says this loan. All other function-body tokens match."
+    }
+  },
+  "application": {
+    "application_id": "LA-2026-026346",
+    "status": "approved",
+    "date_approved": "2026-11-12",
+    "date_released": null
+  },
+  "loanReleasedByVerification": false
+}

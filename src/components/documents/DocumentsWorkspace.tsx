@@ -87,7 +87,7 @@ export default function DocumentsWorkspace() {
   };
   const openDelete=(item:SharedDocument)=>{setSharedId(null);setDeleteError("");setPendingDelete(item);};
   return <>
-    <Card padded={false} className="overflow-hidden" aria-label="Documents workspace">
+    <Card padded={false} className={selectedApplication ? "overflow-visible" : "overflow-hidden"} aria-label="Documents workspace">
       <PortalPageHeading section="documents" />
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-portal-border p-4 sm:px-6">
         <div role="tablist" aria-label="Document purpose" className="flex max-w-full flex-wrap gap-1" onKeyDown={event=>{

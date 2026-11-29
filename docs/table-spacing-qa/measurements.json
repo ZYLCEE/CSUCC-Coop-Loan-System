@@ -1,0 +1,518 @@
+[
+  {
+    "scenario": "applications",
+    "width": 1580,
+    "headerLeft": 281.109375,
+    "nameLeft": 281.109375,
+    "difference": 0,
+    "columns": [
+      {
+        "label": "Application ID",
+        "width": 245.109375
+      },
+      {
+        "label": "Member",
+        "width": 245.109375
+      },
+      {
+        "label": "Loan Type",
+        "width": 183.828125
+      },
+      {
+        "label": "Membership Type",
+        "width": 214.46875
+      },
+      {
+        "label": "Amount",
+        "width": 183.828125
+      },
+      {
+        "label": "Status",
+        "width": 168.515625
+      },
+      {
+        "label": "Date Applied",
+        "width": 183.828125
+      },
+      {
+        "label": "Actions",
+        "width": 107.3125
+      }
+    ],
+    "tableWidth": 1532,
+    "pageOverflow": false
+  },
+  {
+    "scenario": "accounts",
+    "width": 1580,
+    "headerLeft": 265.46875,
+    "nameLeft": 265.46875,
+    "difference": 0,
+    "columns": [
+      {
+        "label": "ID Number",
+        "width": 252.46875
+      },
+      {
+        "label": "Full Name",
+        "width": 252.46875
+      },
+      {
+        "label": "Email Address",
+        "width": 315.59375
+      },
+      {
+        "label": "Role",
+        "width": 142.015625
+      },
+      {
+        "label": "Membership Type",
+        "width": 189.359375
+      },
+      {
+        "label": "Department",
+        "width": 173.578125
+      },
+      {
+        "label": "Status",
+        "width": 142.015625
+      },
+      {
+        "label": "Actions",
+        "width": 110.5
+      }
+    ],
+    "tableWidth": 1578,
+    "pageOverflow": false
+  },
+  {
+    "scenario": "active",
+    "width": 1580,
+    "headerLeft": 265.46875,
+    "nameLeft": 265.46875,
+    "difference": 0,
+    "columns": [
+      {
+        "label": "ID Number",
+        "width": 252.46875
+      },
+      {
+        "label": "Member",
+        "width": 252.46875
+      },
+      {
+        "label": "Loan type",
+        "width": 189.359375
+      },
+      {
+        "label": "Principal",
+        "width": 189.359375
+      },
+      {
+        "label": "Monthly payment",
+        "width": 220.90625
+      },
+      {
+        "label": "Status",
+        "width": 157.796875
+      },
+      {
+        "label": "Submitted",
+        "width": 205.125
+      },
+      {
+        "label": "Actions",
+        "width": 110.515625
+      }
+    ],
+    "tableWidth": 1578,
+    "pageOverflow": false
+  },
+  {
+    "scenario": "applications",
+    "width": 1264,
+    "headerLeft": 230.546875,
+    "nameLeft": 230.546875,
+    "difference": 0,
+    "columns": [
+      {
+        "label": "Application ID",
+        "width": 194.546875
+      },
+      {
+        "label": "Member",
+        "width": 194.546875
+      },
+      {
+        "label": "Loan Type",
+        "width": 145.90625
+      },
+      {
+        "label": "Membership Type",
+        "width": 170.234375
+      },
+      {
+        "label": "Amount",
+        "width": 145.90625
+      },
+      {
+        "label": "Status",
+        "width": 133.75
+      },
+      {
+        "label": "Date Applied",
+        "width": 145.90625
+      },
+      {
+        "label": "Actions",
+        "width": 85.203125
+      }
+    ],
+    "tableWidth": 1216,
+    "pageOverflow": false
+  },
+  {
+    "scenario": "accounts",
+    "width": 1264,
+    "headerLeft": 214.90625,
+    "nameLeft": 214.90625,
+    "difference": 0,
+    "columns": [
+      {
+        "label": "ID Number",
+        "width": 201.90625
+      },
+      {
+        "label": "Full Name",
+        "width": 201.90625
+      },
+      {
+        "label": "Email Address",
+        "width": 252.390625
+      },
+      {
+        "label": "Role",
+        "width": 113.578125
+      },
+      {
+        "label": "Membership Type",
+        "width": 151.4375
+      },
+      {
+        "label": "Department",
+        "width": 138.8125
+      },
+      {
+        "label": "Status",
+        "width": 113.578125
+      },
+      {
+        "label": "Actions",
+        "width": 88.390625
+      }
+    ],
+    "tableWidth": 1262,
+    "pageOverflow": false
+  },
+  {
+    "scenario": "active",
+    "width": 1264,
+    "headerLeft": 214.90625,
+    "nameLeft": 214.90625,
+    "difference": 0,
+    "columns": [
+      {
+        "label": "ID Number",
+        "width": 201.90625
+      },
+      {
+        "label": "Member",
+        "width": 201.90625
+      },
+      {
+        "label": "Loan type",
+        "width": 151.4375
+      },
+      {
+        "label": "Principal",
+        "width": 151.4375
+      },
+      {
+        "label": "Monthly payment",
+        "width": 176.671875
+      },
+      {
+        "label": "Status",
+        "width": 126.1875
+      },
+      {
+        "label": "Submitted",
+        "width": 164.046875
+      },
+      {
+        "label": "Actions",
+        "width": 88.40625
+      }
+    ],
+    "tableWidth": 1262,
+    "pageOverflow": false
+  },
+  {
+    "scenario": "applications",
+    "width": 1000,
+    "headerLeft": 196,
+    "nameLeft": 196,
+    "difference": 0,
+    "columns": [
+      {
+        "label": "Application ID",
+        "width": 160
+      },
+      {
+        "label": "Member",
+        "width": 160
+      },
+      {
+        "label": "Loan Type",
+        "width": 120
+      },
+      {
+        "label": "Membership Type",
+        "width": 140
+      },
+      {
+        "label": "Amount",
+        "width": 120
+      },
+      {
+        "label": "Status",
+        "width": 110
+      },
+      {
+        "label": "Date Applied",
+        "width": 120
+      },
+      {
+        "label": "Actions",
+        "width": 70
+      }
+    ],
+    "tableWidth": 1000,
+    "pageOverflow": false
+  },
+  {
+    "scenario": "accounts",
+    "width": 1000,
+    "headerLeft": 173,
+    "nameLeft": 173,
+    "difference": 0,
+    "columns": [
+      {
+        "label": "ID Number",
+        "width": 160
+      },
+      {
+        "label": "Full Name",
+        "width": 160
+      },
+      {
+        "label": "Email Address",
+        "width": 200
+      },
+      {
+        "label": "Role",
+        "width": 90
+      },
+      {
+        "label": "Membership Type",
+        "width": 120
+      },
+      {
+        "label": "Department",
+        "width": 110
+      },
+      {
+        "label": "Status",
+        "width": 90
+      },
+      {
+        "label": "Actions",
+        "width": 70
+      }
+    ],
+    "tableWidth": 1000,
+    "pageOverflow": false
+  },
+  {
+    "scenario": "active",
+    "width": 1000,
+    "headerLeft": 173,
+    "nameLeft": 173,
+    "difference": 0,
+    "columns": [
+      {
+        "label": "ID Number",
+        "width": 160
+      },
+      {
+        "label": "Member",
+        "width": 160
+      },
+      {
+        "label": "Loan type",
+        "width": 120
+      },
+      {
+        "label": "Principal",
+        "width": 120
+      },
+      {
+        "label": "Monthly payment",
+        "width": 140
+      },
+      {
+        "label": "Status",
+        "width": 100
+      },
+      {
+        "label": "Submitted",
+        "width": 130
+      },
+      {
+        "label": "Actions",
+        "width": 70
+      }
+    ],
+    "tableWidth": 1000,
+    "pageOverflow": false
+  },
+  {
+    "scenario": "applications",
+    "width": 390,
+    "headerLeft": 196,
+    "nameLeft": 196,
+    "difference": 0,
+    "columns": [
+      {
+        "label": "Application ID",
+        "width": 160
+      },
+      {
+        "label": "Member",
+        "width": 160
+      },
+      {
+        "label": "Loan Type",
+        "width": 120
+      },
+      {
+        "label": "Membership Type",
+        "width": 140
+      },
+      {
+        "label": "Amount",
+        "width": 120
+      },
+      {
+        "label": "Status",
+        "width": 110
+      },
+      {
+        "label": "Date Applied",
+        "width": 120
+      },
+      {
+        "label": "Actions",
+        "width": 70
+      }
+    ],
+    "tableWidth": 1000,
+    "pageOverflow": false
+  },
+  {
+    "scenario": "accounts",
+    "width": 390,
+    "headerLeft": 173,
+    "nameLeft": 173,
+    "difference": 0,
+    "columns": [
+      {
+        "label": "ID Number",
+        "width": 160
+      },
+      {
+        "label": "Full Name",
+        "width": 160
+      },
+      {
+        "label": "Email Address",
+        "width": 200
+      },
+      {
+        "label": "Role",
+        "width": 90
+      },
+      {
+        "label": "Membership Type",
+        "width": 120
+      },
+      {
+        "label": "Department",
+        "width": 110
+      },
+      {
+        "label": "Status",
+        "width": 90
+      },
+      {
+        "label": "Actions",
+        "width": 70
+      }
+    ],
+    "tableWidth": 1000,
+    "pageOverflow": false
+  },
+  {
+    "scenario": "active",
+    "width": 390,
+    "headerLeft": 173,
+    "nameLeft": 173,
+    "difference": 0,
+    "columns": [
+      {
+        "label": "ID Number",
+        "width": 160
+      },
+      {
+        "label": "Member",
+        "width": 160
+      },
+      {
+        "label": "Loan type",
+        "width": 120
+      },
+      {
+        "label": "Principal",
+        "width": 120
+      },
+      {
+        "label": "Monthly payment",
+        "width": 140
+      },
+      {
+        "label": "Status",
+        "width": 100
+      },
+      {
+        "label": "Submitted",
+        "width": 130
+      },
+      {
+        "label": "Actions",
+        "width": 70
+      }
+    ],
+    "tableWidth": 1000,
+    "pageOverflow": false
+  }
+]

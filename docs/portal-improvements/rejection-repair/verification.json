@@ -1,0 +1,18 @@
+{
+  "verifiedAt": "2026-11-13T09:54:42.866Z",
+  "anonymousExecute": false,
+  "browserExecute": false,
+  "browserLedgerInsert": false,
+  "dispatcherExists": true,
+  "fingerprints": {
+    "applications": "7841199d1a6775c7de63b38a3e453c53",
+    "decisions": "31a69592143cf255c81ffe80b6c57c76",
+    "finals": "06609e71ada9478162c81a7ab17e5b73"
+  },
+  "ledgerRls": true,
+  "ledgerRows": 0,
+  "serverExecute": true,
+  "applicationAndDecisionRecordsUnchanged": true,
+  "apiExposed": true,
+  "submittedLoanDecision": false
+}

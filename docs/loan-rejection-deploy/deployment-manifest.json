@@ -1,0 +1,17 @@
+{
+  "project": "jhgsqvxlvwhrwpcekvpq",
+  "expectedHostedVersion": 8,
+  "expectedHostedBundleSha": "96dc73b85bbcdc0342130dc4ac15bb7ebbab76663f5c4a1fc632f27853235143",
+  "newMigrationVersion": "20261110",
+  "verifyJwt": true,
+  "hashes": {
+    "docs/loan-rejection-deploy/rejection-forward.sql": "bd53fc576c277cf2d518f74455cfdb8f3a6066ce08a31aeee292254e2bbaf23e",
+    "node_modules/.cache/coop-rejection-deploy/supabase/edge-functions/secure-admin-action/index.ts": "aff0914457049f8d6bcaf55fc2193d7293ac3c959981788dca249631d45cf4da",
+    "node_modules/.cache/coop-rejection-deploy/supabase/functions/secure-admin-action/index.ts": "4e1b6d4b2008f3bbd06afc6d042c0acdcb022e034953bee93a8e591c3ac595e1",
+    "node_modules/.cache/coop-rejection-deploy/supabase/config.toml": "d90a18f90e84b8562c6e6ecbd2f081fd88dd84e5b2ebba09dedc3ee0a9dc20cb",
+    "docs/loan-rejection-deploy/create-checkpoint.mjs": "9bd3f60751f712543157f9e42df1f5b2e2aa89b959aa786921d75e398195e273"
+  },
+  "backupRequiredBeforeDdl": true,
+  "hostedChangesApproved": true,
+  "approvedAt": "2026-11-10T01:10:44.368Z"
+}

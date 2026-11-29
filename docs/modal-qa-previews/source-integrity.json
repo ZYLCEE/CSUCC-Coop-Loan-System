@@ -1,0 +1,18 @@
+{
+  "changed_existing_files": [
+    "src/components/active-loans/CounterPaymentDialog.tsx",
+    "src/components/announcements/AnnouncementEditor.tsx",
+    "src/components/auth/SecureAdminActionProvider.tsx",
+    "src/components/loan-applications/LoanDetailsModal.tsx",
+    "src/components/loan-applications/LoanDocumentsModal.tsx",
+    "src/components/loan-applications/LoanReleaseDialog.tsx",
+    "src/components/members/MemberFormModal.tsx",
+    "src/components/members/ResetPasswordModal.tsx",
+    "src/components/ui/ActionDialog.tsx",
+    "src/components/ui/ConfirmActionDialog.tsx",
+    "src/components/ui/portal-ui.css",
+    "scripts/action-dialogs.test.mjs",
+    "tests/fixtures/action-dialogs.tsx"
+  ],
+  "protected_service_api_database_files_unchanged": true
+}

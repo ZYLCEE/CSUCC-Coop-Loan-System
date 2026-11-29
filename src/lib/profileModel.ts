@@ -42,6 +42,25 @@ export function validatePasswordChange(value: unknown): { current: string; next:
   return { current: input.current, next: input.next, confirm: input.confirm };
 }
 
+export function validatePasswordUpdate(value: unknown): { next: string; confirm: string } {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Enter and confirm your new password.");
+  const input = value as Record<string, unknown>;
+  if (Object.keys(input).some(key => !["next", "confirm"].includes(key)) ||
+    typeof input.next !== "string" || typeof input.confirm !== "string") throw new Error("Enter and confirm your new password.");
+  if (input.next !== input.confirm) throw new Error("New passwords do not match.");
+  if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,128}$/.test(input.next)) throw new Error("Use 8–128 characters, including uppercase, lowercase, a number and a symbol.");
+  return { next: input.next, confirm: input.confirm };
+}
+
+export function validateEmailAddress(value: unknown): { email: string } {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Enter a new email address.");
+  const input = value as Record<string, unknown>;
+  if (Object.keys(input).some(key => key !== "email") || typeof input.email !== "string") throw new Error("Enter a valid email address.");
+  const email = input.email.trim().toLowerCase();
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || /[\u0000-\u001f\u007f]/.test(email)) throw new Error("Enter a valid email address.");
+  return { email };
+}
+
 export function validateEmailChange(value: unknown): { email: string; current: string } {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Enter your new email and current password.");
   const input = value as Record<string, unknown>;

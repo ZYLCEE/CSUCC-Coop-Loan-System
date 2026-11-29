@@ -1,7 +1,7 @@
 import {portalActivityHeaders} from "@/lib/portalActivityServer";
 import { createClient, type User } from "@supabase/supabase-js";
 import { isActiveAdministrator } from "@/lib/adminPrivileges";
-import { emailChangeFailure, validateEmailChange, validatePasswordChange, validateProfile } from "@/lib/profileModel";
+import { emailChangeFailure, validateEmailAddress, validateEmailChange, validatePasswordChange, validatePasswordUpdate, validateProfile } from "@/lib/profileModel";
 
 const reply = (body: object, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 const fail = (error: string, status = 400) => reply({ error }, status);
@@ -35,18 +35,22 @@ async function handle(request: Request) {
       const raw = await request.text();
       if (raw.length > 6000) return fail("Account update request is too large.");
       const body = JSON.parse(raw);
-      const emailChange = changingEmail ? validateEmailChange(body) : null;
-      const passwords = changingEmail ? null : validatePasswordChange(body);
+      const legacyVerification = !!body && typeof body === "object" && !Array.isArray(body) && "current" in body;
+      const emailChange = changingEmail ? legacyVerification ? validateEmailChange(body) : validateEmailAddress(body) : null;
+      const passwords = changingEmail ? null : legacyVerification ? validatePasswordChange(body) : validatePasswordUpdate(body);
       if (emailChange && emailChange.email === user.email?.toLowerCase()) return fail("Enter an email address different from your current sign-in email.");
-      if (!user.email) return fail("Password verification is unavailable for this account.", 403);
       const publicKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-      if (!publicKey) return fail("Password verification is not configured.", 503);
-      // Isolated, short-lived Auth session: never replace the browser's active session.
-      const verifier = createClient(url, publicKey, { auth: { persistSession: false, autoRefreshToken: false } });
-      const verified = await verifier.auth.signInWithPassword({ email: user.email, password: emailChange?.current ?? passwords!.current });
-      if (verified.error || verified.data.user?.id !== user.id) {
-        if (verified.data.session) await verifier.auth.signOut({ scope: "local" });
-        return fail(verified.error?.status === 429 ? "Too many attempts. Wait before retrying." : "Current password could not be verified.", verified.error?.status === 429 ? 429 : 401);
+      if (!publicKey) return fail("Account updates are not configured.", 503);
+      // Older clients that still submit a current password retain the isolated verification path.
+      const verifier = legacyVerification && user.email ? createClient(url, publicKey, { auth: { persistSession: false, autoRefreshToken: false } }) : null;
+      if (legacyVerification) {
+        if (!verifier || !user.email) return fail("This account cannot use password verification.", 403);
+        const current = emailChange && "current" in emailChange ? emailChange.current : passwords && "current" in passwords ? passwords.current : "";
+        const verified = await verifier.auth.signInWithPassword({ email: user.email, password: current });
+        if (verified.error || verified.data.user?.id !== user.id) {
+          if (verified.data.session) await verifier.auth.signOut({ scope: "local" });
+          return fail(verified.error?.status === 429 ? "Too many attempts. Wait before retrying." : "Current password could not be verified.", verified.error?.status === 429 ? 429 : 401);
+        }
       }
       try {
         const latest = await client.auth.getUser(token);
@@ -54,20 +58,25 @@ async function handle(request: Request) {
         if (emailChange) {
           if (latest.data.user?.app_metadata.role !== "super_admin") return fail("Super Admin access is no longer available.", 403);
           if (latest.data.user.email !== user.email) return fail("Your sign-in email changed. Reload your profile and try again.", 409);
-          // Use the normal Auth email-change flow so configured email confirmation remains enforced.
-          const changed = await verifier.auth.updateUser({ email: emailChange.email });
+          // Update through the user's authenticated Auth endpoint so email confirmation remains enforced.
+          const changed = legacyVerification
+            ? await verifier!.auth.updateUser({ email: emailChange.email })
+            : await updateAuthenticatedUser(url, publicKey, token, { email: emailChange.email });
           if (changed.error || !changed.data.user) {
-            const failure = emailChangeFailure(changed.error);
+            const failure = emailChangeFailure(changed.error as { code?: string; status?: number; message?: string } | null);
             return reply({ error: failure.error, code: failure.code }, failure.status);
           }
-          const applied = changed.data.user.email?.toLowerCase() === emailChange.email;
-          return reply({ success: true, email: changed.data.user.email ?? user.email,
+          const changedUser = changed.data.user as { email?: string; new_email?: string };
+          const applied = changedUser.email?.toLowerCase() === emailChange.email;
+          return reply({ success: true, email: changedUser.email ?? user.email,
             pendingEmail: applied ? null : emailChange.email, confirmationRequired: !applied,
             warning: await audit(applied ? "change-own-email" : "request-own-email-change", {}) });
         }
-        const updated = await verifier.auth.updateUser({ password: passwords!.next, current_password: passwords!.current });
-        if (updated.error) return fail(updated.error.code === "same_password" ? "Choose a password different from the current password." : "Password could not be updated. Check the password requirements and retry.");
-      } finally { await verifier.auth.signOut({ scope: "local" }).catch(() => {}); }
+        const updated = legacyVerification
+          ? await verifier!.auth.updateUser({ password: passwords!.next, current_password: "current" in passwords! ? passwords!.current : "" })
+          : await updateAuthenticatedUser(url, publicKey, token, { password: passwords!.next });
+        if (updated.error) return fail((updated.error as { code?: string }).code === "same_password" ? "Choose a password different from the current password." : "Password could not be updated. Check the password requirements and retry.");
+      } finally { if (verifier) await verifier.auth.signOut({ scope: "local" }).catch(() => {}); }
       return reply({ success: true, warning: await audit("change-own-password", {}) });
     }
 
@@ -99,6 +108,21 @@ async function handle(request: Request) {
     if (error instanceof SyntaxError) return fail("Invalid request. Reload the page and retry.");
     return fail(error instanceof Error ? error.message : "Unable to process this profile request.");
   }
+}
+
+async function updateAuthenticatedUser(url: string, apiKey: string, token: string, attributes: { email?: string; password?: string }) {
+  const response = await fetch(`${url.replace(/\/$/, "")}/auth/v1/user`, {
+    method: "PUT",
+    headers: { apikey: apiKey, Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify(attributes),
+    cache: "no-store",
+  });
+  const body = await response.json().catch(() => null) as (User & { new_email?: string; code?: string; error_code?: string; msg?: string; message?: string }) | null;
+  if (!response.ok) return { data: { user: null }, error: {
+    status: response.status, code: body?.code ?? body?.error_code,
+    message: body?.msg ?? body?.message,
+  } };
+  return { data: { user: body as User | null }, error: null };
 }
 
 function accountInfo(user: User) {

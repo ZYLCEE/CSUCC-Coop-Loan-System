@@ -1,0 +1,977 @@
+[
+  {
+    "name": "create-initial",
+    "viewport": {
+      "width": 1536,
+      "height": 694
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 541,
+    "bodyHeight": 431,
+    "contentHeight": 431,
+    "scrollable": false
+  },
+  {
+    "name": "full-name-guidance",
+    "viewport": {
+      "width": 1536,
+      "height": 694
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 561,
+    "bodyHeight": 451,
+    "contentHeight": 451,
+    "scrollable": false
+  },
+  {
+    "name": "email-guidance",
+    "viewport": {
+      "width": 1536,
+      "height": 694
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 577,
+    "bodyHeight": 467,
+    "contentHeight": 467,
+    "scrollable": false
+  },
+  {
+    "name": "invalid-fields",
+    "viewport": {
+      "width": 1536,
+      "height": 694
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 613,
+    "bodyHeight": 503,
+    "contentHeight": 503,
+    "scrollable": false
+  },
+  {
+    "name": "weak-password",
+    "viewport": {
+      "width": 1536,
+      "height": 694
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 633,
+    "bodyHeight": 523,
+    "contentHeight": 523,
+    "scrollable": false
+  },
+  {
+    "name": "strong-password",
+    "viewport": {
+      "width": 1536,
+      "height": 694
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 561,
+    "bodyHeight": 451,
+    "contentHeight": 451,
+    "scrollable": false
+  },
+  {
+    "name": "valid-fields",
+    "viewport": {
+      "width": 1536,
+      "height": 694
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 561,
+    "bodyHeight": 451,
+    "contentHeight": 451,
+    "scrollable": false
+  },
+  {
+    "name": "super-admin-password",
+    "viewport": {
+      "width": 1536,
+      "height": 694
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 409.640625,
+    "bodyHeight": 253,
+    "contentHeight": 253,
+    "scrollable": false
+  },
+  {
+    "name": "verification-error",
+    "viewport": {
+      "width": 1536,
+      "height": 694
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 474.03125,
+    "bodyHeight": 317,
+    "contentHeight": 317,
+    "scrollable": false
+  },
+  {
+    "name": "final-confirmation",
+    "viewport": {
+      "width": 1536,
+      "height": 694
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 484,
+    "bodyHeight": 340,
+    "contentHeight": 340,
+    "scrollable": false
+  },
+  {
+    "name": "server-error",
+    "viewport": {
+      "width": 1536,
+      "height": 694
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 232.390625,
+    "bodyHeight": 88,
+    "contentHeight": 88,
+    "scrollable": false
+  },
+  {
+    "name": "waiting-for-response",
+    "viewport": {
+      "width": 1536,
+      "height": 694
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 484,
+    "bodyHeight": 340,
+    "contentHeight": 340,
+    "scrollable": false
+  },
+  {
+    "name": "success",
+    "viewport": {
+      "width": 1536,
+      "height": 694
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 232.390625,
+    "bodyHeight": 88,
+    "contentHeight": 88,
+    "scrollable": false
+  },
+  {
+    "name": "create-initial",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 541,
+    "bodyHeight": 431,
+    "contentHeight": 431,
+    "scrollable": false
+  },
+  {
+    "name": "full-name-guidance",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 561,
+    "bodyHeight": 451,
+    "contentHeight": 451,
+    "scrollable": false
+  },
+  {
+    "name": "email-guidance",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 577,
+    "bodyHeight": 467,
+    "contentHeight": 467,
+    "scrollable": false
+  },
+  {
+    "name": "invalid-fields",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 613,
+    "bodyHeight": 503,
+    "contentHeight": 503,
+    "scrollable": false
+  },
+  {
+    "name": "weak-password",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 633,
+    "bodyHeight": 523,
+    "contentHeight": 523,
+    "scrollable": false
+  },
+  {
+    "name": "strong-password",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 561,
+    "bodyHeight": 451,
+    "contentHeight": 451,
+    "scrollable": false
+  },
+  {
+    "name": "valid-fields",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 561,
+    "bodyHeight": 451,
+    "contentHeight": 451,
+    "scrollable": false
+  },
+  {
+    "name": "super-admin-password",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 409.640625,
+    "bodyHeight": 253,
+    "contentHeight": 253,
+    "scrollable": false
+  },
+  {
+    "name": "verification-error",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 474.03125,
+    "bodyHeight": 317,
+    "contentHeight": 317,
+    "scrollable": false
+  },
+  {
+    "name": "final-confirmation",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 484,
+    "bodyHeight": 340,
+    "contentHeight": 340,
+    "scrollable": false
+  },
+  {
+    "name": "server-error",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 232.390625,
+    "bodyHeight": 88,
+    "contentHeight": 88,
+    "scrollable": false
+  },
+  {
+    "name": "waiting-for-response",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 484,
+    "bodyHeight": 340,
+    "contentHeight": 340,
+    "scrollable": false
+  },
+  {
+    "name": "success",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 232.390625,
+    "bodyHeight": 88,
+    "contentHeight": 88,
+    "scrollable": false
+  },
+  {
+    "name": "create-initial",
+    "viewport": {
+      "width": 1280,
+      "height": 640
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 541,
+    "bodyHeight": 431,
+    "contentHeight": 431,
+    "scrollable": false
+  },
+  {
+    "name": "full-name-guidance",
+    "viewport": {
+      "width": 1280,
+      "height": 640
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 561,
+    "bodyHeight": 451,
+    "contentHeight": 451,
+    "scrollable": false
+  },
+  {
+    "name": "email-guidance",
+    "viewport": {
+      "width": 1280,
+      "height": 640
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 577,
+    "bodyHeight": 467,
+    "contentHeight": 467,
+    "scrollable": false
+  },
+  {
+    "name": "invalid-fields",
+    "viewport": {
+      "width": 1280,
+      "height": 640
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 608,
+    "bodyHeight": 498,
+    "contentHeight": 503,
+    "scrollable": true
+  },
+  {
+    "name": "weak-password",
+    "viewport": {
+      "width": 1280,
+      "height": 640
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 608,
+    "bodyHeight": 498,
+    "contentHeight": 523,
+    "scrollable": true
+  },
+  {
+    "name": "strong-password",
+    "viewport": {
+      "width": 1280,
+      "height": 640
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 561,
+    "bodyHeight": 451,
+    "contentHeight": 451,
+    "scrollable": false
+  },
+  {
+    "name": "valid-fields",
+    "viewport": {
+      "width": 1280,
+      "height": 640
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 760,
+    "height": 561,
+    "bodyHeight": 451,
+    "contentHeight": 451,
+    "scrollable": false
+  },
+  {
+    "name": "super-admin-password",
+    "viewport": {
+      "width": 1280,
+      "height": 640
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 409.640625,
+    "bodyHeight": 253,
+    "contentHeight": 253,
+    "scrollable": false
+  },
+  {
+    "name": "verification-error",
+    "viewport": {
+      "width": 1280,
+      "height": 640
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 474.03125,
+    "bodyHeight": 317,
+    "contentHeight": 317,
+    "scrollable": false
+  },
+  {
+    "name": "final-confirmation",
+    "viewport": {
+      "width": 1280,
+      "height": 640
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 484,
+    "bodyHeight": 340,
+    "contentHeight": 340,
+    "scrollable": false
+  },
+  {
+    "name": "server-error",
+    "viewport": {
+      "width": 1280,
+      "height": 640
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 232.390625,
+    "bodyHeight": 88,
+    "contentHeight": 88,
+    "scrollable": false
+  },
+  {
+    "name": "waiting-for-response",
+    "viewport": {
+      "width": 1280,
+      "height": 640
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 484,
+    "bodyHeight": 340,
+    "contentHeight": 340,
+    "scrollable": false
+  },
+  {
+    "name": "success",
+    "viewport": {
+      "width": 1280,
+      "height": 640
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 232.390625,
+    "bodyHeight": 88,
+    "contentHeight": 88,
+    "scrollable": false
+  },
+  {
+    "name": "create-initial",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 744,
+    "height": 541,
+    "bodyHeight": 431,
+    "contentHeight": 431,
+    "scrollable": false
+  },
+  {
+    "name": "full-name-guidance",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 744,
+    "height": 561,
+    "bodyHeight": 451,
+    "contentHeight": 451,
+    "scrollable": false
+  },
+  {
+    "name": "email-guidance",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 744,
+    "height": 593,
+    "bodyHeight": 483,
+    "contentHeight": 483,
+    "scrollable": false
+  },
+  {
+    "name": "invalid-fields",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 744,
+    "height": 613,
+    "bodyHeight": 503,
+    "contentHeight": 503,
+    "scrollable": false
+  },
+  {
+    "name": "weak-password",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 744,
+    "height": 633,
+    "bodyHeight": 523,
+    "contentHeight": 523,
+    "scrollable": false
+  },
+  {
+    "name": "strong-password",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 744,
+    "height": 561,
+    "bodyHeight": 451,
+    "contentHeight": 451,
+    "scrollable": false
+  },
+  {
+    "name": "valid-fields",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 744,
+    "height": 561,
+    "bodyHeight": 451,
+    "contentHeight": 451,
+    "scrollable": false
+  },
+  {
+    "name": "super-admin-password",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 409.640625,
+    "bodyHeight": 253,
+    "contentHeight": 253,
+    "scrollable": false
+  },
+  {
+    "name": "verification-error",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 474.03125,
+    "bodyHeight": 317,
+    "contentHeight": 317,
+    "scrollable": false
+  },
+  {
+    "name": "final-confirmation",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 484,
+    "bodyHeight": 340,
+    "contentHeight": 340,
+    "scrollable": false
+  },
+  {
+    "name": "server-error",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 232.390625,
+    "bodyHeight": 88,
+    "contentHeight": 88,
+    "scrollable": false
+  },
+  {
+    "name": "waiting-for-response",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 484,
+    "bodyHeight": 340,
+    "contentHeight": 340,
+    "scrollable": false
+  },
+  {
+    "name": "success",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 480,
+    "height": 232.390625,
+    "bodyHeight": 88,
+    "contentHeight": 88,
+    "scrollable": false
+  },
+  {
+    "name": "create-initial",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 812,
+    "bodyHeight": 702,
+    "contentHeight": 767,
+    "scrollable": true
+  },
+  {
+    "name": "full-name-guidance",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 812,
+    "bodyHeight": 702,
+    "contentHeight": 803,
+    "scrollable": true
+  },
+  {
+    "name": "email-guidance",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 812,
+    "bodyHeight": 702,
+    "contentHeight": 803,
+    "scrollable": true
+  },
+  {
+    "name": "invalid-fields",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 812,
+    "bodyHeight": 702,
+    "contentHeight": 859,
+    "scrollable": true
+  },
+  {
+    "name": "weak-password",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 812,
+    "bodyHeight": 702,
+    "contentHeight": 899,
+    "scrollable": true
+  },
+  {
+    "name": "strong-password",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 812,
+    "bodyHeight": 702,
+    "contentHeight": 851,
+    "scrollable": true
+  },
+  {
+    "name": "valid-fields",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 812,
+    "bodyHeight": 702,
+    "contentHeight": 851,
+    "scrollable": true
+  },
+  {
+    "name": "super-admin-password",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 466.140625,
+    "bodyHeight": 317,
+    "contentHeight": 317,
+    "scrollable": false
+  },
+  {
+    "name": "verification-error",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 530.53125,
+    "bodyHeight": 381,
+    "contentHeight": 381,
+    "scrollable": false
+  },
+  {
+    "name": "final-confirmation",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 591.5,
+    "bodyHeight": 456,
+    "contentHeight": 456,
+    "scrollable": false
+  },
+  {
+    "name": "server-error",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 224.390625,
+    "bodyHeight": 88,
+    "contentHeight": 88,
+    "scrollable": false
+  },
+  {
+    "name": "waiting-for-response",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 591.5,
+    "bodyHeight": 456,
+    "contentHeight": 456,
+    "scrollable": false
+  },
+  {
+    "name": "success",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "bounded": true,
+    "overflow": false,
+    "footerVisible": true,
+    "width": 366,
+    "height": 224.390625,
+    "bodyHeight": 88,
+    "contentHeight": 88,
+    "scrollable": false
+  }
+]

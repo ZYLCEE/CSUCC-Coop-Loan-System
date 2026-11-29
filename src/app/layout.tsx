@@ -9,8 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "CSUCC MPC Admin Portal",
-  description: "Admin Dashboard for CSUCC MPC",
+  title: "CSUCC ERMPC Management System",
+  description: "Management portal for CSUCC ERMPC members and committees.",
 };
 
 export default function RootLayout({

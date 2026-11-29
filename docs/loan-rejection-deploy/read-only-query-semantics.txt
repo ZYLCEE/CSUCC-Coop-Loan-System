@@ -1,0 +1,2 @@
+        `${cliSettings.apiUrl}/v1/projects/${ref}/database/query`,
+        HttpClientRequest.bodyJsonUnsafe({ query: sql }),

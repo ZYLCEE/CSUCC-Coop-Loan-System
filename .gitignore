@@ -19,6 +19,7 @@
 
 # production
 /build
+/public/flutter/
 
 # misc
 .private-deployment/
@@ -46,3 +47,5 @@ next-env.d.ts
 /.tmp/member-consent-integration/
 /.tmp/publish-admin/
 /supabase/.temp/
+
+/public/document-check/

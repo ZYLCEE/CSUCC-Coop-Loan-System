@@ -14,6 +14,13 @@
 .stepLabel { font-size: 13px; line-height: 1.35; font-weight: 650; }
 .stepStatus { font-size: 11px; line-height: 1.3; color: #64748b; }
 .stepper button[data-selected="true"] .stepLabel { color: #155c3b; text-decoration: underline; text-underline-offset: 4px; }
+.compact { padding: 0 0 2px; }
+.compact button { gap: 3px; }
+.compact li:not(:last-child)::after { top: 14px; left: calc(50% + 15px); right: calc(-50% + 15px); }
+.compact .circle { width: 30px; height: 30px; font-size: 12px; }
+.compact .circle svg { width: 17px; height: 17px; }
+.compact .stepLabel { font-size: 11px; }
+.compact .stepStatus { font-size: 10px; }
 .tableWrap { overflow-x: auto; border: 1px solid var(--color-portal-border,#dce3ec); border-radius: 10px; }
 .table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
 .table th { background: var(--color-surface-muted,#f3f6f8); font-size: 12px; font-weight: 600; color: #52627a; }

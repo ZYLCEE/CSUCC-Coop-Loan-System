@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { FileUp, Search, X } from "lucide-react";
 import { FormDialog } from "@/components/ui/FormDialog";
 import { Button } from "@/components/ui/Button";
-import { Input, Select, Textarea } from "@/components/ui/Fields";
+import { Input, Textarea } from "@/components/ui/Fields";
 import { ActionSummary } from "@/components/ui/ConfirmActionDialog";
 import { documentsRequest } from "@/lib/documentWorkspaceRequest";
 import { validateSharing, type DocumentRecipient, type SharedDocument } from "@/lib/documentWorkspace";
@@ -69,7 +69,7 @@ export default function SharedDocumentUploadDialog({draft,onClose,onSaved}:{draf
     }catch(error){setError(error instanceof Error ? error.message : "The document could not be saved. Retry.");}
     finally{pending.current=false;setBusy(false);}
   };
-  return <FormDialog title={draft ? "Publish shared document" : "Upload shared document"} icon={FileUp} className="max-w-[760px]"
+  return <FormDialog title={draft ? "Publish shared document" : "Upload shared document"} icon={FileUp} className="max-w-[680px] [&_.ui-dialog-header]:!px-5 [&_.ui-dialog-header]:!py-3 [&_.ui-dialog-body]:!p-5 [&_.ui-dialog-footer]:!px-5 [&_.ui-dialog-footer]:!py-3"
     dirty={dirty} busy={busy} onClose={onClose} footer={confirm ? <>
       <Button disabled={busy} onClick={()=>{setConfirm(false);setError("");}}>Back</Button>
       <Button variant="primary" loading={busy} onClick={()=>void submit(true)}>Publish document</Button>
@@ -82,28 +82,25 @@ export default function SharedDocumentUploadDialog({draft,onClose,onSaved}:{draf
       <p className="text-body">Review the document and its recipients before making it available in the member app.</p>
       <ActionSummary details={[
         {label:"Document",value:title.trim()},{label:"File",value:file?.name ?? draft?.filename ?? ""},
-        {label:"Category",value:category},{label:"Audience",value:audience==="all" ? "All members" : "Selected members"},
+        ...(draft ? [{label:"Category",value:category}] : []),
+        {label:"Audience",value:audience==="all" ? "All members" : "Selected members"},
       ]} />
       {audience==="selected" && <div><h3 className="mb-2 text-label font-semibold">Selected recipients ({recipients.length})</h3>
         <ul className="max-h-48 space-y-2 overflow-y-auto rounded-xl border border-portal-border p-3 text-support">
           {recipients.map(person=><li key={person.id}>{person.name}<span className="ml-2 text-caption text-portal-secondary">{person.memberNumber}</span></li>)}
         </ul><p className="mt-2 text-caption text-portal-secondary">Only selected recipients and authorized staff can access this document.</p>
       </div>}
-    </div> : <form id="shared-document-form" onSubmit={prepare} className="space-y-4">
+    </div> : <form id="shared-document-form" onSubmit={prepare} className="space-y-3">
       {draft ? <ActionSummary details={[{label:"Document",value:draft.title},{label:"File",value:draft.filename},{label:"Category",value:draft.category}]} />
         : <>
-          <div className="grid gap-3 sm:grid-cols-[1.6fr_1fr]">
-            <label className="space-y-1.5 text-label">Document title <span className="text-status-danger">*</span>
+          <div>
+            <label className="block space-y-1 text-label">Document title <span className="text-status-danger">*</span>
               <Input className="w-full" required maxLength={160} disabled={busy} value={title} onChange={event=>setTitle(event.target.value)} placeholder="e.g. Membership application form" /></label>
-            <label className="space-y-1.5 text-label">Category
-              <Select className="w-full" disabled={busy} value={category} onChange={event=>setCategory(event.target.value)}>
-                {["Forms","Guides","Checklists","Other"].map(value=><option key={value}>{value}</option>)}
-              </Select></label>
           </div>
-          <label className="block space-y-1.5 text-label">Description (optional)<Textarea className="w-full" rows={2} maxLength={2000} disabled={busy} value={description} onChange={event=>setDescription(event.target.value)} /></label>
+          <label className="block space-y-1 text-label">Description (optional)<Textarea className="w-full" rows={2} maxLength={2000} disabled={busy} value={description} onChange={event=>setDescription(event.target.value)} /></label>
         </>}
       <fieldset disabled={busy}>
-        <legend className="mb-2 text-label">Who can see this document?</legend>
+        <legend className="mb-1.5 text-label">Who can see this document?</legend>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-body">
           <label className="flex items-center gap-2"><input type="radio" name="shared-document-audience" value="all" checked={audience==="all"} onChange={()=>setAudience("all")} className="accent-coop-dashboard-green" />All members</label>
           <label className="flex items-center gap-2"><input type="radio" name="shared-document-audience" value="selected" checked={audience==="selected"} onChange={()=>setAudience("selected")} className="accent-coop-dashboard-green" />Selected members</label>
@@ -129,7 +126,7 @@ export default function SharedDocumentUploadDialog({draft,onClose,onSaved}:{draf
           </Button>)}
         </div>
       </div>}
-      {!draft && <label className="block space-y-2 text-label">File <span className="text-status-danger">*</span>
+      {!draft && <label className="block space-y-1.5 text-label">File <span className="text-status-danger">*</span>
         <Input type="file" className="w-full" accept=".pdf,.docx,.png,.jpg,.jpeg" disabled={busy} onChange={event=>{
           const next=event.target.files?.[0] ?? null;setError("");
           if(next && (!/\.(pdf|docx|png|jpe?g)$/i.test(next.name) || next.size>10485760 || !next.size)){setFile(null);setError("Choose a non-empty PDF, DOCX, PNG or JPG file of up to 10 MB.");event.target.value="";return;}

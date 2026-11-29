@@ -15,7 +15,7 @@ export default function PortalSidebar({name,role,groups,onSignOut}:{name:string;
  return <aside aria-label="CSUCC ERMPC sidebar" className={`${styles.sidebar} ${styles.adminSidebar} fixed start-0 top-0 z-20 flex flex-col bg-coop-dashboard-green text-white`}
   onKeyDown={event=>{if(event.key==="Escape"&&isMobile&&!isCollapsed){toggleSidebar();toggle.current?.focus();}}}>
   <div className={`${styles.header} flex shrink-0 items-center border-b border-white/10 ${isCollapsed?"justify-center px-0":"justify-between gap-3 px-4"}`}>
-   {!isCollapsed&&<span className={`${styles.brand} truncate text-caption font-bold uppercase leading-none tracking-wide`}>CSUCC ERMPC</span>}
+   {!isCollapsed&&<span className={`${styles.brand} truncate text-caption font-bold uppercase leading-none tracking-wide`}>CSUCC <span className={styles.brandHighlight}>ERMPC</span></span>}
    <button ref={toggle} type="button" onClick={toggleSidebar} aria-label="Toggle sidebar" aria-expanded={!isCollapsed} aria-controls="sidebar-navigation" title={isCollapsed?"Expand sidebar":"Collapse sidebar"} className={`${styles.toggle} ${isCollapsed?"":"ms-auto"} flex shrink-0 items-center justify-center border border-white/10 bg-white/[0.04]`}><Menu className="size-icon" strokeWidth={2} aria-hidden="true"/></button>
   </div>
   <nav id="sidebar-navigation" aria-label="Main navigation" className={`${styles.navigation} ${styles.adminNavigation}`}>

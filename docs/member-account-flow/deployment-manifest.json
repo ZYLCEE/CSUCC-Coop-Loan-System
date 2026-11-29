@@ -1,0 +1,18 @@
+{
+  "project": "jhgsqvxlvwhrwpcekvpq",
+  "function": "secure-admin-action",
+  "baselineVersion": 9,
+  "verifyJwt": true,
+  "baselineNormalizedSha256": "f7b8de8868bffe5eb6cda5271a2898bb3b5cca2a7cbf47e953d81bed29bf7eae",
+  "proposedSha256": "983fd1825e0194595a0691c352c1703857fb47e0371b6ef1db0d8a98e0712a4e",
+  "sqlMigrations": [],
+  "canonicalDerived": true,
+  "unrelatedSuperAdminCreationExcluded": true,
+  "hostedChanges": true,
+  "hostedBaselineVerified": true,
+  "hostedBaselineRawSha256": "aff0914457049f8d6bcaf55fc2193d7293ac3c959981788dca249631d45cf4da",
+  "rollbackPrepared": true,
+  "deployedVersion": 10,
+  "deployedSourceVerified": true,
+  "explicitScopedApprovalReceived": true
+}

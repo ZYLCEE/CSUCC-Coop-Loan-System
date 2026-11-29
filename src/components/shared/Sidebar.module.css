@@ -40,6 +40,8 @@
   text-align: center;
 }
 
+.brandHighlight { color: #fff; }
+
 .navigation {
   flex: 1;
   min-height: 0;

@@ -1,0 +1,37 @@
+{
+  "project": "jhgsqvxlvwhrwpcekvpq",
+  "recordedAt": "2026-11-10T01:16:22.639Z",
+  "migration": "20261110",
+  "edgeFunction": "secure-admin-action",
+  "edgeVersion": 9,
+  "verifyJwt": true,
+  "approvedSourceVerified": true,
+  "capability": {
+    "version": 1,
+    "reason_max_length": 2000,
+    "statuses": [
+      "pending",
+      "under review"
+    ]
+  },
+  "recoveryCheckpoint": {
+    "path": ".private-deployment/rejection-1794273051593.enc.json",
+    "decryptionVerified": true,
+    "plaintextSaved": false
+  },
+  "verification": {
+    "hostedRpcPermissions": true,
+    "adminAndMemberRejectionAuthority": false,
+    "missingAndInvalidUserSessionsDenied": true,
+    "localhostCors": true,
+    "localFrontendRoute": true,
+    "actualChromeUi": "User confirmed Reject Application visible, form opens and empty reason is required",
+    "loanAuditNotificationCountsUnchanged": true
+  },
+  "realRejectionOrFinancialOperationExecuted": false,
+  "notes": [
+    "The hosted account, authentication and review/approval branches were preserved.",
+    "An unsupported legacy release request is refused; the existing reviewed Mark as Released RPC flow is unchanged.",
+    "Password/grant/confirmation and failure cases were tested using synthetic data; no live rejection was submitted."
+  ]
+}

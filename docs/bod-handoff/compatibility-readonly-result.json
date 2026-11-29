@@ -1,0 +1,32 @@
+{
+  "applicationId": "LA-2026-026346",
+  "assignmentId": "b17c4a9c-4d1a-4477-97b3-0c23a830975a",
+  "approved": 3,
+  "confirmations": [
+    {
+      "reviewer": "Kenneth Baldomar",
+      "signatoryRole": "crecom_member",
+      "committeeMemberNumber": 1,
+      "decision": "approve",
+      "createdAt": "2026-11-12T01:07:01.484169+00:00",
+      "reference": "21b10295-e458-484f-97a6-a27350475e5d"
+    },
+    {
+      "reviewer": "Edrian Prones",
+      "signatoryRole": "crecom_member",
+      "committeeMemberNumber": 2,
+      "decision": "approve",
+      "createdAt": "2026-11-12T01:08:41.234116+00:00",
+      "reference": "739cc604-303d-43b6-9870-ecb362293db6"
+    },
+    {
+      "reviewer": "Maria Alma Abamonga",
+      "signatoryRole": "crecom_chairperson",
+      "committeeMemberNumber": null,
+      "decision": "approve",
+      "createdAt": "2026-11-12T01:09:53.358064+00:00",
+      "reference": "1d911eb5-e69b-419b-b092-30f77b843087"
+    }
+  ],
+  "readOnly": true
+}

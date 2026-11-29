@@ -1,5 +1,6 @@
 import { getSupabaseClient } from "@/lib/supabase";
 import { fetchAdminAccounts } from "@/lib/adminAccounts";
+import { normalizeMembershipType } from "@/lib/membership";
 import { countActiveMembers, type DashboardLoan } from "./dashboard-model";
 
 const statuses: Record<string, DashboardLoan["status"]> = {
@@ -46,7 +47,7 @@ function parseLoan(value: unknown): DashboardLoan {
     id: row.application_id,
     member: name || row.member_name,
     memberId: typeof member?.member_id === "string" ? member.member_id : "",
-    membershipType: member?.membership_type==="regular"||member?.membership_type==="associate"?member.membership_type:undefined,
+    membershipType: normalizeMembershipType(member?.membership_type) ?? undefined,
     type: row.loan_type,
     amount,
     status,

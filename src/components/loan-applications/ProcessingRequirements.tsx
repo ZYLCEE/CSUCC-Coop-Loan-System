@@ -1,15 +1,15 @@
 "use client";
 
 import {useEffect,useRef,useState} from "react";
-import {CheckCircle2,ExternalLink} from "lucide-react";
+import {ExternalLink} from "lucide-react";
 import PasswordInput from "@/components/ui/PasswordInput";
 import {ActionResultDialog} from "@/components/ui/ActionResultDialog";
 import {ActionDialog} from "@/components/ui/ActionDialog";
-import {ConfirmActionDialog} from "@/components/ui/ConfirmActionDialog";
 import {Badge} from "@/components/ui/StatusBadge";
 import {Button} from "@/components/ui/Button";
 import {Textarea} from "@/components/ui/Fields";
 import DocumentFilePreview from "@/components/documents/DocumentFilePreview";
+import DocumentTypeSuggestion from "@/components/loan-applications/DocumentTypeSuggestion";
 import DocumentStatusBadge from "@/components/documents/DocumentStatusBadge";
 import {documentDate} from "@/components/documents/documentPresentation";
 import {documentKindLabels} from "@/lib/documentWorkspace";
@@ -48,21 +48,20 @@ export default function ProcessingRequirements({data,checks,editable,canReview,b
   const agreement=evidence?.find(item=>item.kind==="borrower"&&item.terms_text);
   const displayedTerms=agreement?.terms_text?.split(/\n\n/)??borrowerTerms;
   const pending=useRef(false);
-  const [reviewConfirm,setReviewConfirm]=useState<"verified"|"needs_replacement"|null>(null),[password,setPassword]=useState(""),[success,setSuccess]=useState("");
+  const [password,setPassword]=useState(""),[success,setSuccess]=useState("");
   const kinds=Array.from(new Set([...data.requiredKinds,...data.documents.map(item=>item.kind)]));
   const submitted=data.requiredKinds.filter(kind=>data.documents.some(document=>document.kind===kind)).length;
   const verified=data.requiredKinds.filter(kind=>data.documents.some(document=>document.kind===kind&&document.reviewStatus==="verified")).length;
   const rows=requirementEvidence(data),evidenceComplete=rows.every(row=>row.complete);
   const complete=submitted===data.requiredKinds.length&&verified===data.requiredKinds.length&&evidenceComplete;
   const document=data.documents.find(item=>item.id===preview);
-  const save=async(status:"verified"|"needs_replacement")=>{
+  const save=async()=>{
     if(!document||pending.current||!canReview||!password)return;
-    if(status==="verified"&&document.reviewStatus==="needs_replacement"){setError("The member must upload the requested replacement before this document can be verified.");return;}
-    if(status==="needs_replacement"&&!reason.trim()){setError("Enter a replacement reason for the member.");return;}
+    if(!reason.trim()){setError("Enter a replacement reason for the member.");return;}
     pending.current=true;setSaving(true);onBusy(true);setError("");
     try{
-      await documentsRequest("",{method:"POST",body:JSON.stringify({operation:"review",documentId:document.id,versionId:document.versionId,expectedReviewId:document.reviewId,status,reason,password})});
-      await onUpdated();setPreview(null);setReplacing(false);setReason("");setReviewConfirm(null);setPassword("");setSuccess(status==="verified"?"Document verified.":"Document replacement request recorded. Correction instructions are available to the member.");
+      await documentsRequest("",{method:"POST",body:JSON.stringify({operation:"review",documentId:document.id,versionId:document.versionId,expectedReviewId:document.reviewId,status:"needs_replacement",reason,password})});
+      await onUpdated();setPreview(null);setReplacing(false);setReason("");setPassword("");setSuccess("Document replacement request recorded. Correction instructions are available to the member.");
     }catch(error){setError(error instanceof Error?error.message:"The document review could not be saved.");}
     finally{pending.current=false;setSaving(false);onBusy(false);}
   };
@@ -80,7 +79,7 @@ export default function ProcessingRequirements({data,checks,editable,canReview,b
         <td>{documentKindLabels[kind]}{!data.requiredKinds.includes(kind)&&<span className="mt-1 block text-caption font-normal text-portal-secondary">Supporting document</span>}</td>
         <td><Badge tone={item?"success":"warning"}>{item?"Submitted":"Not submitted"}</Badge></td>
         <td>{item?<DocumentStatusBadge status={item.reviewStatus==="verified"?"verified":item.reviewStatus==="needs_replacement"?"needs_replacement":"to_review"} />:<span className="text-portal-secondary">—</span>}</td>
-        <td><Button size="compact" variant="ghost" disabled={!item||busy} aria-label={"Preview "+documentKindLabels[kind]} onClick={()=>{setPreview(item?.id??null);setError("");setReplacing(false);setReviewConfirm(null);setPassword("");}}><ExternalLink className="h-3.5 w-3.5" />View</Button></td>
+        <td><Button size="compact" variant="ghost" disabled={!item||busy} aria-label={"Preview "+documentKindLabels[kind]} onClick={()=>{setPreview(item?.id??null);setError("");setReplacing(false);setPassword("");}}><ExternalLink className="h-3.5 w-3.5" />View</Button></td>
       </tr>;})}
     </tbody></table></div>
     <p className="text-caption text-portal-secondary">{submitted} of {data.requiredKinds.length} required documents submitted · {verified} verified</p>
@@ -97,13 +96,14 @@ export default function ProcessingRequirements({data,checks,editable,canReview,b
     </label>)}</fieldset>}
     {preview&&document&&<ActionDialog title={documentKindLabels[document.kind]} subtitle={document.name} overlayClassName="z-[160]" className="max-w-3xl" busy={saving} onClose={()=>setPreview(null)} footer={<>
       <Button disabled={saving} onClick={()=>setPreview(null)}>Close</Button>
-      {canReview&&<><Button disabled={saving} onClick={()=>setReplacing(true)}>Request Replacement</Button><Button variant="primary" disabled={saving||document.reviewStatus==="verified"||document.reviewStatus==="needs_replacement"} loading={saving} onClick={()=>{setReviewConfirm("verified");setPassword("");setError("");}}><CheckCircle2 className="h-4 w-4" />Verify Document</Button></>}
+      {canReview&&<Button disabled={saving||document.reviewStatus==="needs_replacement"} onClick={()=>{setReplacing(true);setError("");}}>Request Replacement</Button>}
     </>}>
+      <DocumentTypeSuggestion key={document.id+":"+document.versionId} id={document.id} versionId={document.versionId} kind={document.kind} reviewId={document.reviewId} reviewStatus={document.reviewStatus} canReview={canReview} onAutoVerified={onUpdated} />
       <DocumentFilePreview key={document.id+":"+document.version} kind="member" id={document.id} versionId={document.versionId} />
-      {document.reviewStatus==="needs_replacement"&&<p role="status" className="mt-3 text-support text-status-warning">A replacement has been requested. Verify the member&apos;s newly uploaded version after it arrives.</p>}
+      {document.reviewStatus==="needs_replacement"&&<p role="status" className="mt-3 text-support text-status-warning">A replacement has been requested. The new version will be checked automatically when opened.</p>}
       {error&&<p role="alert" className="mt-3 text-support text-status-danger">{error}</p>}
     </ActionDialog>}
-    {replacing&&document&&<ActionDialog title="Request Document Replacement" subtitle={documentKindLabels[document.kind]} overlayClassName="z-[170]" busy={saving} onClose={()=>setReplacing(false)} footer={<><Button disabled={saving} onClick={()=>setReplacing(false)}>Cancel</Button><Button variant="primary" disabled={saving||!reason.trim()||!password} loading={saving} onClick={()=>void save("needs_replacement")}>Confirm Replacement</Button></>}>
+    {replacing&&document&&<ActionDialog title="Request Document Replacement" subtitle={documentKindLabels[document.kind]} overlayClassName="z-[170]" busy={saving} onClose={()=>setReplacing(false)} footer={<><Button disabled={saving} onClick={()=>setReplacing(false)}>Cancel</Button><Button variant="primary" disabled={saving||!reason.trim()||!password} loading={saving} onClick={()=>void save()}>Confirm Replacement</Button></>}>
       <div className="space-y-5">
         <label htmlFor="processing-replacement-reason" className="block text-label">Reason shown to the member <span className="text-status-danger">*</span>
           <Textarea id="processing-replacement-reason" autoFocus rows={4} className="mt-2 block w-full" value={reason} maxLength={2000} onChange={event=>setReason(event.target.value)} placeholder="Explain what is missing, unreadable or incorrect." />
@@ -114,9 +114,6 @@ export default function ProcessingRequirements({data,checks,editable,canReview,b
         {error&&<p role="alert" className="text-support text-status-danger">{error}</p>}
       </div>
     </ActionDialog>}
-    {reviewConfirm==="verified"&&document&&<ConfirmActionDialog title="Verify Document" question="Confirm that this document has been checked and meets the requirements." confirmLabel="Confirm Verification" disabled={!password} busy={saving} error={error} overlayClassName="z-[180]" onClose={()=>{setReviewConfirm(null);setPassword("");setError("");}} onConfirm={()=>save("verified")}>
-      <label className="block space-y-2 text-label">Your account password<PasswordInput label="Your account password" value={password} onChange={event=>setPassword(event.target.value)} autoComplete="current-password" disabled={saving}/></label>
-    </ConfirmActionDialog>}
     {success&&<ActionResultDialog success message={success} overlayClassName="z-[170]" onClose={()=>setSuccess("")}/>}
     {evidenceKind&&<ActionDialog title={evidenceKind==="witness"?"Witness names":"Recorded consent evidence"} subtitle={rows.find(row=>row.key===evidenceKind)?.label} overlayClassName="z-[160]" busy={evidenceLoading} onClose={()=>setEvidenceKind(null)} footer={<Button onClick={()=>setEvidenceKind(null)} disabled={evidenceLoading}>Close</Button>}>
       {evidenceKind==="witness"?(evidenceLoading?<p role="status">Loading witness names…</p>:error?<p role="alert" className="text-status-danger">{error}</p>:evidence?.length?<ul className="list-disc space-y-1 pl-5 text-support">{evidence.map(item=><li key={item.id}>{item.subject_name??item.subject_reference}</li>)}</ul>:<p className="text-support text-portal-secondary">No witness names were recorded.</p>):<>

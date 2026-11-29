@@ -22,8 +22,18 @@ export async function GET(request:Request){
   const id=params.get("assignmentId");if(!validCommitteeUuid(id))throw new CommitteeError("Choose an assigned application.");
   if(operation==="packet"){
    const result=await session.rpc("committee_review_packet",{p_assignment_id:id});checkCommitteeError(result.error);
+   const comments=await session.rpc("committee_document_comment_action",{p_assignment_id:id,p_document_id:null,p_version_id:null,p_comment:null});checkCommitteeError(comments.error);
    const [assignment]=await withCommitteeApprovalProgress(committeeServiceClient(request),[result.data.assignment]);
-   return committeeReply({...result.data,assignment,...(assignment.stage==="BOD"?{crecomConfirmations:assignment.crecomConfirmations??[],canRespond:result.data.canRespond===true&&assignment.crecomConfirmations?.length===3}:{})});
+   const verification=await session.rpc("committee_review_staff_checks",{p_assignment_id:id});
+   const missingVerificationRpc=["PGRST202","42883"].includes(verification.error?.code??"")&&/committee_review_staff_checks/i.test(verification.error?.message??"");
+   if(verification.error&&!missingVerificationRpc)checkCommitteeError(verification.error);
+   return committeeReply({...result.data,documentComments:comments.data,assignment,staffChecks:missingVerificationRpc?{verified:false,checks:null,updateRequired:true}:verification.data,...(assignment.stage==="BOD"?{crecomConfirmations:assignment.crecomConfirmations??[],canRespond:result.data.canRespond===true&&assignment.crecomConfirmations?.length===3}:{})});
+  }
+  if(operation==="evidence"){
+   const kind=params.get("kind");if(!kind||!(["borrower","co_maker","witness"] as const).includes(kind as "borrower"|"co_maker"|"witness"))throw new CommitteeError("Choose a valid evidence type.");
+   const result=await session.rpc("committee_review_evidence",{p_assignment_id:id,p_kind:kind});
+   if(["PGRST202","42883"].includes(result.error?.code??"")&&/committee_review_evidence/i.test(result.error?.message??""))throw new CommitteeError("The database update for committee consent and witness evidence has not been applied. Apply supabase/migrations/20261117220000_committee_packet_evidence_and_checks.sql, then retry.",503);
+   checkCommitteeError(result.error);return committeeReply(result.data);
   }
   if(operation==="file"){
    const documentId=params.get("documentId"),versionId=params.get("versionId");
@@ -57,6 +67,14 @@ export async function POST(request:Request){
   if(body.operation==="read"){
    if(body.id!==null && body.id!==undefined && !validCommitteeUuid(body.id))throw new CommitteeError("Choose a valid notification.");
    const result=await session.rpc("committee_inbox",{p_read_id:body.id??null,p_all:body.all===true});checkCommitteeError(result.error);return committeeReply(result.data);
+  }
+  if(body.operation==="document_comment"){
+   if(!validCommitteeUuid(body.assignmentId)||!validCommitteeUuid(body.documentId)||body.versionId!==null&&body.versionId!==undefined&&!validCommitteeUuid(body.versionId))throw new CommitteeError("Choose a valid document in this assigned packet.");
+   const comment=typeof body.comment==="string"?body.comment.trim():"";
+   if(!comment||comment.length>2000)throw new CommitteeError("Enter a comment of up to 2,000 characters.");
+   if(!validCommitteeUuid(body.requestId))throw new CommitteeError("Refresh and retry saving this comment.");
+   const result=await session.rpc("committee_document_comment_action",{p_assignment_id:body.assignmentId,p_document_id:body.documentId,p_version_id:body.versionId??null,p_comment:comment,p_request_id:body.requestId});checkCommitteeError(result.error);
+   return committeeReply({comments:result.data});
   }
   if(body.operation==="profile"){
    const name=typeof body.name==="string"?body.name.trim():"",phone=typeof body.phone==="string"?body.phone.trim():"";

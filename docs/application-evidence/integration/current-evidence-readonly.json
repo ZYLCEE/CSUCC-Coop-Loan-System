@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-11-12",
+  "readOnly": true,
+  "applicationId": "LA-2026-447641",
+  "status": "pending",
+  "submittedAt": "2026-11-12T03:20:11.059849+00:00",
+  "savedAgreements": 0,
+  "savedEvidence": 0,
+  "earlierApplicationWithSavedAgreement": "LA-2026-026346",
+  "earlierWitnessCount": 2,
+  "agreementSubmissionRpcInstalled": true,
+  "witnessEvidenceTriggerEnabled": true,
+  "githubMainInspected": "5aa01d87e4f32e2f4eb4d33c66c4d5377f16f053",
+  "githubMainStillUsesLegacySubmission": true,
+  "historicalEvidenceFabricated": false,
+  "databaseChanged": false
+}

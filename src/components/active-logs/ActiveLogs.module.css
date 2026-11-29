@@ -1,16 +1,17 @@
-.toolbar { display:grid; grid-template-columns:minmax(220px,2fr) repeat(3,minmax(150px,1fr)); gap:12px; padding:20px 24px 16px; border-bottom:1px solid var(--color-portal-border,#e2e8f0); }
-.toolbar label { display:grid; gap:7px; min-width:0; font-size:11px; font-weight:650; color:#64748b; text-transform:uppercase; }
+.toolbar { display:grid; grid-template-columns:minmax(200px,2fr) repeat(3,minmax(130px,1fr)); gap:10px; padding:14px 20px 12px; border-bottom:1px solid var(--color-portal-border,#e2e8f0); }
+.toolbar label { display:grid; gap:5px; min-width:0; font-size:10px; font-weight:650; color:#64748b; text-transform:uppercase; }
 .toolbar input,.toolbar select { text-transform:none; font-weight:400; font-size:13px; }
-.table { min-width:1320px; table-layout:fixed; width:100%; }
-.table th { font-size:10px; text-transform:uppercase; white-space:nowrap; background:#f4f7f3; }
-.table td { font-size:11px; padding-top:15px; padding-bottom:15px; }
+.noHorizontalScroll { overflow-x:hidden; }
+.table { min-width:0; max-width:100%; table-layout:fixed; width:100%; }
+.table tbody tr { height:auto; }
+.table th { padding:7px 8px!important; font-size:9px; text-transform:uppercase; white-space:normal; overflow-wrap:anywhere; background:#f4f7f3; }
+.table td { padding:8px!important; font-size:10px; line-height:1.35; }
 .table td:not(:last-child) { overflow-wrap:anywhere; }
-.account { display:inline-flex; padding:4px 8px; border-radius:999px; color:#785b0c; background:#f5edce; font-weight:650; white-space:nowrap; }
 .ip { display:inline-flex; padding:4px 7px; border-radius:999px; background:#f3f5f7; font-family:Consolas,monospace; white-space:nowrap; font-size:10px; }
-.time { display:grid; gap:4px; white-space:nowrap; }
+.time { display:grid; gap:2px; white-space:normal; }
 .time span:last-child { color:#64748b; font-size:10px; }
-.details { line-height:1.6; white-space:normal; overflow-wrap:anywhere; color:#52627a; }
+.details { line-height:1.4; white-space:normal; overflow-wrap:anywhere; color:#52627a; }
 .dot { width:7px; height:7px; border-radius:50%; background:#b45309; }
 .dot[data-live="true"] { background:#16834a; }
-@media(max-width:1000px){ .toolbar { grid-template-columns:repeat(2,minmax(0,1fr)); padding:16px; } }
+@media(max-width:1000px){ .toolbar { grid-template-columns:repeat(2,minmax(0,1fr)); padding:12px 14px; } .table th,.table td { padding:7px 6px!important; } }
 @media(max-width:540px){ .toolbar { grid-template-columns:minmax(0,1fr); } }

@@ -1,0 +1,14 @@
+00:00 +0: loading C:/Users/zylcee/Desktop/COOP/coop_frontend_client/test/loan_consent_review_test.dart
+00:00 +0: C:/Users/zylcee/Desktop/COOP/coop_frontend_client/test/loan_consent_review_test.dart: review requires both confirmations and two different witness names
+00:00 +1: C:/Users/zylcee/Desktop/COOP/coop_frontend_client/test/loan_consent_review_test.dart: review requires both confirmations and two different witness names
+00:01 +2: C:/Users/zylcee/Desktop/COOP/coop_frontend_client/test/loan_consent_review_test.dart: review requires both confirmations and two different witness names
+00:02 +3: C:/Users/zylcee/Desktop/COOP/coop_frontend_client/test/loan_consent_review_test.dart: review requires both confirmations and two different witness names
+00:02 +4: C:/Users/zylcee/Desktop/COOP/coop_frontend_client/test/loan_consent_review_test.dart: review requires both confirmations and two different witness names
+00:02 +5: C:/Users/zylcee/Desktop/COOP/coop_frontend_client/test/loan_consent_review_test.dart: review requires both confirmations and two different witness names
+00:02 +6: C:/Users/zylcee/Desktop/COOP/coop_frontend_client/test/loan_consent_review_test.dart: review requires both confirmations and two different witness names
+00:02 +7: C:/Users/zylcee/Desktop/COOP/coop_frontend_client/test/loan_consent_review_test.dart: review requires both confirmations and two different witness names
+00:02 +8: C:/Users/zylcee/Desktop/COOP/coop_frontend_client/test/loan_consent_review_test.dart: review requires both confirmations and two different witness names
+00:02 +9: C:/Users/zylcee/Desktop/COOP/coop_frontend_client/test/loan_consent_review_test.dart: review requires both confirmations and two different witness names
+00:02 +10: C:/Users/zylcee/Desktop/COOP/coop_frontend_client/test/loan_consent_review_test.dart: review requires both confirmations and two different witness names
+00:02 +11: C:/Users/zylcee/Desktop/COOP/coop_frontend_client/test/loan_consent_review_test.dart: review requires both confirmations and two different witness names
+00:03 +12: All tests passed!

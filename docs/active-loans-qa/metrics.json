@@ -1,0 +1,482 @@
+[
+  {
+    "name": "initial",
+    "viewport": {
+      "width": 1536,
+      "height": 864
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 17
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 17
+      },
+      {
+        "label": "Export",
+        "top": 17
+      }
+    ]
+  },
+  {
+    "name": "regular-members",
+    "viewport": {
+      "width": 1536,
+      "height": 864
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 17
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 17
+      },
+      {
+        "label": "Export",
+        "top": 17
+      }
+    ]
+  },
+  {
+    "name": "associate-members",
+    "viewport": {
+      "width": 1536,
+      "height": 864
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 17
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 17
+      },
+      {
+        "label": "Export",
+        "top": 17
+      }
+    ]
+  },
+  {
+    "name": "filtered-paid",
+    "viewport": {
+      "width": 1536,
+      "height": 864
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 17
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 17
+      },
+      {
+        "label": "Export",
+        "top": 17
+      }
+    ]
+  },
+  {
+    "name": "initial",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 17
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 17
+      },
+      {
+        "label": "Export",
+        "top": 17
+      }
+    ]
+  },
+  {
+    "name": "regular-members",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 17
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 17
+      },
+      {
+        "label": "Export",
+        "top": 17
+      }
+    ]
+  },
+  {
+    "name": "associate-members",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 17
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 17
+      },
+      {
+        "label": "Export",
+        "top": 17
+      }
+    ]
+  },
+  {
+    "name": "filtered-paid",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 17
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 17
+      },
+      {
+        "label": "Export",
+        "top": 17
+      }
+    ]
+  },
+  {
+    "name": "initial",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 17
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 17
+      },
+      {
+        "label": "Export",
+        "top": 65
+      }
+    ]
+  },
+  {
+    "name": "regular-members",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 17
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 17
+      },
+      {
+        "label": "Export",
+        "top": 65
+      }
+    ]
+  },
+  {
+    "name": "associate-members",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 17
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 17
+      },
+      {
+        "label": "Export",
+        "top": 65
+      }
+    ]
+  },
+  {
+    "name": "filtered-paid",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 17
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 17
+      },
+      {
+        "label": "Export",
+        "top": 65
+      }
+    ]
+  },
+  {
+    "name": "initial",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 65
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 65
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 113
+      },
+      {
+        "label": "Export",
+        "top": 113
+      }
+    ]
+  },
+  {
+    "name": "regular-members",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 65
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 65
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 113
+      },
+      {
+        "label": "Export",
+        "top": 113
+      }
+    ]
+  },
+  {
+    "name": "associate-members",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 65
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 65
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 113
+      },
+      {
+        "label": "Export",
+        "top": 113
+      }
+    ]
+  },
+  {
+    "name": "filtered-paid",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "pageOverflow": false,
+    "controls": [
+      {
+        "label": "Search active loans by name, Member ID, application ID, or loan type",
+        "top": 17
+      },
+      {
+        "label": "Filter by status",
+        "top": 65
+      },
+      {
+        "label": "Filter by loan type",
+        "top": 65
+      },
+      {
+        "label": "Filter by membership type",
+        "top": 113
+      },
+      {
+        "label": "Export",
+        "top": 113
+      }
+    ]
+  }
+]

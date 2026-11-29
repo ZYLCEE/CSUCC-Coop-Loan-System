@@ -1,0 +1,282 @@
+{
+  "checkedAt": "2026-11-10T00:08:07.061Z",
+  "tables": [
+    {
+      "table": "loan_applications",
+      "visible": true,
+      "missingColumns": [],
+      "columnTypes": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "enum": null
+        },
+        "application_id": {
+          "type": "string",
+          "format": "character varying",
+          "enum": null
+        },
+        "member_id": {
+          "type": "string",
+          "format": "uuid",
+          "enum": null
+        },
+        "status": {
+          "type": "string",
+          "format": "character varying",
+          "enum": null
+        },
+        "date_approved": {
+          "type": "string",
+          "format": "date",
+          "enum": null
+        },
+        "date_released": {
+          "type": "string",
+          "format": "date",
+          "enum": null
+        },
+        "date_completed": {
+          "type": "string",
+          "format": "date",
+          "enum": null
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "timestamp with time zone",
+          "enum": null
+        }
+      },
+      "required": [
+        "id",
+        "application_id",
+        "member_id",
+        "member_name",
+        "loan_type",
+        "amount",
+        "date_submitted"
+      ]
+    },
+    {
+      "table": "members",
+      "visible": true,
+      "missingColumns": [],
+      "columnTypes": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "enum": null
+        },
+        "user_id": {
+          "type": "string",
+          "format": "uuid",
+          "enum": null
+        },
+        "first_name": {
+          "type": "string",
+          "format": "character varying",
+          "enum": null
+        },
+        "last_name": {
+          "type": "string",
+          "format": "character varying",
+          "enum": null
+        },
+        "status": {
+          "type": "string",
+          "format": "character varying",
+          "enum": null
+        }
+      },
+      "required": [
+        "id",
+        "member_id",
+        "first_name",
+        "last_name",
+        "must_change_password",
+        "in_person_identity_verified"
+      ]
+    },
+    {
+      "table": "admin_activity_logs",
+      "visible": true,
+      "missingColumns": [],
+      "columnTypes": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "enum": null
+        },
+        "actor_id": {
+          "type": "string",
+          "format": "uuid",
+          "enum": null
+        },
+        "action_name": {
+          "type": "string",
+          "format": "text",
+          "enum": null
+        },
+        "target_id": {
+          "type": "string",
+          "format": "text",
+          "enum": null
+        },
+        "result": {
+          "type": "string",
+          "format": "text",
+          "enum": null
+        },
+        "details": {
+          "type": null,
+          "format": "jsonb",
+          "enum": null
+        },
+        "created_at": {
+          "type": "string",
+          "format": "timestamp with time zone",
+          "enum": null
+        }
+      },
+      "required": [
+        "id",
+        "actor_id",
+        "action_name",
+        "target_id",
+        "result",
+        "details",
+        "created_at"
+      ]
+    },
+    {
+      "table": "admin_action_grants",
+      "visible": true,
+      "missingColumns": [],
+      "columnTypes": {
+        "user_id": {
+          "type": "string",
+          "format": "uuid",
+          "enum": null
+        },
+        "action_name": {
+          "type": "string",
+          "format": "text",
+          "enum": null
+        },
+        "target_id": {
+          "type": "string",
+          "format": "text",
+          "enum": null
+        },
+        "request_fingerprint": {
+          "type": "string",
+          "format": "text",
+          "enum": null
+        },
+        "grant_token_hash": {
+          "type": "string",
+          "format": "text",
+          "enum": null
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "timestamp with time zone",
+          "enum": null
+        },
+        "consumed_at": {
+          "type": "string",
+          "format": "timestamp with time zone",
+          "enum": null
+        }
+      },
+      "required": [
+        "id",
+        "user_id",
+        "action_name",
+        "target_id",
+        "request_fingerprint",
+        "grant_token_hash",
+        "expires_at",
+        "created_at"
+      ]
+    },
+    {
+      "table": "admin_security_attempts",
+      "visible": true,
+      "missingColumns": [],
+      "columnTypes": {
+        "user_id": {
+          "type": "string",
+          "format": "uuid",
+          "enum": null
+        },
+        "attempted_at": {
+          "type": "string",
+          "format": "timestamp with time zone",
+          "enum": null
+        }
+      },
+      "required": [
+        "id",
+        "user_id",
+        "attempted_at"
+      ]
+    },
+    {
+      "table": "notifications",
+      "visible": true,
+      "missingColumns": [],
+      "columnTypes": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "enum": null
+        },
+        "user_id": {
+          "type": "string",
+          "format": "uuid",
+          "enum": null
+        },
+        "title": {
+          "type": "string",
+          "format": "character varying",
+          "enum": null
+        },
+        "message": {
+          "type": "string",
+          "format": "text",
+          "enum": null
+        },
+        "type": {
+          "type": "string",
+          "format": "character varying",
+          "enum": null
+        },
+        "read": {
+          "type": "boolean",
+          "format": "boolean",
+          "enum": null
+        },
+        "created_at": {
+          "type": "string",
+          "format": "timestamp with time zone",
+          "enum": null
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "message"
+      ]
+    }
+  ],
+  "artifacts": {
+    "supabase/migrations/20261110_secure_loan_rejection.sql": "f803c4be2d43df10394a2ca5bed8cec74b680b1871717ed6d3a826d4e7d64344",
+    "../coop_backend/supabase/migrations/027_secure_loan_rejection.sql": "f803c4be2d43df10394a2ca5bed8cec74b680b1871717ed6d3a826d4e7d64344",
+    "../coop_backend/supabase/functions/secure-admin-action/index.ts": "4e1b6d4b2008f3bbd06afc6d042c0acdcb022e034953bee93a8e591c3ac595e1",
+    "../coop_backend/supabase/edge-functions/secure-admin-action/index.ts": "2a1e3e240fbfd8803b0abf583c80815ca490c6af0cac9701ecee2af028d79743",
+    "src/lib/loanRejection.ts": "6b2d319c1b60907a9f06a54bb171992a255c16ee97e7b2057b49bc8e677fa073"
+  },
+  "migrationCopiesIdentical": true,
+  "productionSqlSubmitted": false
+}

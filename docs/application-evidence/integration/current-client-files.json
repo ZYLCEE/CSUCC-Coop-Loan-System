@@ -1,0 +1,53 @@
+{
+  "checkout": "C:\\Users\\zylcee\\Desktop\\COOP\\coop_frontend_client",
+  "files": [
+    {
+      "path": "lib/email_otp_verification_screen.dart",
+      "before": "ff0cd4e0344e00786828a2ed5d9a3c94f70c0aa271bf4c3b17722ba31d452ba1",
+      "after": "c1599c9faab62d1ace999901da986f1fe391c7ed7ea9efc02e5a79a7351e4d0a"
+    },
+    {
+      "path": "lib/review_terms_screen.dart",
+      "before": "5149984c93eae50409a7cbbf103a3e2d36522d010ef3db55668980263f890468",
+      "after": "b77e334decb383e202126b39214bfe6a5a4ce71053119b7a9a17e462245e8a1f"
+    },
+    {
+      "path": "lib/models/loan_consent_submission.dart",
+      "before": null,
+      "after": "cb4763a43240fe95a710c65203f79c4403a82fa390bd8fdc7c6a7470831c3e1f"
+    },
+    {
+      "path": "lib/services/database_service.dart",
+      "before": "69220ab583e34a6568fa92d573fa6ea3552516e1bdca4a752bd11bf50ae50734",
+      "after": "9f46f82c7fa911e7c06110b813a9e86ea136089e5483f48430ab2a8630f051ef"
+    },
+    {
+      "path": "lib/services/loan_document_upload_service.dart",
+      "before": "37151e626b393a5ed9759fe16ecd5d1086bb0134ca5bc95c9f801ae10f9ceeb5",
+      "after": "0a3f7f938e9f6328f7ce73730273c1fbb9ab1004f5156af5c7025e3eb9a6af9a"
+    },
+    {
+      "path": "test/loan_consent_review_test.dart",
+      "before": null,
+      "after": "97c4ff25d8a9f9ae7c7b37269be87e805033ffacf6216a2d62283ecbcde2bd05"
+    },
+    {
+      "path": "test/loan_consent_submission_test.dart",
+      "before": null,
+      "after": "853caaba2738a9e4e968e9d8710edd7363872dab2e65366637327876998f0345"
+    },
+    {
+      "path": "test/loan_consent_terms_contract_test.dart",
+      "before": null,
+      "after": "6c8af7b383687ddd2ccc4159540d9c81f61eb50ef4d7dd18e0df86c67490a543"
+    },
+    {
+      "path": "supabase/migrations/20261112030000_loan_submission_agreements.sql",
+      "before": null,
+      "after": "90165a3d7bb27c615a75671a2b22386f0cc86d6d30bedfcc50ea32bc354c9897"
+    }
+  ],
+  "backups": "C:\\Users\\zylcee\\Desktop\\COOP\\coop_frontend_admin\\.tmp\\member-consent-live-fix-backup",
+  "gitPush": false,
+  "databaseDeploy": false
+}

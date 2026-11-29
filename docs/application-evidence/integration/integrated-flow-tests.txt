@@ -1,0 +1,446 @@
+00:00 +0: loading C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: Profile wraps long member details at 320 px
+00:02 +1: Profile wraps long member details at 360 px
+00:02 +2: Confirmation directs corrections to CSUCC and retains confirmed details
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:868:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2305:32)
+#3      tapText (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:1849:16)
+#4      main.<anonymous closure> (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:261:13)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  Confirmation directs corrections to CSUCC and retains confirmed details
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +2 -1: Confirmation directs corrections to CSUCC and retains confirmed details [E]
+  Test failed. See exception logs above.
+  The test description was: Confirmation directs corrections to CSUCC and retains confirmed details
+  
+00:02 +2 -1: Profile clears previous account and hides missing optional fields
+00:03 +3 -1: Agreement preview captures revised draft values and wraps at 320 px
+00:03 +4 -1: Demo amount changes update document controls and summary
+══╡ EXCEPTION CAUGHT BY WIDGETS LIBRARY ╞═══════════════════════════════════════════════════════════
+The following assertion was thrown building LoanParticipantsScreen(dirty, dependencies:
+[MediaQuery], state: _LoanParticipantsScreenState#843a2):
+There should be exactly one item with [DropdownButton]'s value: Colleague.
+Either zero or 2 or more [DropdownMenuItem]s were detected with the same value
+'package:flutter/src/material/dropdown.dart':
+Failed assertion: line 1795 pos 10: 'items == null ||
+             items.isEmpty ||
+             (initialValue == null && value == null) ||
+             items
+                     .where((DropdownMenuItem<T> item) => item.value == (initialValue ?? value))
+                     .length ==
+                 1'
+
+The relevant error-causing widget was:
+  LoanParticipantsScreen
+  LoanParticipantsScreen:file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/lib/loan_calculator_screen.dart:221:29
+
+When the exception was thrown, this was the stack:
+#2      new DropdownButtonFormField (package:flutter/src/material/dropdown.dart:1795:10)
+#3      _LoanParticipantsScreenState.build (package:coop_frontend/loan_participants_screen.dart:354:19)
+#4      StatefulElement.build (package:flutter/src/widgets/framework.dart:5934:27)
+#5      ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5820:15)
+#6      StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5985:11)
+#7      Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+#8      ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5802:5)
+#9      StatefulElement._firstBuild (package:flutter/src/widgets/framework.dart:5976:11)
+#10     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5796:5)
+...     Normal element mounting (260 frames)
+#270    Element.inflateWidget (package:flutter/src/widgets/framework.dart:4590:20)
+#271    MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7269:36)
+#272    Element.updateChild (package:flutter/src/widgets/framework.dart:4059:18)
+#273    Element.updateChildren (package:flutter/src/widgets/framework.dart:4258:32)
+#274    MultiChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7302:17)
+#275    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#276    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+#277    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5985:11)
+#278    Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+#279    StatefulElement.update (package:flutter/src/widgets/framework.dart:6010:5)
+#280    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#281    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+#282    Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+#283    ProxyElement.update (package:flutter/src/widgets/framework.dart:6152:5)
+#284    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#285    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+#286    Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+#287    ProxyElement.update (package:flutter/src/widgets/framework.dart:6152:5)
+#288    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#289    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#290    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+#291    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5985:11)
+#292    Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+#293    StatefulElement.update (package:flutter/src/widgets/framework.dart:6010:5)
+#294    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#295    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+#296    Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+#297    ProxyElement.update (package:flutter/src/widgets/framework.dart:6152:5)
+#298    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#299    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#300    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+#301    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5985:11)
+#302    Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+#303    StatefulElement.update (package:flutter/src/widgets/framework.dart:6010:5)
+#304    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#305    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+#306    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5985:11)
+#307    Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+#308    StatefulElement.update (package:flutter/src/widgets/framework.dart:6010:5)
+#309    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#310    SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7125:14)
+#311    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#312    SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7125:14)
+#313    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#314    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+#315    Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+#316    ProxyElement.update (package:flutter/src/widgets/framework.dart:6152:5)
+#317    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#318    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+#319    Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+#320    ProxyElement.update (package:flutter/src/widgets/framework.dart:6152:5)
+#321    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#322    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5844:16)
+#323    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5985:11)
+#324    Element.rebuild (package:flutter/src/widgets/framework.dart:5532:7)
+#325    BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2750:15)
+#326    BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2807:11)
+#327    BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3111:18)
+#328    AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:1506:19)
+#329    RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:495:5)
+#330    SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1434:15)
+#331    SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1347:9)
+#332    AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:1335:9)
+#335    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#336    AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:1324:27)
+#337    WidgetTester.pumpAndSettle.<anonymous closure> (package:flutter_test/src/widget_tester.dart:719:23)
+#340    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#341    WidgetTester.pumpAndSettle (package:flutter_test/src/widget_tester.dart:712:27)
+#342    tapText (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:1851:16)
+<asynchronous suspension>
+#343    main.<anonymous closure>.openDocuments (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:454:7)
+<asynchronous suspension>
+#344    main.<anonymous closure> (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:472:5)
+<asynchronous suspension>
+#345    testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#346    TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 7 frames from class _AssertionError, dart:async, and package:stack_trace)
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Demo Member Two": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.openDocuments (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:455:7)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:472:5)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart line 455
+The test description was:
+  Demo amount changes update document controls and summary
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following message was thrown:
+Multiple exceptions (2) were detected during the running of the current test, and at least one was
+unexpected.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +4 -2: Demo amount changes update document controls and summary [E]
+  Test failed. See exception logs above.
+  The test description was: Demo amount changes update document controls and summary
+  
+00:04 +4 -2: Participant demo retains selections and isolates simulated consent
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Look up and select a demo co-maker.": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:567:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart line 567
+The test description was:
+  Participant demo retains selections and isolates simulated consent
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +4 -3: Participant demo retains selections and isolates simulated consent [E]
+  Test failed. See exception logs above.
+  The test description was: Participant demo retains selections and isolates simulated consent
+  
+00:06 +4 -3: Demo requests are revision-bound and absent from member notifications
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: [
+            Request:GET
+https://example.test/rest/v1/notifications?select=%2A&user_id=eq.member%40example.test&order=created_at.desc.nullslast
+          ]
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:878:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart line 878
+The test description was:
+  Demo requests are revision-bound and absent from member notifications
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +4 -4: Demo requests are revision-bound and absent from member notifications [E]
+  Test failed. See exception logs above.
+  The test description was: Demo requests are revision-bound and absent from member notifications
+  
+00:06 +4 -4: Material draft changes invalidate requests and recorded demo consent
+00:06 +5 -4: Changing the draft during co-maker OTP prevents consent
+00:07 +6 -4: Demo verification is usable at 320 pixels
+00:08 +7 -4: Live OTP and submission services reject direct demo calls before I/O
+00:08 +8 -4: Unavailable participant lookup gives a retryable error
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 26 pixels on the right.
+
+The relevant error-causing widget was:
+  DropdownButtonFormField<String>
+  DropdownButtonFormField:file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/lib/loan_participants_screen.dart:354:19
+
+The overflowing RenderFlex has an orientation of Axis.horizontal.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#d70cb OVERFLOWING:
+  creator: Row ← Padding ← SizedBox ← DefaultTextStyle ← _Decorator ← InputDecorator ← Listener ←
+    _GestureSemantics ← RawGestureDetector ← GestureDetector ← MouseRegion ← Semantics ← ⋯
+  parentData: offset=Offset(0.0, 0.0) (can use size)
+  constraints: BoxConstraints(w=200.0, h=24.0)
+  size: Size(200.0, 24.0)
+  direction: horizontal
+  mainAxisAlignment: spaceBetween
+  mainAxisSize: min
+  crossAxisAlignment: center
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Member lookup is unavailable. Try again.":
+[]>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:1155:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart line 1155
+The test description was:
+  Unavailable participant lookup gives a retryable error
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following message was thrown:
+Multiple exceptions (2) were detected during the running of the current test, and at least one was
+unexpected.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:08 +8 -5: Unavailable participant lookup gives a retryable error [E]
+  Test failed. See exception logs above.
+  The test description was: Unavailable participant lookup gives a retryable error
+  
+00:08 +8 -5: Dashboard activity matches Quick Actions with and without payments
+00:09 +9 -5: Member information fills both parent alignments with long text
+00:09 +10 -5: Progress fits a narrow layout and shows only existing stages
+00:09 +11 -5: Available Loans pages by swipe or buttons and preserves restrictions
+00:10 +12 -5: Dashboard actions align and track empty history at 320 px
+00:10 +13 -5: Dashboard actions align and track empty history at 360 px
+00:10 +14 -5: Track Application shows only pending records and opens the selected status
+00:10 +15 -5: Track Application shows retrieval errors and retries pending history
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Unable to load your loan history. Check your
+connection and retry.": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:1467:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart line 1467
+The test description was:
+  Track Application shows retrieval errors and retries pending history
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:11 +15 -6: Track Application shows retrieval errors and retries pending history [E]
+  Test failed. See exception logs above.
+  The test description was: Track Application shows retrieval errors and retries pending history
+  
+00:11 +15 -6: Catalog aligns Apply Now from Dashboard
+00:12 +16 -6: Catalog aligns Apply Now from Loans
+00:12 +17 -6: Normal participant preview from Dashboard is read only
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Choose an application path": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:1594:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart line 1594
+The test description was:
+  Normal participant preview from Dashboard is read only
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:13 +17 -7: Normal participant preview from Dashboard is read only [E]
+  Test failed. See exception logs above.
+  The test description was: Normal participant preview from Dashboard is read only
+  
+00:13 +17 -7: Normal participant preview from Loans is read only
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Choose an application path": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:1594:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart line 1594
+The test description was:
+  Normal participant preview from Loans is read only
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:14 +17 -8: Normal participant preview from Loans is read only [E]
+  Test failed. See exception logs above.
+  The test description was: Normal participant preview from Loans is read only
+  
+00:14 +17 -8: Preview flow cannot send OTP through the legacy screen
+00:14 +18 -8: Dashboard Apply for a Loan opens the selected product
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:868:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2305:32)
+#3      tapText (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:1849:16)
+#4      main.start (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:350:11)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:1721:5)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  Dashboard Apply for a Loan opens the selected product
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:14 +18 -9: Dashboard Apply for a Loan opens the selected product [E]
+  Test failed. See exception logs above.
+  The test description was: Dashboard Apply for a Loan opens the selected product
+  
+00:14 +18 -9: Available Loans retains profile, calculation and documents across routes
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:868:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2305:32)
+#3      tapText (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:1849:16)
+#4      main.start (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:350:11)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///C:/Users/zylcee/Desktop/COOP/coop_frontend_admin/.tmp/member-consent-integration/test/loan_application_flow_test.dart:1732:7)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1059:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  Available Loans retains profile, calculation and documents across routes
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:15 +18 -10: Available Loans retains profile, calculation and documents across routes [E]
+  Test failed. See exception logs above.
+  The test description was: Available Loans retains profile, calculation and documents across routes
+  
+00:15 +18 -10: (tearDownAll)
+00:15 +18 -10: Some tests failed.
+

@@ -21,6 +21,8 @@ npm run dev
 
 Open http://localhost:3000. For a production build, run `npm run build` followed by `npm start`.
 
+The parallel Flutter Web migration can be opened at http://localhost:3000/flutter/index.html after building it with the steps in [flutter_web/README.md](flutter_web/README.md). It now includes account management, reports and notifications, documents, settings and committee workflows alongside sign-in and dashboards. Next.js remains the host and reference until every workflow has been migrated and checked.
+
 ## Database and member app
 
 Database migrations, Edge Functions and database tests are under `supabase/`. Follow [Supabase setup](SUPABASE_SETUP.md) for the deployed project's configuration. Existing databases have legacy migration version names, so review migration dependencies before applying a batch of changes.

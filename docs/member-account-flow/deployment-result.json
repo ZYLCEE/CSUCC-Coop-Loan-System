@@ -1,0 +1,30 @@
+{
+  "project": "jhgsqvxlvwhrwpcekvpq",
+  "function": "secure-admin-action",
+  "version": 10,
+  "status": "ACTIVE",
+  "verifyJwt": true,
+  "explicitScopedApprovalReceived": true,
+  "recordedAt": "2026-11-10T02:59:20.195905+00:00",
+  "approvedSourceSha256": "983fd1825e0194595a0691c352c1703857fb47e0371b6ef1db0d8a98e0712a4e",
+  "deployedSourceVerified": true,
+  "entryWrapperVerified": true,
+  "nonMutatingHttpChecksPassed": true,
+  "deployedSourceAutomatedTests": {
+    "passed": 13,
+    "failed": 0,
+    "scope": "downloaded actual source, mocked services"
+  },
+  "authenticatedSuperAdminCapability": "confirmed through the strict frontend capability gate by the user in existing Super Admin Chrome",
+  "realAccountOperationsPerformed": false,
+  "realFinancialOperationsPerformed": false,
+  "sqlExecuted": false,
+  "rollbackUsed": false,
+  "ordinaryAdminAndMemberAuthority": "denied in automated tests; hosted authorization guard unchanged; no live ordinary-account sessions used",
+  "actualChromeUi": {
+    "reportedBy": "user",
+    "memberBlockReasonFormAndPasswordStep": true,
+    "memberDeleteReasonFormAndPasswordStep": true,
+    "scope": "non-mutating form and password-step checks only; no live execution requested"
+  }
+}

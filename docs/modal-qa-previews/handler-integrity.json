@@ -1,0 +1,86 @@
+{
+  "preserved_count": 33,
+  "files": [
+    {
+      "file": "src/components/active-loans/CounterPaymentDialog.tsx",
+      "preserved_initializers": [
+        "blankDraft",
+        "canWrite",
+        "refresh",
+        "submit",
+        "save",
+        "reverse",
+        "eligible",
+        "setupRequired"
+      ]
+    },
+    {
+      "file": "src/components/announcements/AnnouncementEditor.tsx",
+      "preserved_initializers": [
+        "edited",
+        "save",
+        "submit"
+      ]
+    },
+    {
+      "file": "src/components/auth/SecureAdminActionProvider.tsx",
+      "preserved_initializers": [
+        "beginSecureAction",
+        "finish",
+        "cancel",
+        "getActionError",
+        "getInvokeError",
+        "verifyIdentity",
+        "executeAction"
+      ]
+    },
+    {
+      "file": "src/components/loan-applications/LoanDetailsModal.tsx",
+      "preserved_initializers": []
+    },
+    {
+      "file": "src/components/loan-applications/LoanDocumentsModal.tsx",
+      "preserved_initializers": []
+    },
+    {
+      "file": "src/components/loan-applications/LoanReleaseDialog.tsx",
+      "preserved_initializers": [
+        "currency",
+        "close",
+        "submit",
+        "save",
+        "eligible"
+      ]
+    },
+    {
+      "file": "src/components/members/MemberFormModal.tsx",
+      "preserved_initializers": [
+        "retryAccountIdPreview",
+        "validationErrors",
+        "updateField",
+        "handleSubmit"
+      ]
+    },
+    {
+      "file": "src/components/members/ResetPasswordModal.tsx",
+      "preserved_initializers": [
+        "submit"
+      ]
+    },
+    {
+      "file": "src/components/ui/ActionDialog.tsx",
+      "preserved_initializers": [
+        "subscribe",
+        "clientBody",
+        "serverBody",
+        "close"
+      ]
+    },
+    {
+      "file": "src/components/ui/ConfirmActionDialog.tsx",
+      "preserved_initializers": [
+        "confirm"
+      ]
+    }
+  ]
+}

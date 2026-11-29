@@ -18,7 +18,7 @@ export function CommitteePortalShell({children,banner}:{children:React.ReactNode
  return <PortalFrame sidebar={<PortalSidebar name={access.name} role={committeePositionLabel(role,access.committeeSeat,access.committeeMemberNumber)} groups={groups} onSignOut={signOut}/>} header={<PortalHeader><CommitteeNotificationBell/></PortalHeader>}>
   {banner??sessionBanner}
   {role==="bod_member"&&access.reviewEnabled===false&&<p role="status" className="mb-4 rounded-lg border border-portal-border bg-surface-card p-4 text-support text-portal-secondary">Your BOD account is ready. Loan reviews are waiting for an approved and activated workflow policy.</p>}
-  <Card padded={false}><div className="border-b border-portal-border px-4 py-3 sm:px-6"><h1 className="text-section-title font-semibold">{title}</h1><p className="mt-1 text-support text-portal-secondary">{committeePositionLabel(role,access.committeeSeat,access.committeeMemberNumber)} · {selected?.path==="dashboard"?"Overview of your assigned loan reviews":"Your assigned applications and recorded activity"}</p></div><div className="ui-card-padding">{children}</div></Card>
+  <Card padded={false}><div className="border-b border-portal-border px-4 py-3 sm:px-6"><h1 className="text-section-title font-semibold">{title}</h1><p className="mt-1 text-support text-portal-secondary">{committeePositionLabel(role,access.committeeSeat,access.committeeMemberNumber)} · {selected?.path==="dashboard"?"Recent loan overview":"Your assigned applications and recorded activity"}</p></div><div className="ui-card-padding">{children}</div></Card>
  </PortalFrame>;
 }
 export default function CommitteePortalLayout({role,children}:{role:CommitteeRole;children:React.ReactNode}){

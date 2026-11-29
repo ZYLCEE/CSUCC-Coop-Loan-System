@@ -1,0 +1,74 @@
+[
+  {
+    "status": "pending",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "width": 900,
+    "height": 736,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "under review",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "width": 900,
+    "height": 736,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "pending",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "width": 744,
+    "height": 992,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "under review",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "width": 744,
+    "height": 992,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "pending",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "width": 366,
+    "height": 812,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  },
+  {
+    "status": "under review",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "width": 366,
+    "height": 812,
+    "horizontalOverflow": false,
+    "footerVisible": true,
+    "inViewport": true
+  }
+]
