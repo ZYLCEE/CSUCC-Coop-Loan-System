@@ -1,10 +1,10 @@
 import { normalizeMembershipType } from "./membership";
 
-export const documentKinds = ["validId", "payslip", "collateral", "employerCertification", "supporting"] as const;
+export const documentKinds = ["validId", "payslip", "collateral", "employerCertification", "coMakerId", "supporting"] as const;
 export type DocumentKind = typeof documentKinds[number];
 export const documentKindLabels: Record<DocumentKind, string> = {
   validId: "Valid ID", payslip: "Pay Slip", collateral: "Collateral Document",
-  employerCertification: "Employer Certification", supporting: "Supporting Document",
+  employerCertification: "Employer Certification", coMakerId: "Co-maker Valid ID", supporting: "Supporting Document",
 };
 export type FileReviewStatus = "to_review" | "verified" | "needs_replacement";
 export type SubmissionReviewStatus = FileReviewStatus | "awaiting_files" | "requirements_unavailable";

@@ -9,7 +9,7 @@ import {Badge} from "@/components/ui/StatusBadge";
 import {Button} from "@/components/ui/Button";
 import {Textarea} from "@/components/ui/Fields";
 import DocumentFilePreview from "@/components/documents/DocumentFilePreview";
-import DocumentTypeSuggestion from "@/components/loan-applications/DocumentTypeSuggestion";
+import AutomatedCheckResult from "@/components/loan-applications/AutomatedCheckResult";
 import DocumentStatusBadge from "@/components/documents/DocumentStatusBadge";
 import {documentDate} from "@/components/documents/documentPresentation";
 import {documentKindLabels} from "@/lib/documentWorkspace";
@@ -98,9 +98,9 @@ export default function ProcessingRequirements({data,checks,editable,canReview,b
       <Button disabled={saving} onClick={()=>setPreview(null)}>Close</Button>
       {canReview&&<Button disabled={saving||document.reviewStatus==="needs_replacement"} onClick={()=>{setReplacing(true);setError("");}}>Request Replacement</Button>}
     </>}>
-      <DocumentTypeSuggestion key={document.id+":"+document.versionId} id={document.id} versionId={document.versionId} kind={document.kind} reviewId={document.reviewId} reviewStatus={document.reviewStatus} canReview={canReview} onAutoVerified={onUpdated} />
+      <AutomatedCheckResult key={document.id+":"+document.versionId} id={document.id} versionId={document.versionId} reviewStatus={document.reviewStatus} />
       <DocumentFilePreview key={document.id+":"+document.version} kind="member" id={document.id} versionId={document.versionId} />
-      {document.reviewStatus==="needs_replacement"&&<p role="status" className="mt-3 text-support text-status-warning">A replacement has been requested. The new version will be checked automatically when opened.</p>}
+      {document.reviewStatus==="needs_replacement"&&<p role="status" className="mt-3 text-support text-status-warning">A replacement has been requested. The new version will be checked automatically when the member uploads it.</p>}
       {error&&<p role="alert" className="mt-3 text-support text-status-danger">{error}</p>}
     </ActionDialog>}
     {replacing&&document&&<ActionDialog title="Request Document Replacement" subtitle={documentKindLabels[document.kind]} overlayClassName="z-[170]" busy={saving} onClose={()=>setReplacing(false)} footer={<><Button disabled={saving} onClick={()=>setReplacing(false)}>Cancel</Button><Button variant="primary" disabled={saving||!reason.trim()||!password} loading={saving} onClick={()=>void save()}>Confirm Replacement</Button></>}>

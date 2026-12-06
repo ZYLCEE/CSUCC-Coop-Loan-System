@@ -48,6 +48,15 @@ async function handle(request: Request) {
         if (!stored.ok || !stored.body) throw new DocumentServiceError("The document could not be loaded for automatic checking.",503);
         return new Response(stored.body,{headers:{"Cache-Control":"no-store","Content-Type":file.contentType,"Content-Disposition":"inline","X-Content-Type-Options":"nosniff"}});
       }
+      if (operation === "auto_check") {
+        const id = params.get("id") ?? "", versionId = params.get("versionId");
+        if (!uuid(id) || versionId && !uuid(versionId)) throw new DocumentServiceError("Choose a valid document and version.");
+        let query = session.from("automated_document_checks").select("outcome,detected_kind,reason,ocr_confidence,attempts,checked_at").eq("document_id",id);
+        query = versionId ? query.eq("version_id",versionId) : query.is("version_id",null);
+        const result = await query.maybeSingle();
+        if (result.error) throw new DocumentServiceError("The automated check result is unavailable.",503);
+        return reply({check: result.data});
+      }
       throw new DocumentServiceError("Unknown document request.");
     }
     if (request.method === "POST" && request.headers.get("content-type")?.startsWith("multipart/form-data")) {
@@ -60,15 +69,6 @@ async function handle(request: Request) {
     let body: Record<string,unknown>;
     try { body = JSON.parse(raw); } catch { throw new DocumentServiceError("The document request is invalid."); }
     if (!body || typeof body !== "object" || Array.isArray(body)) throw new DocumentServiceError("The document request is invalid.");
-    if (request.method === "POST" && body.operation === "auto_review") {
-      if (!hasAdminPrivilege(user,"documents.review")) return reply({error:"Document review permission is required."},403);
-      if (!uuid(body.documentId) || !uuid(body.versionId) || body.expectedReviewId != null && !uuid(body.expectedReviewId)) throw new DocumentServiceError("Choose a valid document review.");
-      if (typeof body.detectedKind !== "string" || !["validId","payslip","collateral","employerCertification"].includes(body.detectedKind)) throw new DocumentServiceError("A supported document type must be detected before automatic verification.");
-      const {data: document, error: documentError} = await service.from("loan_documents").select("kind").eq("id",body.documentId).maybeSingle();
-      if (documentError) throw new DocumentServiceError("The document type could not be confirmed.",503);
-      if (!document || document.kind !== body.detectedKind) throw new DocumentServiceError("The detected document type does not match this requirement.");
-      return reply(await saveDocumentReview(session,{documentId:body.documentId,versionId:body.versionId,expectedReviewId:body.expectedReviewId??null,status:"verified",reason:null}));
-    }
     if (request.method === "POST" && body.operation === "review") {
       if (!hasAdminPrivilege(user,"documents.review")) return reply({error:"Document review permission is required."},403);
       if (!uuid(body.documentId) || body.versionId != null && !uuid(body.versionId) || body.expectedReviewId != null && !uuid(body.expectedReviewId)) throw new DocumentServiceError("Choose a valid document review.");

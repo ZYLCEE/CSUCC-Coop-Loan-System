@@ -12,6 +12,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@napi-rs/canvas": "^0.1.100",
     "@supabase/supabase-js": "^2.117.3",
     "@tesseract.js-data/eng": "1.0.0",
     "framer-motion": "^12.42.2",
