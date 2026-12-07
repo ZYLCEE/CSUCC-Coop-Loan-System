@@ -1,6 +1,27 @@
 import type { NextConfig } from "next";
 
+// The member document check (/api/member/document-check) loads its OCR reader
+// from scripts/document-verification at runtime, so the build cannot detect
+// those files by itself. List them so hosted deployments (for example Vercel)
+// include the reader, its packages, their dependencies and the language data.
+const documentCheckFiles = [
+  "./scripts/document-verification/**",
+  "./node_modules/tesseract.js/**",
+  "./node_modules/tesseract.js-core/**",
+  "./node_modules/@tesseract.js-data/eng/package.json",
+  "./node_modules/@tesseract.js-data/eng/4.0.0_best_int/**",
+  "./node_modules/@napi-rs/canvas/**",
+  "./node_modules/@napi-rs/canvas-*/**",
+  "./node_modules/pdfjs-dist/package.json",
+  "./node_modules/pdfjs-dist/legacy/build/**",
+  ...["bmp-js", "idb-keyval", "is-url", "node-fetch", "opencollective-postinstall", "regenerator-runtime",
+    "tr46", "wasm-feature-detect", "webidl-conversions", "whatwg-url", "zlibjs"].map(name => `./node_modules/${name}/**`),
+];
+
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    "/api/member/document-check": documentCheckFiles,
+  },
   async headers() {
     const publicAssetCache = [{
       key: "Cache-Control",

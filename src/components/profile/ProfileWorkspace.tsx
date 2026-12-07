@@ -86,7 +86,7 @@ export default function ProfileWorkspace() {
       }
       if (passwordPayload) {
         const result = await profileRequest({ method: "POST", body: JSON.stringify(passwordPayload) });
-        setCurrentPassword(""); setNewPassword(""); setConfirmNewPassword("");
+        setNewPassword(""); setConfirmNewPassword("");
         completed.push(result.warning ?? "Password updated");
       }
       setNotice(completed.join(". ") + (completed.length ? "." : "Changes saved."));

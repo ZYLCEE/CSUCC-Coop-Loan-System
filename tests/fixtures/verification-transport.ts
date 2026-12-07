@@ -1,7 +1,7 @@
 import type {ApplicationVerification,WorkflowPolicy} from "../../src/lib/applicationWorkflow";
 type WindowState=Window & {verificationData?:ApplicationVerification;verificationPolicies?:WorkflowPolicy[];verificationCalls?:Record<string,unknown>[];verificationFailure?:boolean;verificationReplies?:Record<string,unknown>;verificationDelay?:number;verificationScenario?:string;testRole?:string;testPrivileges?:string[];};
 const initial:ApplicationVerification={
- applicationId:"APP-TEST",applicationUuid:"30000000-0000-0000-0000-000000000001",memberName:"Synthetic Maria Cruz",memberNumber:"CSUCC-TEST-1",loanType:"Business",loanStatus:"pending",
+ applicationId:"APP-TEST",applicationUuid:"30000000-0000-0000-0000-000000000001",memberName:"Synthetic Maria Cruz",memberNumber:"CSUCC-TEST-1",membershipType:"associate",loanType:"Business",loanStatus:"pending",
  stage:"not_started",revision:0,enrolled:false,stale:false,stateHash:"a".repeat(64),packetHash:"b".repeat(64),
  checks:{identity:false,eligibility:false,terms:false},notes:"",
  documents:[{id:"40000000-0000-0000-0000-000000000001",kind:"validId",versionId:null,version:1,name:"id.pdf",reviewStatus:"verified",reviewId:"r1"},{id:"40000000-0000-0000-0000-000000000002",kind:"payslip",versionId:null,version:1,name:"payslip.pdf",reviewStatus:"verified",reviewId:"r2"}],

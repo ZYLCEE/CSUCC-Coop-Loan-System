@@ -6,6 +6,8 @@ import { pathToFileURL } from "node:url";
 import { createClient } from "@supabase/supabase-js";
 
 export const runtime = "nodejs";
+// OCR on a large scan can take a while, especially on a cold start when hosted.
+export const maxDuration = 60;
 
 type Reader = {
   readDocument(bytes: Buffer, contentType: string, kind: string): Promise<{ result: { outcome: "verified" | "needs_replacement"; detectedKind: string | null; reason: string | null } }>;

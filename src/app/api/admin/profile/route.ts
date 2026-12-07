@@ -45,7 +45,7 @@ async function handle(request: Request) {
       const verifier = legacyVerification && user.email ? createClient(url, publicKey, { auth: { persistSession: false, autoRefreshToken: false } }) : null;
       if (legacyVerification) {
         if (!verifier || !user.email) return fail("This account cannot use password verification.", 403);
-        const current = emailChange && "current" in emailChange ? emailChange.current : passwords && "current" in passwords ? passwords.current : "";
+        const current = String(emailChange && "current" in emailChange ? emailChange.current : passwords && "current" in passwords ? passwords.current : "");
         const verified = await verifier.auth.signInWithPassword({ email: user.email, password: current });
         if (verified.error || verified.data.user?.id !== user.id) {
           if (verified.data.session) await verifier.auth.signOut({ scope: "local" });
@@ -73,7 +73,7 @@ async function handle(request: Request) {
             warning: await audit(applied ? "change-own-email" : "request-own-email-change", {}) });
         }
         const updated = legacyVerification
-          ? await verifier!.auth.updateUser({ password: passwords!.next, current_password: "current" in passwords! ? passwords!.current : "" })
+          ? await verifier!.auth.updateUser({ password: passwords!.next, current_password: "current" in passwords! ? String(passwords!.current) : "" })
           : await updateAuthenticatedUser(url, publicKey, token, { password: passwords!.next });
         if (updated.error) return fail((updated.error as { code?: string }).code === "same_password" ? "Choose a password different from the current password." : "Password could not be updated. Check the password requirements and retry.");
       } finally { if (verifier) await verifier.auth.signOut({ scope: "local" }).catch(() => {}); }
