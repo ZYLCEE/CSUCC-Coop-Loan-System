@@ -15,7 +15,7 @@ const Context=createContext<CommitteeSession|null>(null);
 export function CommitteeSessionProvider({value,children}:{value:CommitteeSession;children:ReactNode}){return <Context.Provider value={value}>{children}</Context.Provider>;}
 export default function CommitteeAuthProvider({children,role}:{children:ReactNode;role:CommitteeRole}){
  const [state,setState]=useState<{user:User|null;access:PortalAccess|null;error:string;loading:boolean}>({user:null,access:null,error:"",loading:true});
- const router=useRouter(),{finish}=useLoginTransition(),pending=useRef<Promise<void>|null>(null),mounted=useRef(false),generation=useRef(0);
+ const router=useRouter(),{finish}=useLoginTransition(),pending=useRef<Promise<void>|null>(null),mounted=useRef(false),generation=useRef(0),signedInUser=useRef<string|null>(null);
  const refresh=useCallback(()=>{
   if(pending.current)return pending.current;
   const version=generation.current;
@@ -25,6 +25,7 @@ export default function CommitteeAuthProvider({children,role}:{children:ReactNod
     if(current.error || !current.data.user){if(mounted.current&&generation.current===version){setState({user:null,access:null,error:"",loading:false});router.replace("/login");}return;}
     const access=await resolvePortalAccess();
     if(!mounted.current||generation.current!==version)return;
+    signedInUser.current=current.data.user.id;
     setState({user:current.data.user,access,error:"",loading:false});
     if(access.setupRequired)router.replace("/auth/committee-setup");
     else if(access.allowed && access.role && access.role!==role)router.replace(getPortalDashboardPath(access.role));
@@ -39,8 +40,11 @@ export default function CommitteeAuthProvider({children,role}:{children:ReactNod
   const {data:{subscription}}=getSupabaseClient().auth.onAuthStateChange((event,session)=>{
    if(event==="INITIAL_SESSION")return;
    generation.current++;pending.current=null;
-   if(!session){setState({user:null,access:null,error:"",loading:false});router.replace("/login");return;}
-   if(event==="SIGNED_IN")setState({user:null,access:null,error:"",loading:true});
+   if(!session){signedInUser.current=null;setState({user:null,access:null,error:"",loading:false});router.replace("/login");return;}
+   // Supabase repeats SIGNED_IN when the tab regains focus. Only a different
+   // account needs the full validation screen; the same account is re-checked
+   // quietly so open reviews and dialogs are not reloaded.
+   if(event==="SIGNED_IN"&&session.user.id!==signedInUser.current)setState({user:null,access:null,error:"",loading:true});
    window.setTimeout(update,0);
   });
   window.addEventListener("focus",update);window.addEventListener("online",update);document.addEventListener("visibilitychange",update);

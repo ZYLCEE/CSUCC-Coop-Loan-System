@@ -57,6 +57,17 @@ async function handle(request: Request) {
         if (result.error) throw new DocumentServiceError("The automated check result is unavailable.",503);
         return reply({check: result.data});
       }
+      if (operation === "replacement_requests") {
+        const id = params.get("applicationId") ?? "";
+        if (!uuid(id)) throw new DocumentServiceError("Choose a valid application.");
+        const result = await session.from("document_replacement_requests")
+          .select("id,document_kind,stage,requested_by_name,reason,requested_at,deadline_at,reminders_sent,last_reminder_at,status,resolved_at")
+          .eq("application_id",id).order("requested_at",{ascending:false}).limit(20);
+        // Before the committee replacement migration is applied the table does not exist.
+        if (result.error?.code === "42P01" || result.error?.code === "PGRST205") return reply({requests: []});
+        if (result.error) throw new DocumentServiceError("Replacement requests are unavailable.",503);
+        return reply({requests: result.data});
+      }
       throw new DocumentServiceError("Unknown document request.");
     }
     if (request.method === "POST" && request.headers.get("content-type")?.startsWith("multipart/form-data")) {

@@ -10,6 +10,7 @@ import {Button} from "@/components/ui/Button";
 import {Textarea} from "@/components/ui/Fields";
 import DocumentFilePreview from "@/components/documents/DocumentFilePreview";
 import AutomatedCheckResult from "@/components/loan-applications/AutomatedCheckResult";
+import ReplacementRequestHistory from "@/components/loan-applications/ReplacementRequestHistory";
 import DocumentStatusBadge from "@/components/documents/DocumentStatusBadge";
 import {documentDate} from "@/components/documents/documentPresentation";
 import {documentKindLabels} from "@/lib/documentWorkspace";
@@ -23,8 +24,10 @@ const shortChecks:Record<keyof VerificationChecks,string>={identity:"Identity ch
 
 export function requirementEvidence(data:ApplicationVerification) {
   const config=data.policy?.status==="approved"?data.policy.config:null;
-  const coMakerRequired=config?.coMakerConsentRequired??null;
-  const coMakerLabel="Co-maker consent (all members)";
+  // Regular Members need two witnesses only; Associate Members also need a co-maker.
+  const regular=data.membershipType==="regular";
+  const coMakerRequired=config?(config.coMakerConsentRequired===true&&!regular):null;
+  const coMakerLabel=regular?"Co-maker consent (not needed for Regular Members)":"Co-maker consent (Associate Members)";
   return [
     {key:"borrower",label:"Borrower consent",count:data.evidence.borrower,required:config?.borrowerConsentRequired===null||config?.borrowerConsentRequired===undefined?null:config.borrowerConsentRequired?1:0},
     {key:"co_maker",label:coMakerLabel,count:data.evidence.coMaker,required:coMakerRequired===null?null:coMakerRequired?1:0},
@@ -83,6 +86,7 @@ export default function ProcessingRequirements({data,checks,editable,canReview,b
       </tr>;})}
     </tbody></table></div>
     <p className="text-caption text-portal-secondary">{submitted} of {data.requiredKinds.length} required documents submitted · {verified} verified</p>
+    <ReplacementRequestHistory applicationUuid={data.applicationUuid} refreshKey={data.stateHash}/>
     <section aria-label="Consent and witness evidence" className="space-y-2"><div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-label font-semibold">Consent & witness evidence</h3><Badge tone={evidenceComplete?"success":"warning"}>{evidenceComplete?"Complete":"Incomplete"}</Badge></div>
       <div className={styles.tableWrap}><table className={styles.table}><thead><tr><th>Evidence</th><th>Status</th><th>Verification requirement</th><th><span className="sr-only">Action</span></th></tr></thead><tbody>{rows.map(row=>{const rowRecords=records.filter(item=>item.kind===row.key);const confirmedBorrower=row.key==="borrower"&&rowRecords.some(item=>item.terms_accepted===true&&item.information_certified===true);const approved=row.key==="witness"?false:row.key==="borrower"?row.required===0||confirmedBorrower:row.required===0||rowRecords.some(item=>item.status==="approved");return <tr key={row.key}>
         <td>{row.label}</td><td><Badge tone={approved?"success":rowRecords.some(item=>item.status==="declined")?"danger":rowRecords.length?"neutral":"warning"}>{recordsLoading?"Loading…":recordsError?"Unavailable":row.required===0?"Not required":approved?(row.key==="borrower"?"Accepted":"Approved"):rowRecords.some(item=>item.status==="declined")?"Declined":rowRecords.some(item=>item.status==="expired")?"Expired":rowRecords.some(item=>item.status==="invalidated")?"Invalidated":rowRecords.some(item=>item.status==="pending")?"Pending Response":row.key==="witness"&&rowRecords.length?(row.required!==null&&rowRecords.length<row.required?"Incomplete":"Names Recorded"):rowRecords.length?"Recorded":"Not Recorded"}</Badge></td>

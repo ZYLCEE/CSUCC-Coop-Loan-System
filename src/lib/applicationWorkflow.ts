@@ -33,8 +33,10 @@ export function displayVerificationBlocker(message:string):string{
 }
 export type WorkflowSummary={applicationId:string;stage:WorkflowStage;revision:number;stale:boolean;enrolled:boolean};
 export function workflowStageLabel(summary:WorkflowSummary|undefined,loanStatus:string):string|undefined{
-  if(summary)return workflowStagePresentation(summary.stage,summary.stale).label;
   const status=loanStatus.trim().toLowerCase().replaceAll("_"," ");
+  // Cancelled applications keep their last workflow stage; show the outcome.
+  if(status==="cancelled")return "Cancelled";
+  if(summary)return workflowStagePresentation(summary.stage,summary.stale).label;
   if(status==="returned")return workflowStageLabels.returned_for_requirements;
   if(status==="pending")return workflowStageLabels.not_started;
   return undefined;

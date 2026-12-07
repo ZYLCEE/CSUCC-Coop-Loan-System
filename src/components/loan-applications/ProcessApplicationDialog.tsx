@@ -100,6 +100,7 @@ export default function ProcessApplicationDialog({applicationId,onClose,onUpdate
   type NextAction="return"|"back"|"start"|"save_draft"|"mark_verified"|"reopen"|"refresh"|"forward"|"forward_bod"|"finalize"|"release"|"wait";
   let next:{label:string;disabled?:boolean;kind:NextAction}|null=null;
   if(data&&step!==currentStep)next={label:"Back to current step",kind:"back"};
+  else if(data&&data.loanStatus.toLowerCase()==="cancelled")next={label:"Application cancelled",disabled:true,kind:"wait"};
   else if(data&&currentStep===5&&!isLoanReleased(data))next={label:"Record Loan Release",disabled:!can("loans.release")||data.loanStatus.toLowerCase()!=="approved",kind:"release"};
   else if(data&&(data.canEnroll||data.enrolled)&&!review?.finalDecision){
     if(currentCycles.some(cycle=>cycle.outcome==="reject"))next={label:currentCycles.every(cycle=>cycle.status==="completed")?"Review Final Decision":"Waiting for remaining reviewers",disabled:!currentCycles.every(cycle=>cycle.status==="completed")||role!=="super_admin"||!can("applications.finalize"),kind:"finalize"};

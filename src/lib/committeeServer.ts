@@ -13,6 +13,8 @@ export function checkCommitteeError(error:{code?:string;message?:string}|null){
  if(error.code==="55P03")throw new CommitteeError(error.message??"Please wait before retrying.",429);
  if(error.code==="P0002")throw new CommitteeError("This account or assignment is no longer available.",404);
  if(error.code==="P0001")throw new CommitteeError(error.message??"The committee request could not be completed.");
+ if(error.code==="22023")throw new CommitteeError(error.message??"Check the details and try again.");
+ if(error.code==="23505")throw new CommitteeError(error.message??"This request was already recorded. Refresh the application.",409);
  if(["22007","22008"].includes(error.code??""))throw new CommitteeError("Choose valid membership dates.");
  throw new CommitteeError("The committee service is unavailable. Refresh and retry.",503);
 }
@@ -182,7 +184,8 @@ export async function sendCommitteeSetupLink(session:SupabaseClient,request:Requ
  }
 }
 export async function readCommitteeBody(request:Request){
- const raw=await request.text();if(raw.length>12000)throw new CommitteeError("The committee request is too large.",413);
+ // Large enough for a 20,000-character replacement reason (JSON may escape characters).
+ const raw=await request.text();if(raw.length>64000)throw new CommitteeError("The committee request is too large.",413);
  let body;try{body=JSON.parse(raw);}catch{throw new CommitteeError("The committee request is invalid.");}
  if(!body || typeof body!=="object" || Array.isArray(body))throw new CommitteeError("The committee request is invalid.");
  return body as Record<string,unknown>;

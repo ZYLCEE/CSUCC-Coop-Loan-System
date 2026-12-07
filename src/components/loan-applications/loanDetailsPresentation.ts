@@ -61,6 +61,7 @@ export function loanDetailsPresentation(record: RecordData, applicationId: strin
     const review: DetailSection = { title: "Application Review Information", fields: [] };
     if (status === "pending") review.message = "This loan application is awaiting administrative review.";
     else if (status === "under review") review.message = "This loan application is awaiting requirements and committee processing.";
+    else if (status === "cancelled") review.message = "This application was cancelled automatically because a document requested by the committee was not replaced within 3 days. The member may submit a new application.";
     else if (status === "returned") review.message="This application was returned for correction. Review the recorded correction instructions and requirements below.";
     else if (status === "rejected") {
       review.title = "Rejection Information";

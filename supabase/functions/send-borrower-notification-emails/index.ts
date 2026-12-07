@@ -42,6 +42,7 @@ function renderEmail(job: Record<string, any>, application: Record<string, any>,
     released: 'Released',
     overdue: 'Repayment',
     completed: 'Completed',
+    cancelled: 'Cancelled',
   } as Record<string, string>)[application.status] ?? application.status;
   const fields: [string, unknown][] = [
     ['Application Number', application.application_id],

@@ -21,6 +21,8 @@ export type AdminReviewState={
 };
 export type ReviewerPacket=CommitteePacket&{
  documentComments?:{id:string;documentId:string;versionId:string|null;comment:string;reviewer:string;createdAt:string}[];
+ replacementRequests?:{id:string;documentId:string;reason:string;requestedBy:string;stage:string;requestedAt:string;deadlineAt:string;status:"open"|"replaced"|"cancelled"|"closed"}[];
+ membershipType?:"regular"|"associate"|null;
  crecomConfirmations?:{reviewer:string;signatoryRole:SignatoryRole;committeeMemberNumber?:1|2|null;decision:string;createdAt:string}[];
  staffChecks?:{verified:boolean;checks:{identity:boolean;eligibility:boolean;terms:boolean}|null;verifiedByName?:string|null;verifiedByRole?:string|null;verifiedAt?:string|null;updateRequired?:boolean};
  appRevision:number;stateHash:string;stale:boolean;canRespond:boolean;requiredApprovals:number;reviewerTarget:number;

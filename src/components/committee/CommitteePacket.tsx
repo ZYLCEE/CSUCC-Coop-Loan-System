@@ -1,7 +1,7 @@
 "use client";
 import {useRouter} from "next/navigation";
-import {useCallback,useEffect,useId,useRef,useState} from "react";
-import {Check,ChevronDown,MessageSquareText,UserRoundX,X} from "lucide-react";
+import {useCallback,useEffect,useId,useRef,useState,type ReactNode} from "react";
+import {Building2,Check,ChevronDown,CircleCheck,Eye,FileText,FileWarning,House,IdCard,MessageSquareText,ReceiptText,UserRoundX,UsersRound,X,type LucideIcon} from "lucide-react";
 import {useCommitteeAuth} from "./CommitteeAuthProvider";
 import {useCommitteeServices} from "./CommitteeServices";
 import {getPortalPrefix,signatoryPositionLabel} from "@/lib/committee";
@@ -12,7 +12,6 @@ import type {ConsentEvidenceRecord} from "@/lib/applicationWorkflow";
 import {committeeDecisionLabel,committeeApprovalLabel,crecomConfirmationProgress} from "@/lib/committeeReviewPresentation";
 import {watchAdminNotifications} from "@/lib/adminNotifications";
 import {Button} from "@/components/ui/Button";
-import {Textarea} from "@/components/ui/Fields";
 import {Card} from "@/components/ui/Card";
 import {DataTable} from "@/components/ui/DataTable";
 import {Badge} from "@/components/ui/StatusBadge";
@@ -20,35 +19,54 @@ import {EmptyState,LoadingState} from "@/components/ui/Feedback";
 import {ActionDialog} from "@/components/ui/ActionDialog";
 import {actionButtonStyles} from "@/components/shared/actionButtonStyles";
 import ReviewerResponseDialog,{type ReviewerAction} from "./ReviewerResponseDialog";
+import ReplacementRequestDialog,{type ReplacementResult} from "./ReplacementRequestDialog";
 
 const tabs=[{id:"details",label:"Loan Details"},{id:"requirements",label:"Requirements"},{id:"approvals",label:"Committee Approvals"},{id:"decision",label:"My Decision"}] as const;
 export type ReviewTab=typeof tabs[number]["id"];
-const documentLabels:Record<string,string>={validId:"Valid ID",valid_id:"Valid ID",payslip:"Pay Slip",paySlip:"Pay Slip",collateral:"Collateral Document",collateralDocument:"Collateral Document",employerCertification:"Employer Certification"};
-const evidenceTypes=[{kind:"borrower",label:"Borrower consent",pattern:/Borrower consent:\s*(\d+)/i,status:"Accepted"},{kind:"co_maker",label:"Co-maker consent (all members)",pattern:/co-maker consent:\s*(\d+)/i,status:"Approved"},{kind:"witness",label:"Witness names",pattern:/witness attestations:\s*(\d+)/i,status:"Names Recorded"}] as const;
+// How each requirement is shown to reviewers, in the order they are listed.
+const documentTypes:Record<string,{label:string;description:string;icon:LucideIcon;tone:string}>={
+ validId:{label:"Valid ID",description:"Borrower's government-issued identification",icon:IdCard,tone:"bg-status-info-surface text-status-info"},
+ payslip:{label:"Pay Slip",description:"Borrower's latest proof of salary",icon:ReceiptText,tone:"bg-status-success-surface text-status-success"},
+ employerCertification:{label:"Employer Certification",description:"Certificate of employment from the borrower's employer",icon:Building2,tone:"bg-status-warning-surface text-status-warning"},
+ collateral:{label:"Collateral Document",description:"Proof of the property offered as collateral",icon:House,tone:"bg-[#ccfbf1] text-[#115e59]"},
+ coMakerId:{label:"Co-maker Valid ID",description:"Co-maker's government-issued identification",icon:UsersRound,tone:"bg-[#f3e8ff] text-[#6b21a8]"},
+};
+const documentAliases:Record<string,string>={valid_id:"validId",paySlip:"payslip",collateralDocument:"collateral",co_maker_id:"coMakerId"};
+const documentOrder=Object.keys(documentTypes);
+function documentType(kind:string){
+ const known=documentTypes[documentAliases[kind]??kind];
+ if(known)return known;
+ const label=kind.replaceAll("_"," ").replace(/([a-z])([A-Z])/g,"$1 $2").replace(/^./,letter=>letter.toUpperCase());
+ return {label,description:"Supporting document",icon:FileText,tone:"bg-status-neutral-surface text-status-neutral"};
+}
+const documentRank=(kind:string)=>{const index=documentOrder.indexOf(documentAliases[kind]??kind);return index<0?documentOrder.length:index;};
+const fileType=(name:string)=>/.([a-z0-9]{2,5})$/i.exec(name)?.[1].toUpperCase();
+const evidenceTypes=[{kind:"borrower",label:"Borrower consent",pattern:/Borrower consent:\s*(\d+)/i,status:"Accepted"},{kind:"co_maker",label:"Co-maker consent (Associate Members)",pattern:/co-maker consent:\s*(\d+)/i,status:"Approved"},{kind:"witness",label:"Witness names",pattern:/witness attestations:\s*(\d+)/i,status:"Names Recorded"}] as const;
 function evidenceCount(summary:string,pattern:RegExp){const match=pattern.exec(summary);return match?Number(match[1]):0;}
 export default function CommitteePacket({assignmentId,onClose,initialTab="details",onUpdated,readOnly=false}:{assignmentId:string;onClose?:()=>void;initialTab?:ReviewTab;onUpdated?:()=>Promise<void>;readOnly?:boolean}){
  const {committeeRequest}=useCommitteeServices(),{role,portalPrefix,user,prototype}=useCommitteeAuth(),router=useRouter(),id=useId();
  const [packet,setPacket]=useState<Packet|null>(null),[error,setError]=useState(""),[loading,setLoading]=useState(true),[file,setFile]=useState<Packet["documents"][number]|null>(null);
  const [action,setAction]=useState<ReviewerAction|null>(null),[notice,setNotice]=useState(""),[tab,setTab]=useState<ReviewTab>(initialTab),[more,setMore]=useState(false),[evidenceKind,setEvidenceKind]=useState<"borrower"|"co_maker"|"witness"|null>(null);
+ const [replacing,setReplacing]=useState<Packet["documents"][number]|null>(null),[requested,setRequested]=useState<ReplacementResult|null>(null);
  const mounted=useRef(false),sequence=useRef(0);
  const load=useCallback(async()=>{const current=++sequence.current;try{const value=await committeeRequest<Packet>(new URLSearchParams({operation:"packet",assignmentId}).toString());if(mounted.current&&current===sequence.current){setPacket(value);setError("");}}catch(error){if(mounted.current&&current===sequence.current){setPacket(null);setError(error instanceof Error?error.message:"The assigned application could not be opened.");}}finally{if(mounted.current&&current===sequence.current)setLoading(false);}},[assignmentId,committeeRequest]);
  useEffect(()=>{mounted.current=true;const initial=window.setTimeout(()=>void load(),0);return()=>{mounted.current=false;window.clearTimeout(initial);};},[load]);
  useEffect(()=>{
   // Keep the review current without replacing the version being confirmed in a child dialog.
-  if(file||action)return;
+  if(file||action||replacing||requested)return;
   const refresh=()=>{if(document.visibilityState!=="hidden")void load();};
   const unwatch=prototype?()=>{}:watchAdminNotifications(user.id,refresh),timer=window.setInterval(refresh,30000);
   window.addEventListener("focus",refresh);document.addEventListener("visibilitychange",refresh);
   return()=>{unwatch();window.clearInterval(timer);window.removeEventListener("focus",refresh);document.removeEventListener("visibilitychange",refresh);};
- },[file,action,load,prototype,user.id]);
+ },[file,action,replacing,requested,load,prototype,user.id]);
  const close=()=>onClose?onClose():router.replace((portalPrefix??getPortalPrefix(role))+"/assignments");
  const ownDecision=packet?.myDecision;
  const crecomConfirmations=packet?.assignment.crecomConfirmations??packet?.crecomConfirmations;
  const crecom=crecomConfirmationProgress(crecomConfirmations),prerequisitesReady=packet?.assignment.stage!=="BOD"||crecom.complete;
  const reviewOpen=packet?.cycleStatus==="open"&&["assigned","awaiting_clarification"].includes(packet.assignment.state)&&!ownDecision;
  return <>
- <ActionDialog title={readOnly?"Loan Application Details":"Review Loan Application"} subtitle={packet?packet.assignment.applicant+" · "+packet.assignment.applicationId:undefined} onClose={close} busy={!!file||!!action} className={readOnly?"max-w-5xl max-h-[calc(100dvh-3rem)] [&_.ui-dialog-body]:!p-3":"max-w-5xl !max-h-[calc(100dvh-4rem)] [&_.ui-dialog-header]:!px-5 [&_.ui-dialog-header]:!py-3 [&_.ui-dialog-body]:!p-4 [&_.ui-dialog-footer]:!px-5 [&_.ui-dialog-footer]:!py-3"} overlayClassName="z-[120]" footer={<><Button disabled={!!file||!!action} onClick={close}>Close</Button>{!readOnly&&packet&&tab!=="decision"&&<Button variant="primary" disabled={loading} onClick={()=>setTab("decision")}>{ownDecision?"View My Decision":"Make a Decision"}</Button>}</>}>
-  {error?<div className="space-y-3"><p role="alert" className="text-support text-status-danger">{error}</p><Button onClick={()=>{setLoading(true);void load();}}>Retry</Button></div>:loading?<LoadingState label="Loading assigned application…"/>:packet&&<div className={readOnly?"space-y-2":"space-y-3"}>
+ <ActionDialog title={readOnly?"Loan Application Details":"Review Loan Application"} subtitle={packet?packet.assignment.applicant+" · "+packet.assignment.applicationId:undefined} onClose={close} busy={!!file||!!action} className={readOnly?"max-w-5xl max-h-[calc(100dvh-3rem)] [&_.ui-dialog-body]:!p-3":"max-w-5xl !max-h-[calc(100dvh-4rem)] [&_.ui-dialog-header]:!px-5 [&_.ui-dialog-header]:!py-3 [&_.ui-dialog-body]:!p-4 [&_.ui-dialog-footer]:!px-5 [&_.ui-dialog-footer]:!py-3"} overlayClassName="z-[120]" footer={<><Button disabled={!!file||!!action} onClick={async()=>{if(requested)await onUpdated?.();close();}}>Close</Button>{!readOnly&&packet&&!requested&&tab!=="decision"&&<Button variant="primary" disabled={loading} onClick={()=>setTab("decision")}>{ownDecision?"View My Decision":"Make a Decision"}</Button>}</>}>
+  {requested?<div role="status" className="flex items-start gap-3 rounded-lg bg-status-success-surface p-4 text-support"><CircleCheck className="mt-0.5 size-5 shrink-0 text-status-success" aria-hidden="true"/><div className="space-y-1"><p className="font-semibold">Replacement requested: {requested.documentLabel}</p><p>The member was notified and has until {committeeDate(requested.deadlineAt)} (Philippine time) to upload a replacement. They will be reminded after 1 and 2 days.</p><p>This review is now closed. When the replacement passes the automatic check, the application will be assigned for a fresh review. If it is not replaced in time, the application is cancelled automatically.</p></div></div>:error?<div className="space-y-3"><p role="alert" className="text-support text-status-danger">{error}</p><Button onClick={()=>{setLoading(true);void load();}}>Retry</Button></div>:loading?<LoadingState label="Loading assigned application…"/>:packet&&<div className={readOnly?"space-y-2":"space-y-3"}>
    <div className={`flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface-muted text-support ${readOnly?"p-2":"px-3 py-2"}`}><span className="font-semibold">{packet.assignment.stage} Review · {committeeDecisionLabel({...packet.assignment,myDecision:ownDecision?.decision==="approve"||ownDecision?.decision==="reject"?ownDecision.decision:packet.assignment.myDecision})}</span><span>{committeeApprovalLabel(packet.assignment)}</span></div>
    {packet.stale&&<p role="alert" className="rounded-lg bg-status-warning-surface p-3 text-support text-status-warning">The application or requirements changed. Decisions are paused until staff verify the updated application and assign it for review.</p>}
    {notice&&<p role="status" className="text-support text-status-success">{notice}</p>}
@@ -62,8 +80,18 @@ export default function CommitteePacket({assignmentId,onClose,initialTab="detail
      {typeof packet.summary.purpose==="string"&&<div className={`border-t border-portal-border ${readOnly?"pt-2":"pt-3"}`}><h3 className="text-support font-semibold">Loan Purpose</h3><p className="mt-1 whitespace-pre-wrap break-words text-support">{packet.summary.purpose}</p></div>}
     </>}
     {(tab==="requirements"||readOnly)&&<>
-     <Card padded={false}><h3 className="border-b border-portal-border text-support font-semibold px-3 py-2">Required Documents</h3>{packet.documents.length?<ul className="divide-y divide-portal-border">{packet.documents.map(document=><li key={document.documentId+":"+document.versionId} className="space-y-2 px-3 py-2"><div className="flex flex-wrap items-center justify-between gap-2"><div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1"><span className="text-support font-medium">{documentLabels[document.kind]??document.kind.replaceAll("_"," ")}</span>{readOnly&&<Badge tone="success">Verified</Badge>}<span className="max-w-[32rem] truncate text-caption text-portal-secondary" title={document.name}>{document.name}</span></div><Button size="compact" onClick={()=>setFile(document)}>View document</Button></div><DocumentCommentBox assignmentId={assignmentId} document={document} comments={(packet.documentComments??[]).filter(item=>item.documentId===document.documentId&&item.versionId===document.versionId)} readOnly={readOnly} onSaved={load}/></li>)}</ul>:<EmptyState title="No assigned documents." description="Only documents assigned to your review can be opened."/>}</Card>
-     <Card padded={false}><div className="flex flex-wrap items-center justify-between gap-2 border-b border-portal-border px-3 py-2 text-support font-semibold"><h3>Consent & witness evidence</h3><Badge tone={packet.stale||evidenceTypes.some(item=>evidenceCount(packet.consentSummary,item.pattern)===0)?"warning":"success"}>{packet.stale?"Packet needs re-verification":evidenceTypes.some(item=>evidenceCount(packet.consentSummary,item.pattern)===0)?"Evidence incomplete":"Complete"}</Badge></div><div className="overflow-x-auto"><table className="w-full min-w-[600px] text-left text-support"><thead className="bg-surface-muted text-caption text-portal-secondary"><tr><th className="px-2 py-1">Evidence</th><th className="px-2 py-1">Status</th><th className="px-2 py-1">Recorded</th><th className="px-2 py-1 text-right"><span className="sr-only">Action</span></th></tr></thead><tbody className="divide-y divide-portal-border">{evidenceTypes.map(item=>{const count=evidenceCount(packet.consentSummary,item.pattern);return <tr key={item.kind}><td className="px-2 py-1.5 font-medium">{item.label}</td><td className="px-2 py-1.5"><Badge tone={count>0?"success":"warning"}>{count>0?item.status:"Not recorded"}</Badge></td><td className="px-2 py-1.5 text-portal-secondary">{count}</td><td className="px-2 py-1.5 text-right"><Button size="compact" variant="ghost" disabled={count===0} onClick={()=>setEvidenceKind(item.kind)}>View evidence</Button></td></tr>;})}</tbody></table></div></Card>
+     <Card padded={false}><div className="flex items-center justify-between gap-2 border-b border-portal-border px-3 py-1.5"><h3 className="text-support font-semibold">Required Documents</h3>{packet.documents.length>0&&<span className="text-caption text-portal-secondary">{packet.documents.length} {packet.documents.length===1?"document":"documents"}</span>}</div>{packet.documents.length?<ul className="divide-y divide-portal-border">{[...packet.documents].sort((a,b)=>documentRank(a.kind)-documentRank(b.kind)).map(document=>{const type=documentType(document.kind),Icon=type.icon,extension=fileType(document.name);return <li key={document.documentId+":"+document.versionId} className="px-3 py-2">
+      <DocumentRow comments={(packet.documentComments??[]).filter(item=>item.documentId===document.documentId&&item.versionId===document.versionId)} requests={(packet.replacementRequests??[]).filter(item=>item.documentId===document.documentId)}
+       heading={<div className="flex min-w-0 flex-1 items-center gap-2.5">
+        <span className={`grid size-8 shrink-0 place-items-center rounded-md ${type.tone}`}><Icon className="size-4" aria-hidden="true"/></span>
+        <div className="min-w-0">
+         <p className="flex flex-wrap items-baseline gap-x-2"><span className="text-support font-semibold text-portal-primary">{type.label}</span><span className="hidden text-caption text-portal-secondary md:inline">{type.description}</span>{readOnly&&<Badge tone="success">Verified</Badge>}</p>
+         <p className="flex min-w-0 items-center gap-1 text-caption text-portal-muted"><span className="sr-only">File: </span><span className="truncate" title={document.name}>{document.name}</span>{extension&&<span className="shrink-0 rounded bg-surface-muted px-1 text-[10px] font-semibold leading-4">{extension}</span>}</p>
+        </div>
+       </div>}
+       action={<>{reviewOpen&&!readOnly&&<Button size="compact" variant="ghost" className="!h-8 !px-2 !text-status-danger" aria-label={"Request replacement of "+type.label} onClick={()=>setReplacing(document)}><FileWarning className="size-4" aria-hidden="true"/>Replace</Button>}<Button size="compact" className="!h-8 !px-2.5" aria-label={"View "+type.label} onClick={()=>setFile(document)}><Eye className="size-4" aria-hidden="true"/>View</Button></>}/>
+     </li>;})}</ul>:<EmptyState title="No assigned documents." description="Only documents assigned to your review can be opened."/>}</Card>
+     <Card padded={false}><div className="flex flex-wrap items-center justify-between gap-2 border-b border-portal-border px-3 py-2 text-support font-semibold"><h3>Consent & witness evidence</h3><Badge tone={packet.stale||evidenceTypes.some(item=>!(item.kind==="co_maker"&&packet.membershipType==="regular")&&evidenceCount(packet.consentSummary,item.pattern)===0)?"warning":"success"}>{packet.stale?"Packet needs re-verification":evidenceTypes.some(item=>!(item.kind==="co_maker"&&packet.membershipType==="regular")&&evidenceCount(packet.consentSummary,item.pattern)===0)?"Evidence incomplete":"Complete"}</Badge></div><div className="overflow-x-auto"><table className="w-full min-w-[600px] text-left text-support"><thead className="bg-surface-muted text-caption text-portal-secondary"><tr><th className="px-2 py-1">Evidence</th><th className="px-2 py-1">Status</th><th className="px-2 py-1">Recorded</th><th className="px-2 py-1 text-right"><span className="sr-only">Action</span></th></tr></thead><tbody className="divide-y divide-portal-border">{evidenceTypes.map(item=>{const count=evidenceCount(packet.consentSummary,item.pattern),notNeeded=item.kind==="co_maker"&&packet.membershipType==="regular"&&count===0;return <tr key={item.kind}><td className="px-2 py-1.5 font-medium">{notNeeded?"Co-maker consent (not needed for Regular Members)":item.label}</td><td className="px-2 py-1.5"><Badge tone={notNeeded?"neutral":count>0?"success":"warning"}>{notNeeded?"Not required":count>0?item.status:"Not recorded"}</Badge></td><td className="px-2 py-1.5 text-portal-secondary">{count}</td><td className="px-2 py-1.5 text-right"><Button size="compact" variant="ghost" disabled={count===0} onClick={()=>setEvidenceKind(item.kind)}>View evidence</Button></td></tr>;})}</tbody></table></div></Card>
      {readOnly&&<div className="space-y-1"><div className="flex flex-wrap items-center gap-2"><h3 className="text-support font-semibold">Admin verification checklist</h3><Badge tone={packet.staffChecks?.verified?"success":"warning"}>{packet.staffChecks?.verified?"Verified by admin":packet.staffChecks?.updateRequired?"Database update required":"Verification unavailable"}</Badge></div><fieldset disabled className="grid grid-cols-1 gap-1 sm:grid-cols-3" aria-label="Admin verification checklist"><label className="flex items-center gap-2 rounded-lg bg-surface-muted px-2 py-1.5 text-support"><input type="checkbox" checked={packet.staffChecks?.verified===true&&packet.staffChecks.checks?.identity===true} readOnly/>Identity checked</label><label className="flex items-center gap-2 rounded-lg bg-surface-muted px-2 py-1.5 text-support"><input type="checkbox" checked={packet.staffChecks?.verified===true&&packet.staffChecks.checks?.eligibility===true} readOnly/>Eligibility & affordability checked</label><label className="flex items-center gap-2 rounded-lg bg-surface-muted px-2 py-1.5 text-support"><input type="checkbox" checked={packet.staffChecks?.verified===true&&packet.staffChecks.checks?.terms===true} readOnly/>Loan terms checked</label></fieldset>{!packet.staffChecks?.verified&&<p role="status" className="text-caption text-status-warning">{packet.staffChecks?.updateRequired?"Apply the committee evidence database migration to load the saved admin checklist and consent or witness records.":"Admin verification details are unavailable for this assigned packet. Ask staff to verify it before proceeding."}</p>}</div>}
      {readOnly&&<VerificationAudit staffChecks={packet.staffChecks}/>}
      {packet.findings&&<Card padded={false}><div className={readOnly?"p-3":"ui-card-padding"}><h3 className="mb-1 text-support font-semibold">Staff Verification Notes</h3><p className="whitespace-pre-wrap break-words text-support text-portal-secondary">{packet.findings}</p></div></Card>}
@@ -82,19 +110,25 @@ export default function CommitteePacket({assignmentId,onClose,initialTab="detail
   </div>}
  </ActionDialog>
  {evidenceKind&&<CommitteeEvidenceDialog key={evidenceKind} assignmentId={assignmentId} kind={evidenceKind} staffChecks={packet?.staffChecks} onClose={()=>setEvidenceKind(null)}/>}
- {file&&<ActionDialog title="Assigned document" subtitle={file.name} onClose={()=>setFile(null)} overlayClassName="z-[160]" className="max-w-4xl" footer={<Button onClick={()=>setFile(null)}>Close document</Button>}><CommitteeFile assignmentId={assignmentId} document={file}/></ActionDialog>}
+ {file&&<ActionDialog title={documentType(file.kind).label} subtitle={file.name} onClose={()=>setFile(null)} overlayClassName="z-[160]" className="max-w-4xl" footer={<Button onClick={()=>setFile(null)}>Close document</Button>}><CommitteeFile assignmentId={assignmentId} document={file}/></ActionDialog>}
+ {replacing&&packet&&<ReplacementRequestDialog assignmentId={assignmentId} applicant={packet.assignment.applicant} applicationId={packet.assignment.applicationId} document={replacing} documentLabel={documentType(replacing.kind).label} onClose={()=>setReplacing(null)} onRequested={result=>{setReplacing(null);setRequested(result);}}/>}
  {action&&packet&&<ReviewerResponseDialog key={action} packet={packet} operation={action} onClose={()=>setAction(null)} onSaved={async()=>{setAction(null);setMore(false);setNotice("Your response was recorded.");await load();await onUpdated?.();}}/>}
  </>;
 }
 
-function DocumentCommentBox({assignmentId,document,comments,readOnly,onSaved}:{assignmentId:string;document:Packet["documents"][number];comments:NonNullable<Packet["documentComments"]>;readOnly:boolean;onSaved:()=>Promise<void>}){
- const {committeeRequest}=useCommitteeServices();
- const [value,setValue]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[editing,setEditing]=useState(false);
- const save=async()=>{const comment=value.trim();if(!comment)return;setBusy(true);setError("");setNotice("");try{await committeeRequest("",{method:"POST",body:JSON.stringify({operation:"document_comment",assignmentId,documentId:document.documentId,versionId:document.versionId,comment,requestId:crypto.randomUUID()})});setValue("");setEditing(false);setNotice("Comment saved.");await onSaved();}catch(reason){setError(reason instanceof Error?reason.message:"The document comment could not be saved.");}finally{setBusy(false);}};
- return <div className="border-l-2 border-portal-border pl-3">
-  {comments.length>0&&<ul className="space-y-2">{comments.map(item=><li key={item.id} className="text-support"><p className="whitespace-pre-wrap break-words">{item.comment}</p><p className="mt-0.5 text-caption text-portal-secondary">{item.reviewer} · {committeeDate(item.createdAt)} (Philippine time)</p></li>)}</ul>}
-  {!readOnly&&<div className={comments.length?"mt-2":""}>{editing?<div className="max-w-3xl space-y-2"><label className="sr-only" htmlFor={`document-comment-${document.documentId}`}>Comment about {documentLabels[document.kind]??document.kind}</label><Textarea id={`document-comment-${document.documentId}`} value={value} maxLength={2000} rows={2} disabled={busy} autoFocus placeholder="Add a note about this document…" className="w-full resize-y" onChange={event=>setValue(event.target.value)}/><div className="flex flex-wrap items-center justify-between gap-2"><span className="text-caption text-portal-secondary">{value.length}/2,000</span><div className="flex gap-2"><Button size="compact" variant="ghost" disabled={busy} onClick={()=>{setEditing(false);setValue("");setError("");}}>Cancel</Button><Button size="compact" disabled={busy||!value.trim()} loading={busy} onClick={()=>void save()}>Save note</Button></div></div>{error&&<p role="alert" className="text-caption text-status-danger">{error}</p>}</div>:<div className="flex flex-wrap items-center gap-2"><Button size="compact" variant="ghost" className="!h-8 !px-2 !text-portal-secondary" onClick={()=>{setEditing(true);setNotice("");}}><MessageSquareText className="size-4" aria-hidden="true"/>{comments.length?"Add another note":"Add a note"}</Button>{notice&&<p role="status" className="text-caption text-status-success">{notice}</p>}</div>}</div>}
-  {readOnly&&!comments.length&&<p className="text-caption text-portal-secondary">No comments recorded.</p>}
+const replacementStatus:Record<NonNullable<Packet["replacementRequests"]>[number]["status"],{label:string;tone:"warning"|"success"|"danger"|"neutral"}>={
+ open:{label:"Waiting for replacement",tone:"warning"},replaced:{label:"Replaced",tone:"success"},cancelled:{label:"Not replaced · application cancelled",tone:"danger"},closed:{label:"Closed",tone:"neutral"},
+};
+
+// One required document: its name and actions, with any replacement reasons
+// (and notes saved before replacement requests existed) shown underneath.
+function DocumentRow({comments,requests,heading,action}:{comments:NonNullable<Packet["documentComments"]>;requests:NonNullable<Packet["replacementRequests"]>;heading:ReactNode;action:ReactNode}){
+ return <div>
+  <div className="flex flex-wrap items-center justify-between gap-2">{heading}<div className="flex shrink-0 items-center gap-1">{action}</div></div>
+  {(requests.length>0||comments.length>0)&&<ul className="ml-[2.625rem] mt-1.5 space-y-1.5 border-l-2 border-portal-border pl-3">
+   {requests.map(item=>{const status=replacementStatus[item.status];return <li key={item.id} className="text-support"><p className="whitespace-pre-wrap break-words">{item.reason}</p><p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-caption text-portal-secondary"><span>Replacement requested by {item.requestedBy} ({item.stage}) · {committeeDate(item.requestedAt)} (Philippine time)</span><Badge tone={status.tone}>{item.status==="open"?status.label+" · due "+committeeDate(item.deadlineAt):status.label}</Badge></p></li>;})}
+   {comments.map(item=><li key={item.id} className="text-support"><p className="whitespace-pre-wrap break-words">{item.comment}</p><p className="text-caption text-portal-secondary">{item.reviewer} · {committeeDate(item.createdAt)} (Philippine time)</p></li>)}
+  </ul>}
  </div>;
 }
 
@@ -140,7 +174,7 @@ function CommitteeFile({assignmentId,document}:{assignmentId:string;document:Pac
  if(error||expired)return <div className="space-y-3 text-support"><p role="alert" className="text-status-danger">{error||"This file link expired. Refresh it to continue."}</p><Button onClick={refresh}>Refresh assigned file</Button></div>;
  if(!link)return <LoadingState label="Opening assigned file…" />;
  const image=["image/jpeg","image/png","image/webp"].includes(link.contentType);
- return <div className="space-y-3"><div className="flex flex-wrap justify-end gap-2"><Button size="compact" onClick={refresh}>Refresh link</Button><a className={actionButtonStyles()} href={link.url} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">Open original</a></div>
+ return <div className="space-y-3"><div className="flex flex-wrap justify-end gap-2"><a className={actionButtonStyles()} href={link.url} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">Open original</a></div>
   {/* Private, expiring URLs must not pass through the public image optimizer. */}
   {/* eslint-disable-next-line @next/next/no-img-element */}
   {image?<img src={link.url} alt={"Assigned document: "+link.name} referrerPolicy="no-referrer" className="mx-auto max-h-[55dvh] max-w-full object-contain" />:link.contentType==="application/pdf"?<iframe src={link.url} title={"Assigned document: "+link.name} referrerPolicy="no-referrer" className="h-[55dvh] w-full rounded-lg border border-portal-border" />:<p className="py-8 text-center text-support text-portal-secondary">Use Open original to view or download this file.</p>}

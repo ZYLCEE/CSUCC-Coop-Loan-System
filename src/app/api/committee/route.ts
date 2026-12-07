@@ -24,10 +24,20 @@ export async function GET(request:Request){
    const result=await session.rpc("committee_review_packet",{p_assignment_id:id});checkCommitteeError(result.error);
    const comments=await session.rpc("committee_document_comment_action",{p_assignment_id:id,p_document_id:null,p_version_id:null,p_comment:null});checkCommitteeError(comments.error);
    const [assignment]=await withCommitteeApprovalProgress(committeeServiceClient(request),[result.data.assignment]);
+   // Replacement reasons are shown under each document. Only the documents in
+   // this reviewer's eligible packet are read; the table may not exist yet.
+   const documentIds=((result.data.documents??[]) as {documentId:string}[]).map(item=>item.documentId).filter(validCommitteeUuid);
+   const requests=documentIds.length?await committeeServiceClient(request).from("document_replacement_requests").select("id,document_id,reason,requested_by_name,stage,requested_at,deadline_at,status").in("document_id",documentIds).order("requested_at",{ascending:false}):{data:[],error:null};
+   const replacementRequests=requests.error?[]:(requests.data??[]).map(item=>({id:item.id,documentId:item.document_id,reason:item.reason,requestedBy:item.requested_by_name,stage:item.stage,requestedAt:item.requested_at,deadlineAt:item.deadline_at,status:item.status}));
+   // Regular Members need no co-maker, so reviewers must know the member type.
+   const memberNumber=typeof result.data.summary?.memberNumber==="string"?result.data.summary.memberNumber:"";
+   const member=memberNumber?await committeeServiceClient(request).from("members").select("membership_type").eq("member_id",memberNumber).maybeSingle():{data:null};
+   const typeKey=String(member.data?.membership_type??"").trim().toLowerCase().replace(/\s+/g," ");
+   const membershipType=["regular","regular member"].includes(typeKey)?"regular":["associate","associate member"].includes(typeKey)?"associate":null;
    const verification=await session.rpc("committee_review_staff_checks",{p_assignment_id:id});
    const missingVerificationRpc=["PGRST202","42883"].includes(verification.error?.code??"")&&/committee_review_staff_checks/i.test(verification.error?.message??"");
    if(verification.error&&!missingVerificationRpc)checkCommitteeError(verification.error);
-   return committeeReply({...result.data,documentComments:comments.data,assignment,staffChecks:missingVerificationRpc?{verified:false,checks:null,updateRequired:true}:verification.data,...(assignment.stage==="BOD"?{crecomConfirmations:assignment.crecomConfirmations??[],canRespond:result.data.canRespond===true&&assignment.crecomConfirmations?.length===3}:{})});
+   return committeeReply({...result.data,documentComments:comments.data,replacementRequests,membershipType,assignment,staffChecks:missingVerificationRpc?{verified:false,checks:null,updateRequired:true}:verification.data,...(assignment.stage==="BOD"?{crecomConfirmations:assignment.crecomConfirmations??[],canRespond:result.data.canRespond===true&&assignment.crecomConfirmations?.length===3}:{})});
   }
   if(operation==="evidence"){
    const kind=params.get("kind");if(!kind||!(["borrower","co_maker","witness"] as const).includes(kind as "borrower"|"co_maker"|"witness"))throw new CommitteeError("Choose a valid evidence type.");
@@ -75,6 +85,16 @@ export async function POST(request:Request){
    if(!validCommitteeUuid(body.requestId))throw new CommitteeError("Refresh and retry saving this comment.");
    const result=await session.rpc("committee_document_comment_action",{p_assignment_id:body.assignmentId,p_document_id:body.documentId,p_version_id:body.versionId??null,p_comment:comment,p_request_id:body.requestId});checkCommitteeError(result.error);
    return committeeReply({comments:result.data});
+  }
+  if(body.operation==="request_replacement"){
+   if(!validCommitteeUuid(body.assignmentId)||!validCommitteeUuid(body.documentId)||body.versionId!==null&&body.versionId!==undefined&&!validCommitteeUuid(body.versionId))throw new CommitteeError("Choose a valid document in this assigned packet.");
+   const reason=typeof body.reason==="string"?body.reason.trim():"";
+   // No visible limit for reviewers; 20,000 characters is only a safety ceiling.
+   if(!reason)throw new CommitteeError("Describe what is wrong with the document.");
+   if(reason.length>20000)throw new CommitteeError("This reason is too long to send. Please shorten it.");
+   if(!validCommitteeUuid(body.requestId))throw new CommitteeError("Refresh and retry this request.");
+   const result=await session.rpc("committee_request_document_replacement",{p_assignment_id:body.assignmentId,p_document_id:body.documentId,p_version_id:body.versionId??null,p_reason:reason,p_request_id:body.requestId});checkCommitteeError(result.error);
+   return committeeReply(result.data);
   }
   if(body.operation==="profile"){
    const name=typeof body.name==="string"?body.name.trim():"",phone=typeof body.phone==="string"?body.phone.trim():"";

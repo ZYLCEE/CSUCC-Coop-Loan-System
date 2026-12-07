@@ -130,6 +130,31 @@ export async function checkDocument(client, document) {
   log(`${name}: ${outcome === "verified" ? "verified" : `replacement requested (${reason})`}`);
 }
 
+// Committee replacement requests: remind the member after 1 and 2 days, and
+// cancel the application if the file is not replaced within 3 days.
+const replacementMessages = {
+  reminder: "reminder sent to the member",
+  last_reminder: "last reminder sent to the member",
+  cancelled: "cancelled — the requested document was not replaced within 3 days",
+  replaced: "requested document replaced",
+};
+let replacementSetupWarned = false;
+async function processReplacementRequests(client) {
+  const result = await client.rpc("automation_process_replacement_requests", { p_limit: 50 });
+  if (result.error) {
+    // Not installed until 20261207120000_committee_document_replacement.sql is applied.
+    if (result.error.code === "PGRST202" || /could not find the function/i.test(result.error.message)) {
+      if (!replacementSetupWarned) warn("Replacement reminders are off until the committee document replacement migration is applied.");
+      replacementSetupWarned = true;
+      return;
+    }
+    throw new Error(`Replacement reminders are unavailable: ${result.error.message}`);
+  }
+  for (const item of result.data ?? []) {
+    if (replacementMessages[item.result]) log(`${item.applicationId}: ${replacementMessages[item.result]}.`);
+  }
+}
+
 let running = false;
 export async function runOnce(client) {
   if (running) return;
@@ -147,6 +172,7 @@ export async function runOnce(client) {
       if (item.forwarded) log(`${item.applicationId}: all requirements verified; forwarded to CRECOM.`);
       else if (item.error) warn(`${item.applicationId}: could not be forwarded: ${item.error}`);
     }
+    await processReplacementRequests(client);
   } finally {
     running = false;
   }
