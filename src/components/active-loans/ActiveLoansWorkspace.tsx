@@ -104,9 +104,9 @@ export default function ActiveLoansWorkspace() {
     </div> : <>
       <DataTable label="Active loans table" density="compact" className="min-w-[1000px] table-fixed">
         <colgroup>
-          <col className="w-[14%]" /><col className="w-[16%]" /><col className="w-[14%]" />
-          <col className="w-[12%]" /><col className="w-[13%]" /><col className="w-[10%]" />
-          <col className="w-[14%]" /><col className="w-[7%]" />
+          <col className="w-[13%]" /><col className="w-[15%]" /><col className="w-[13%]" />
+          <col className="w-[12%]" /><col className="w-[13%]" /><col className="w-[14%]" />
+          <col className="w-[13%]" /><col className="w-[7%]" />
         </colgroup>
         <thead><tr>
           <th scope="col">ID Number</th><th scope="col">Member</th><th scope="col">Loan type</th>
@@ -119,7 +119,7 @@ export default function ActiveLoansWorkspace() {
           <td className="whitespace-normal [overflow-wrap:anywhere]">{getLoanTypeLabel(loan.type)}</td>
           <td className="whitespace-nowrap font-semibold tabular-nums">{pesos(loan.principal)}</td>
           <td className="whitespace-nowrap font-semibold tabular-nums">{loan.monthlyPayment === null ? "Not recorded" : pesos(loan.monthlyPayment)}</td>
-          <td><StatusBadge status={loan.status} /></td>
+          <td><StatusBadge status={loan.status} /><p className="mt-1 whitespace-nowrap text-caption font-medium text-portal-secondary">{repaymentProgressLabel(loan.progress)}</p></td>
           <td className="whitespace-normal">{displayDate(loan.date)}</td>
           <td className="text-center"><RecordActionsMenu label={loan.applicationId} onView={() => setSelected(loan.applicationId)}
             additionalActions={[{ label: "Print Loan Papers", onSelect: () => setPrintApplication(loan.applicationId) }]}

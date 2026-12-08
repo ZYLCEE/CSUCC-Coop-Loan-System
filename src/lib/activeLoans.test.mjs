@@ -14,7 +14,7 @@ function load(path, imports = {}) {
   }, exports);
   return exports;
 }
-const helpers = load('./activeLoans.ts', { './membership': load('./membership.ts'), './loanTypeLabel': load('./loanTypeLabel.ts') });
+const helpers = load('./activeLoans.ts', { './membership': load('./membership.ts'), './loanTypeLabel': load('./loanTypeLabel.ts', { './loanTypes': load('./loanTypes.ts') }) });
 const { toActiveLoan, filterActiveLoans, repaymentProgressLabel } = helpers;
 const { fetchActiveLoanRecords } = load('./activeLoansData.ts', { './activeLoans': helpers });
 const base = {
@@ -44,15 +44,16 @@ test('deployed account membership values keep the original loans in the correct 
 
 test('monthly progress counts covered principal, not receipts, interest, or fees', () => {
   const loan = toActiveLoan(base, [receipt(300), receipt(300), receipt(400)]);
-  assert.equal(loan.status, 'Paid');
+  assert.equal(loan.status, 'Repaying');
   assert.equal(repaymentProgressLabel(loan.progress), '1 of 12 months paid');
   assert.equal(toActiveLoan(base, [receipt(3000)]).progress.monthsPaid, 3, 'one advance receipt can cover three months');
   const partial = toActiveLoan(base, [receipt(800, { payment_amount: 1800 })]);
   assert.equal(partial.progress.monthsPaid, 0);
+  assert.equal(partial.status, 'Released', 'a partial month is not yet repaying');
   assert.equal(partial.progress.partialMonthAmount, 800);
   assert.equal(partial.progress.principalRemaining, 11200);
   const feesOnly = toActiveLoan(base, [receipt(0, { payment_amount: 1000 })]);
-  assert.equal(feesOnly.status, 'Paid');
+  assert.equal(feesOnly.status, 'Released');
   assert.equal(feesOnly.progress.monthsPaid, 0);
 });
 
@@ -76,7 +77,7 @@ test('reversals do not count and Overdue takes priority over partial repayment',
 
 test('unknown allocations and terms do not become invented paid-month totals', () => {
   const unknown = toActiveLoan(base, [receipt(null, { payment_amount: 1000 })]);
-  assert.equal(unknown.status, 'Paid');
+  assert.equal(unknown.status, 'Repaying');
   assert.equal(repaymentProgressLabel(unknown.progress), 'Needs reconciliation');
   assert.equal(unknown.progress.monthsPaid, null);
   assert.equal(unknown.progress.principalPaid, null);
@@ -87,7 +88,7 @@ test('unknown allocations and terms do not become invented paid-month totals', (
 
 test('Fully Paid requires recorded completion; principal coverage alone keeps settlement pending', () => {
   const pending = toActiveLoan(base, [receipt(12000)]);
-  assert.equal(pending.status, 'Paid');
+  assert.equal(pending.status, 'Repaying');
   assert.equal(pending.progress.monthsPaid, 12);
   assert.equal(pending.progress.settlementPending, true);
   const complete = toActiveLoan({ ...base, status: 'completed' }, [receipt(12000)]);
@@ -109,11 +110,11 @@ test('search, all four statuses, loan type, and membership filters combine', () 
     toActiveLoan({ ...base, id: 'settled', status: 'completed' }, [receipt(12000)]),
   ];
   const filters = { search: '', status: 'All Status', loanType: 'All Loan Types', membershipType: 'All Members' };
-  for (const status of ['Released', 'Overdue', 'Paid', 'Fully Paid']) assert.equal(filterActiveLoans(loans, { ...filters, status }).length, 1);
-  assert.equal(filterActiveLoans(loans, { search: 'CSUCC-2026-0001', status: 'Paid', loanType: 'Emergency', membershipType: 'Regular Member' })[0].id, 'paid');
+  for (const status of ['Released', 'Overdue', 'Repaying', 'Fully Paid']) assert.equal(filterActiveLoans(loans, { ...filters, status }).length, 1);
+  assert.equal(filterActiveLoans(loans, { search: 'CSUCC-2026-0001', status: 'Repaying', loanType: 'Emergency', membershipType: 'Regular Member' })[0].id, 'paid');
   assert.equal(filterActiveLoans(loans, { ...filters, membershipType: 'Associate Member' })[0].id, 'late');
   assert.equal(filterActiveLoans(loans, { ...filters, search: 'maria DELA' }).length, 4);
-  assert.deepEqual(filterActiveLoans(loans, { ...filters, status: 'Paid', loanType: 'Regular' }), []);
+  assert.deepEqual(filterActiveLoans(loans, { ...filters, status: 'Repaying', loanType: 'Regular' }), []);
 });
 
 function database(loans, payments, failTable) {

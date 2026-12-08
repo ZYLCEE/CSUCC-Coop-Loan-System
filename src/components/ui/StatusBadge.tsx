@@ -28,6 +28,7 @@ const statusTones: Readonly<Partial<Record<string, keyof typeof tones>>> = {
   cancelled: "neutral",
   released: "success",
   paid: "info",
+  repaying: "info",
   "fully paid": "success",
   active: "success",
   overdue: "danger",

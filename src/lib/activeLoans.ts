@@ -1,7 +1,7 @@
 import { normalizeMembershipType } from "./membership";
 import { getLoanTypeLabel } from "./loanTypeLabel";
 
-export const activeLoanStatuses = ["Released", "Overdue", "Paid", "Fully Paid"] as const;
+export const activeLoanStatuses = ["Released", "Repaying", "Overdue", "Fully Paid"] as const;
 export type ActiveLoanStatus = typeof activeLoanStatuses[number];
 export type ActiveLoanStatusFilter = "All Status" | ActiveLoanStatus;
 
@@ -82,8 +82,9 @@ export function toActiveLoan(row: Record<string, unknown>, payments: LoanPayment
     type: typeof row.loan_type === "string" ? row.loan_type : "Not recorded",
     principal: principal / 100,
     monthlyPayment: monthlyPayment === null ? null : monthlyPayment / 100,
-    // Fully Paid follows the recorded completion state. Principal alone is not final settlement.
-    status: completed ? "Fully Paid" : recordedStatus === "overdue" ? "Overdue" : hasPayments ? "Paid" : "Released",
+    // Repaying starts once a full month is covered; partial or interest-only
+    // receipts keep the loan Released. Fully Paid follows the recorded completion state. Principal alone is not final settlement.
+    status: completed ? "Fully Paid" : recordedStatus === "overdue" ? "Overdue" : (monthsPaid === null ? hasPayments : monthsPaid > 0) ? "Repaying" : "Released",
     recordedStatus,
     date: typeof row.date_submitted === "string" ? row.date_submitted : "",
     progress: {
