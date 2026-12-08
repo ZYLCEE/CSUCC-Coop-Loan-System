@@ -68,6 +68,13 @@ await db.exec(`
 `);
 await db.exec(readFileSync(M + "20261207130000_replacement_original_uploads.sql", "utf8"));
 await db.exec(readFileSync(M + "20261207140000_unlimited_replacement_reason.sql", "utf8"));
+// Stand-ins used by the member resubmission rules restored in 20261208110000.
+await db.exec(`
+ CREATE FUNCTION public.document_member_active() RETURNS boolean LANGUAGE sql AS $$
+  SELECT EXISTS(SELECT 1 FROM public.members WHERE user_id=auth.uid() AND status='active')$$;
+ CREATE TABLE public.application_workflow_events(application_id uuid,actor_id uuid,action text);
+`);
+await db.exec(readFileSync(M + "20261208110000_restore_member_resubmission.sql", "utf8"));
 await db.exec(`CREATE TRIGGER carry_consent_after_requested_replacement AFTER INSERT ON public.loan_document_versions FOR EACH ROW EXECUTE FUNCTION public.carry_consent_after_requested_replacement();`);
 
 // Fixtures: a borrower, three CRECOM reviewers and two applications in CRECOM review.
@@ -255,3 +262,23 @@ assert.equal((await rows(`SELECT reason FROM public.document_replacement_request
 assert.ok((await rows(`SELECT reason FROM public.loan_document_reviews WHERE document_id=$1`, [DOC6]))[0].reason.startsWith(longReason));
 await as(null);
 console.log("PASS long replacement reasons are accepted and saved in full");
+
+// 10. A member can resubmit their own returned loan (20261115110000 rules, restored in 20261208110000);
+// nobody else can, and a returned loan still cannot be cancelled or approved directly.
+const APP6 = id(96);
+await db.exec(`
+ INSERT INTO public.loan_applications(id,application_id,member_id) VALUES('${APP6}','LA-2026-0006','${MEMBER}');
+ ALTER TABLE public.loan_applications DISABLE TRIGGER USER;
+ UPDATE public.loan_applications SET status='returned' WHERE id='${APP6}';
+ ALTER TABLE public.loan_applications ENABLE TRIGGER USER;
+ INSERT INTO public.application_verifications(application_id,stage,checks) VALUES('${APP6}','returned_for_requirements','{"identity":false,"eligibility":false,"terms":false}');
+`);
+await as(OUTSIDER);
+await assert.rejects(db.exec(`UPDATE public.loan_applications SET status='pending' WHERE id='${APP6}'`), /authorized committee/);
+await as(MEMBER_USER);
+await assert.rejects(db.exec(`UPDATE public.loan_applications SET status='cancelled' WHERE id='${APP6}'`), /authorized committee/);
+await assert.rejects(db.exec(`UPDATE public.loan_applications SET status='approved' WHERE id='${APP6}'`), /authorized committee/);
+await db.exec(`UPDATE public.loan_applications SET status='pending' WHERE id='${APP6}'`);
+assert.equal((await rows(`SELECT status FROM public.loan_applications WHERE id=$1`, [APP6]))[0].status, "pending");
+await as(null);
+console.log("PASS members can resubmit their own returned loans again");
