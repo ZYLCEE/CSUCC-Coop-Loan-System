@@ -14,6 +14,7 @@ import { Card } from "@/components/ui/Card";
 import { LoadingState } from "@/components/ui/Feedback";
 import { Pagination } from "@/components/ui/Pagination";
 import { fetchLoanApplications, LoanApplication } from "@/lib/api";
+import { runDocumentAutomation } from "@/lib/documentAutomation";
 import { MembershipTypeFilter, normalizeMembershipMemberId } from "@/lib/membership";
 import { getLoanTypeLabel } from "@/lib/loanTypeLabel";
 import { getSupabaseClient } from "@/lib/supabase";
@@ -57,6 +58,14 @@ export default function LoanApplicationsPage() {
     setLoadError("");
     setRefreshVersion((version) => version + 1);
   };
+
+  // Check newly submitted documents and forward ready applications to CRECOM,
+  // then show the updated statuses.
+  useEffect(() => {
+    let isActive = true;
+    void runDocumentAutomation().then(ran => { if (ran && isActive) setRefreshVersion(version => version + 1); });
+    return () => { isActive = false; };
+  }, []);
 
   useEffect(() => {
     let isActive = true;

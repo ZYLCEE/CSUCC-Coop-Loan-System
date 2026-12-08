@@ -18,9 +18,20 @@ const documentCheckFiles = [
     "tr46", "wasm-feature-detect", "webidl-conversions", "whatwg-url", "zlibjs"].map(name => `./node_modules/${name}/**`),
 ];
 
+// The on-demand verification run (/api/automation/run) loads the whole worker,
+// which also imports the Supabase client by itself.
+const automationFiles = [
+  ...documentCheckFiles,
+  "./scripts/document-verification-worker.mjs",
+  "./node_modules/@supabase/**",
+  "./node_modules/tslib/**",
+  "./node_modules/iceberg-js/**",
+];
+
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/member/document-check": documentCheckFiles,
+    "/api/automation/run": automationFiles,
   },
   async headers() {
     const publicAssetCache = [{
